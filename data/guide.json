@@ -2,12 +2,12 @@
   "comment": "Modèles de phrases du Croupier-guide (moteur local). {variables} remplacées par le moteur. Chaque clé a une version standard et une version FALC.",
   "name": "Le Croupier-guide du futur",
   "intro": {
-    "text": "Bonsoir, voyageur de 2046. Je suis le Croupier-guide. La roulette du hub ouvre les salles : je veille à ce qu'elle tombe toujours… au bon endroit.",
+    "text": "Bonsoir, voyageur de 2046. Je suis le Croupier-guide. Bienvenue au Grand Hall du ChronoMuseum : derrière chaque porte, une galerie et ses souvenirs. La roulette, au centre, ouvre les portes une à une.",
     "falc": "Bonjour ! Je suis le Croupier. Je t'aide à visiter le musée."
   },
   "firstSpin": {
-    "text": "Premier tour ! Va au Casino du Futur, au centre du village, et lance la roulette.",
-    "falc": "Va au Casino, au centre. Lance la roulette."
+    "text": "Premier tour ! Approche de la table de roulette, au centre du Grand Hall, et lance-la.",
+    "falc": "Va à la roulette, au centre. Lance-la."
   },
   "spinReasons": {
     "first": {
@@ -36,19 +36,19 @@
     }
   },
   "cannotSpin": {
-    "text": "La roulette est bloquée : explore {room} à au moins 80 % (encore {left} souvenir(s) à restaurer).",
+    "text": "La roulette est bloquée : restaure d'abord {room} (encore {left} souvenir(s)). Trouve l'objet clé caché dans son monde.",
     "falc": "Finis d'abord {room} : encore {left} souvenir(s)."
   },
   "allUnlocked": {
-    "text": "Toutes les salles sont ouvertes. Termine-les pour illuminer le dôme de 2046.",
-    "falc": "Toutes les salles sont ouvertes. Finis-les pour ouvrir la salle 2046."
+    "text": "Toutes les galeries sont ouvertes. Restaure-les pour lever le rideau du Pavillon Éphémère.",
+    "falc": "Toutes les galeries sont ouvertes. Finis-les pour ouvrir la salle cachée."
   },
   "finalUnlocked": {
-    "text": "Toutes les salles sont restaurées ! Le dôme 2046 s'illumine au nord du village.",
-    "falc": "Bravo ! La salle 2046 est ouverte, au nord du village."
+    "text": "Toutes les galeries sont restaurées ! Le rideau de velours du Grand Hall se lève : le Pavillon Éphémère t'attend.",
+    "falc": "Bravo ! La salle cachée est ouverte, derrière le rideau rouge."
   },
   "roomDone": {
-    "text": "{room} est restaurée à 80 % ! Retourne au hub : la roulette t'attend.",
+    "text": "{room} est restaurée ! Retourne au Grand Hall : la roulette t'attend.",
     "falc": "{room} est finie. Retourne à la roulette."
   },
   "jackpot": {
@@ -117,12 +117,12 @@
   },
   "idle": [
     {
-      "text": "Approche-toi d'une maison et appuie sur Espace devant sa porte.",
+      "text": "Approche-toi d'une porte et appuie sur Espace, ou clique dessus.",
       "falc": "Va devant une porte et appuie sur Espace."
     },
     {
-      "text": "Les cartes grises sont des souvenirs effacés : touche-les pour les restaurer.",
-      "falc": "Les cartes grises sont à réparer."
+      "text": "Dans chaque galerie, un objet clé est caché : trouve-le pour restaurer les tableaux voilés.",
+      "falc": "Dans chaque salle, trouve l'objet caché."
     },
     {
       "text": "Trois jetons Tux se cachent dans le musée… Le prompt de l'obscure IA qui t'a envoyé ici en parlait, dans le journal de bord du menu ☰.",
@@ -145,6 +145,11 @@
     "humour": "les idées farfelues",
     "hasard": "les heureux hasards",
     "dechets": "les déchets",
-    "ville": "la ville"
+    "ville": "la ville",
+    "ia": "l'intelligence artificielle",
+    "communication": "la communication",
+    "medecine": "la médecine",
+    "quantique": "le quantique",
+    "futur": "le futur proche"
   }
 }

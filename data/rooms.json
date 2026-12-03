@@ -1,584 +1,862 @@
 {
+  "comment": "Contenu du musée. Œuvres « real: true » : faits réels (2006-2026). Œuvres « real: false » : anticipation (2027-2046), inventées pour le musée de 2046. Chaque galerie a un objet clé à trouver dans son monde : son mini-jeu restaure les souvenirs un par un.",
+  "hall": {
+    "npcs": [
+      {
+        "id": "conservatrice",
+        "name": "Odile Varenne",
+        "role": "conservatrice du ChronoMuseum",
+        "sprite": "conservatrice",
+        "real": false,
+        "x": 9.6,
+        "y": 14.2,
+        "lines": [
+          {
+            "min": 0,
+            "text": "Bienvenue au ChronoMuseum ! Derrière chaque porte du fond se trouve une galerie : un monde entier, avec ses tableaux voilés. La roulette, au centre, décide quelle porte s'ouvre. Dans chaque galerie, trouve l'objet clé : il te rendra tes souvenirs.",
+            "falc": "Chaque porte mène à une salle. La roulette ouvre les portes. Dans chaque salle, trouve l'objet caché."
+          },
+          {
+            "min": 4,
+            "text": "Tu avances bien ! Le musée mélange des réussites réelles, de 2006 à 2026, et des inventions imaginées jusqu'en 2046. Les cartels indiquent toujours « fait réel » ou « anticipation ».",
+            "falc": "Certaines inventions sont vraies. D'autres sont imaginées pour le futur."
+          },
+          {
+            "min": 12,
+            "text": "Le rideau de velours, au centre du mur… On dit qu'il cache les coulisses du musée. Il se lèvera quand toutes les galeries seront restaurées.",
+            "falc": "Le rideau rouge cache une salle secrète. Finis toutes les salles pour l'ouvrir."
+          }
+        ]
+      }
+    ]
+  },
   "rooms": [
     {
-      "id": "terre",
-      "name": "Salle Terre",
-      "theme": "climat, énergie, biodiversité, dépollution",
-      "description": "Une maison couverte de plantes grimpantes. Ici, la planète respire mieux en 2046.",
-      "falc": "La salle de la planète. On y voit des inventions qui protègent la nature.",
-      "tags": ["climat", "energie", "nature", "ocean"],
+      "id": "liens",
+      "name": "Galerie des Liens",
+      "short": "Liens",
+      "number": 1,
+      "theme": "interfaces neurales, hologrammes, preuve humaine et IA personnelle",
+      "description": "Un salon-atelier de 2038, entre ardoise et laiton. Ici, on a appris à se parler sans écran, à se toucher de loin… et à prouver qu'on est humain.",
+      "falc": "La salle des liens entre les gens. On y voit des inventions pour parler et se voir de loin.",
+      "tags": [
+        "numerique",
+        "ia",
+        "communication"
+      ],
       "difficulty": 1,
       "main": true,
-      "color": "#4f9f4c",
+      "color": "#4fd9e8",
+      "world": "liens",
+      "keyWork": "aegis",
+      "game": {
+        "type": "hidden",
+        "station": "Console d'archive",
+        "title": "Exploration des Archives",
+        "subtitle": "Le Noyau A.E.G.I.S. (2038) · Calibration HUD 3D",
+        "intro": "La console reconstitue l'atelier de 2038. Quatre inventions s'y cachent : déplace la loupe, écoute le radar et clique dès que tu en repères une.",
+        "done": "Archives reconstituées ! Les quatre tableaux de la galerie ont retrouvé leurs couleurs."
+      },
       "npcs": [
         {
-          "id": "jardinier",
-          "name": "Basile, le jardinier du musée",
-          "sprite": "npc-jardinier",
-          "x": 15, "y": 4,
+          "id": "okafor",
+          "name": "Dr Inès Okafor",
+          "role": "ingénieure d'A.E.G.I.S. (2038)",
+          "sprite": "okafor",
+          "real": false,
+          "x": 15.2,
+          "y": 8.4,
           "lines": [
-            { "min": 0, "text": "Les murs sont tout gris… Chaque souvenir que tu restaures fait repousser la vigne. On commence par les drones dépollueurs ?", "falc": "Les murs sont gris. Répare les souvenirs : les plantes vont repousser." },
-            { "min": 2, "text": "Regarde, le lierre revient ! La nature n'attendait qu'un coup de main.", "falc": "Bravo ! Les plantes reviennent." },
-            { "min": 4, "text": "Presque tout est vert. En 2046, on a appris à réparer au lieu de jeter. Ça commence aujourd'hui.", "falc": "Presque fini ! Réparer la planète, ça commence aujourd'hui." }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "humains",
-      "name": "Salle Humains",
-      "theme": "santé, accessibilité, éducation",
-      "description": "Un bâtiment blanc et lumineux, mi-clinique mi-école, avec un coin chaleureux plein de portraits.",
-      "falc": "La salle de la santé et de l'école. Des inventions pour soigner et apprendre.",
-      "tags": ["sante", "education", "accessibilite", "genetique"],
-      "difficulty": 2,
-      "main": true,
-      "color": "#8fc9f2",
-      "npcs": [
-        {
-          "id": "chercheuse",
-          "name": "Dre Awa Diallo, chercheuse de 2046",
-          "sprite": "npc-chercheuse",
-          "x": 15, "y": 3.6,
-          "lines": [
-            { "min": 0, "text": "Chaque traitement de 2046 repose sur une découverte d'aujourd'hui. Associe chaque œuvre à son héritage.", "falc": "Chaque invention vient d'une découverte d'aujourd'hui. Trouve laquelle." },
-            { "min": 3, "text": "Tu vois le fil ? CRISPR, ARN messager… les grandes idées mettent parfois vingt ans à soigner.", "falc": "Les grandes idées prennent du temps. Continue !" }
+            {
+              "min": 0,
+              "text": "Bienvenue dans mon atelier de 2038 ! Tes souvenirs sont brouillés : les quatre tableaux du mur sont voilés. La console d'archive, au centre, peut tout reconstituer. Cherche les quatre inventions cachées dans sa fresque.",
+              "falc": "Les tableaux sont voilés. Va à la console, au centre. Trouve les 4 inventions cachées."
+            },
+            {
+              "min": 2,
+              "text": "Ça revient ! Astuce : le radar de la loupe bat plus vite quand tu t'approches d'une invention.",
+              "falc": "Bravo ! Le radar va plus vite quand tu es près d'une invention."
+            },
+            {
+              "min": 4,
+              "text": "A.E.G.I.S. te salue, avec son petit humour britannique. Tous les liens sont restaurés : la roulette du Grand Hall t'attend.",
+              "falc": "Tout est réparé ! Retourne à la roulette du Grand Hall."
+            }
           ]
         },
         {
-          "id": "benevole",
-          "name": "Mme Odette, bénévole",
-          "sprite": "npc-benevole",
-          "x": 15, "y": 7.4,
+          "id": "hinton",
+          "name": "Geoffrey Hinton",
+          "role": "pionnier des réseaux de neurones",
+          "sprite": "hinton",
+          "real": true,
+          "x": 3.2,
+          "y": 9.2,
           "lines": [
-            { "min": 0, "text": "J'avais 70 ans en 2026. Grâce à l'exosquelette, je marche encore au marché tous les samedis !", "falc": "Grâce à une invention, je marche encore. C'est super." },
-            { "min": 4, "text": "Toutes ces personnes sur les portraits ont fait avancer les choses. Toi aussi, tu peux.", "falc": "Ces personnes ont aidé les autres. Toi aussi, tu peux." }
+            {
+              "min": 0,
+              "text": "Je suis Geoffrey Hinton. Dans les années 1980, j'ai aidé à faire « apprendre » les réseaux de neurones artificiels. En 2012, avec mes étudiants Alex Krizhevsky et Ilya Sutskever, notre réseau AlexNet a pulvérisé un concours de reconnaissance d'images : c'est le début de l'apprentissage profond moderne.",
+              "falc": "Je m'appelle Geoffrey Hinton. J'ai aidé les ordinateurs à apprendre. En 2012, notre programme a très bien reconnu des images."
+            },
+            {
+              "min": 2,
+              "text": "En 2024, j'ai reçu le prix Nobel de physique avec John Hopfield, pour nos travaux sur les réseaux de neurones. J'insiste aussi sur les risques de l'IA : une invention puissante demande de la prudence.",
+              "falc": "En 2024, j'ai eu le prix Nobel de physique. L'IA est puissante : il faut être prudent."
+            }
+          ]
+        },
+        {
+          "id": "feifei",
+          "name": "Fei-Fei Li",
+          "role": "chercheuse en vision par ordinateur",
+          "sprite": "feifei",
+          "real": true,
+          "x": 11.2,
+          "y": 11.4,
+          "lines": [
+            {
+              "min": 0,
+              "text": "Je suis Fei-Fei Li. En 2009, mon équipe a présenté ImageNet : des millions de photos annotées à la main pour apprendre aux machines à reconnaître le monde. C'est sur ImageNet qu'AlexNet a fait sensation en 2012.",
+              "falc": "Je m'appelle Fei-Fei Li. En 2009, j'ai créé ImageNet : des millions de photos pour apprendre aux ordinateurs à voir."
+            },
+            {
+              "min": 2,
+              "text": "Mon conseil pour 2046 : une IA doit rester « centrée sur l'humain ». Elle sert les gens, elle ne les remplace pas.",
+              "falc": "L'IA doit aider les gens, pas les remplacer."
+            }
           ]
         }
       ]
     },
     {
-      "id": "connexions",
-      "name": "Salle Connexions",
-      "theme": "coopération, communication, technologies utiles",
-      "description": "Une bibliothèque futuriste pleine d'écrans et de câbles lumineux qui relient le monde.",
-      "falc": "La salle des liens entre les gens. On parle, on s'aide, on explore l'espace.",
-      "tags": ["cooperation", "numerique", "espace", "education"],
+      "id": "vivant",
+      "name": "Galerie du Vivant",
+      "short": "Vivant",
+      "number": 2,
+      "theme": "santé augmentée, organes bio-imprimés, longévité et réparation cellulaire",
+      "description": "Un laboratoire-serre baigné de lumière. On y répare le vivant, cellule par cellule, de 2006 à 2040.",
+      "falc": "La salle de la santé. On y voit comment on soigne et répare le corps.",
+      "tags": [
+        "sante",
+        "genetique",
+        "medecine"
+      ],
       "difficulty": 2,
       "main": true,
-      "color": "#7d5cff",
+      "color": "#7cc46a",
+      "world": "vivant",
+      "keyWork": "sequenceur",
+      "game": {
+        "type": "dna",
+        "station": "Séquenceur Cellulaire",
+        "title": "Réparation de brin ADN",
+        "subtitle": "Le Séquenceur Cellulaire (2040)",
+        "intro": "Le brin d'ADN de tes souvenirs est abîmé : quatre bases manquent. Rappel : A s'apparie toujours avec T, et C avec G. Chaque base réparée restaure un souvenir.",
+        "done": "Brin réparé ! Les quatre souvenirs du Vivant sont revenus."
+      },
       "npcs": [
         {
-          "id": "bibliothecaire",
-          "name": "BIB-42, bibliothécaire un peu robot",
-          "sprite": "npc-bibliothecaire",
-          "x": 15, "y": 3.6,
+          "id": "technicien",
+          "name": "Noé",
+          "role": "technicien du Séquenceur (2040)",
+          "sprite": "technicien",
+          "real": false,
+          "x": 2.4,
+          "y": 11.2,
           "lines": [
-            { "min": 0, "text": "Bip. Mes archives sont dans le désordre. Peux-tu remettre les œuvres dans l'ordre sur la frise ?", "falc": "Bip. Mes livres sont mélangés. Aide-moi à les ranger par année." },
-            { "min": 3, "text": "Bip bip ! Indexation à 60 %. Les humains coopèrent mieux que mes algorithmes.", "falc": "Bip bip ! Ça avance bien." }
+            {
+              "min": 0,
+              "text": "Salut ! Le Séquenceur Cellulaire est caché tout au fond de la serre, à droite, derrière les bacs de culture. C'est lui qui répare ton brin de souvenirs.",
+              "falc": "Le Séquenceur est au fond, à droite, derrière les plantes."
+            },
+            {
+              "min": 4,
+              "text": "Brin réparé, souvenirs intacts. En 2040, on répare l'ADN comme on recoud un vêtement.",
+              "falc": "Tout est réparé. Bravo !"
+            }
+          ]
+        },
+        {
+          "id": "charpentier",
+          "name": "Emmanuelle Charpentier",
+          "role": "microbiologiste, prix Nobel de chimie 2020",
+          "sprite": "charpentier",
+          "real": true,
+          "x": 7.2,
+          "y": 8.2,
+          "lines": [
+            {
+              "min": 0,
+              "text": "Je suis Emmanuelle Charpentier, microbiologiste française. En 2012, avec Jennifer Doudna, nous avons montré que CRISPR-Cas9, un système de défense des bactéries, pouvait servir de « ciseaux génétiques » pour couper l'ADN à un endroit précis.",
+              "falc": "Je m'appelle Emmanuelle Charpentier. En 2012, avec Jennifer Doudna, on a trouvé des ciseaux pour couper l'ADN."
+            },
+            {
+              "min": 2,
+              "text": "Nous avons reçu le prix Nobel de chimie en 2020. Depuis, des patients atteints de drépanocytose ont été soignés grâce à cet outil : le premier traitement CRISPR a été autorisé fin 2023.",
+              "falc": "On a eu le prix Nobel en 2020. Ces ciseaux soignent déjà des malades."
+            }
+          ]
+        },
+        {
+          "id": "kariko",
+          "name": "Katalin Karikó",
+          "role": "biochimiste, prix Nobel de médecine 2023",
+          "sprite": "kariko",
+          "real": true,
+          "x": 12.6,
+          "y": 11.4,
+          "lines": [
+            {
+              "min": 0,
+              "text": "Je suis Katalin Karikó. Pendant des années, presque personne ne croyait à l'ARN messager comme médicament. En 2005, avec Drew Weissman, nous avons trouvé comment le modifier pour que le corps ne le rejette pas.",
+              "falc": "Je m'appelle Katalin Karikó. J'ai travaillé longtemps sur l'ARN messager, même quand personne n'y croyait."
+            },
+            {
+              "min": 2,
+              "text": "Ce travail a permis les vaccins à ARN messager contre la Covid-19, fin 2020. Drew et moi avons reçu le prix Nobel de médecine en 2023. Persévérer, ça paie !",
+              "falc": "Grâce à ça, on a eu des vaccins contre la Covid-19 en 2020. Prix Nobel en 2023 !"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "terre",
+      "name": "Galerie de la Terre",
+      "short": "Terre",
+      "number": 3,
+      "theme": "climat régénéré, géo-ingénierie douce, énergie orbitale et matériaux vivants",
+      "description": "Une prairie régénérée sous le ciel : ruches, arbres solaires, éoliennes et murs vivants. La planète respire mieux en 2046.",
+      "falc": "La salle de la planète. On y voit comment on protège le climat et la nature.",
+      "tags": [
+        "climat",
+        "energie",
+        "nature"
+      ],
+      "difficulty": 2,
+      "main": true,
+      "color": "#5d9b48",
+      "world": "terre",
+      "keyWork": "voile",
+      "game": {
+        "type": "beam",
+        "station": "Station de réception",
+        "title": "Alignement de faisceau énergétique",
+        "subtitle": "La Voile Solaire Orbitale (2042)",
+        "intro": "La Voile Solaire envoie son énergie par un faisceau. Tourne les quatre miroirs relais pour guider le faisceau jusqu'au récepteur. Chaque miroir aligné restaure un souvenir.",
+        "done": "Faisceau aligné ! L'énergie de l'orbite illumine les souvenirs de la Terre."
+      },
+      "npcs": [
+        {
+          "id": "jardinier",
+          "name": "Basile",
+          "role": "jardinier de la prairie",
+          "sprite": "jardinier",
+          "real": false,
+          "x": 3.4,
+          "y": 11.6,
+          "lines": [
+            {
+              "min": 0,
+              "text": "Bienvenue dans la prairie ! La station de réception de la Voile Solaire est tout en haut à droite, au-delà du ruisseau. Il faut traverser par le petit pont.",
+              "falc": "La station est en haut à droite. Passe par le petit pont."
+            },
+            {
+              "min": 4,
+              "text": "Les abeilles sont revenues, la Voile brille… En 2046, on répare au lieu de jeter.",
+              "falc": "La nature va mieux. Bravo !"
+            }
+          ]
+        },
+        {
+          "id": "masson",
+          "name": "Valérie Masson-Delmotte",
+          "role": "climatologue",
+          "sprite": "masson",
+          "real": true,
+          "x": 9.6,
+          "y": 9.4,
+          "lines": [
+            {
+              "min": 0,
+              "text": "Je suis Valérie Masson-Delmotte, climatologue. De 2015 à 2023, j'ai co-présidé le groupe I du GIEC, qui fait le point sur la science du climat. Nos rapports ont montré, sans ambiguïté, que les activités humaines réchauffent la planète.",
+              "falc": "Je m'appelle Valérie Masson-Delmotte. J'étudie le climat. Les humains réchauffent la planète."
+            },
+            {
+              "min": 2,
+              "text": "Bonne nouvelle : chaque dixième de degré compte, et les solutions existent. L'électricité solaire et éolienne est devenue l'une des moins chères au monde.",
+              "falc": "Chaque petit effort compte. Le soleil et le vent donnent de l'électricité pas chère."
+            }
+          ]
+        },
+        {
+          "id": "voiliere",
+          "name": "Capitaine Lys Moreau",
+          "role": "pilote de la Voile Solaire (2042)",
+          "sprite": "voiliere",
+          "real": false,
+          "x": 16.4,
+          "y": 11.8,
+          "lines": [
+            {
+              "min": 0,
+              "text": "Là-haut, à 36 000 km, ma voile de 2 km capte le soleil jour et nuit. Mais le faisceau est désaligné : aide-moi depuis la station de réception !",
+              "falc": "Ma voile est dans l'espace. Aide-moi à viser la station."
+            },
+            {
+              "min": 4,
+              "text": "Faisceau parfait. Ni fumée, ni nuit : de l'énergie propre en continu.",
+              "falc": "Merci ! L'énergie arrive."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "horizon",
+      "name": "Galerie de l'Horizon",
+      "short": "Horizon",
+      "number": 4,
+      "theme": "quantique, matière programmable, conquête spatiale et futur proche (2046+)",
+      "description": "Le pont d'observation d'une station spatiale. Par la grande baie, les étoiles ; dans la salle, les promesses de demain.",
+      "falc": "La salle de l'espace et du futur. On y voit des fusées, des étoiles et des ordinateurs du futur.",
+      "tags": [
+        "espace",
+        "quantique",
+        "futur"
+      ],
+      "difficulty": 3,
+      "main": true,
+      "color": "#7e8cf0",
+      "world": "horizon",
+      "keyWork": "capsule",
+      "game": {
+        "type": "capsule",
+        "station": "Capsule Temporelle",
+        "title": "Sceller un artefact du musée",
+        "subtitle": "La Capsule Temporelle 2066 (2046)",
+        "intro": "La capsule s'ouvrira en 2066. Range chaque souvenir dans le compartiment de la bonne année : choisis une carte, puis un compartiment. Chaque souvenir bien rangé est restauré.",
+        "done": "Capsule scellée ! Rendez-vous en 2066 pour l'ouvrir."
+      },
+      "npcs": [
+        {
+          "id": "mather",
+          "name": "John Mather",
+          "role": "astrophysicien, prix Nobel de physique 2006",
+          "sprite": "mather",
+          "real": true,
+          "x": 4.2,
+          "y": 9.2,
+          "lines": [
+            {
+              "min": 0,
+              "text": "Je suis John Mather. En 2006, j'ai reçu le prix Nobel de physique avec George Smoot pour le satellite COBE, qui a mesuré la lumière la plus ancienne de l'Univers. Ensuite, j'ai été le scientifique principal du télescope spatial James Webb.",
+              "falc": "Je m'appelle John Mather. J'ai eu le prix Nobel en 2006. J'ai travaillé sur le télescope James Webb."
+            },
+            {
+              "min": 2,
+              "text": "Webb a décollé le 25 décembre 2021. Son miroir doré de 6,5 m s'est déplié dans l'espace sans une seule panne : des milliers de personnes y ont travaillé pendant plus de vingt ans.",
+              "falc": "Webb est parti dans l'espace en 2021. Son grand miroir doré s'est ouvert tout seul."
+            }
+          ]
+        },
+        {
+          "id": "quantique",
+          "name": "Dr Aurèle Vidal",
+          "role": "ingénieur quantique (2037)",
+          "sprite": "quantique",
+          "real": false,
+          "x": 14.6,
+          "y": 8.6,
+          "lines": [
+            {
+              "min": 0,
+              "text": "Tu vois ce lustre doré ? C'est un ordinateur quantique, refroidi presque au zéro absolu. En 2019, la puce Sycamore de Google, avec 53 qubits, a réalisé en 200 secondes un calcul de test hors de portée des ordinateurs classiques de l'époque.",
+              "falc": "Ce lustre doré est un ordinateur quantique. Il calcule très vite, quand il a très froid."
+            },
+            {
+              "min": 2,
+              "text": "Le vrai défi, c'était de corriger les erreurs des qubits. Une fois maîtrisé, on a pu simuler des molécules et des matériaux… jusqu'à la matière programmable de 2037.",
+              "falc": "Il fallait corriger les erreurs. Après, on a pu inventer de nouveaux matériaux."
+            }
           ]
         },
         {
           "id": "astronaute",
-          "name": "Lina, astronaute",
-          "sprite": "npc-astronaute",
-          "x": 15, "y": 7.4,
+          "name": "Commandante Yasmine Diallo",
+          "role": "astronaute de la station (2046)",
+          "sprite": "astronaute",
+          "real": false,
+          "x": 17.2,
+          "y": 11.6,
           "lines": [
-            { "min": 0, "text": "J'ai construit la base lunaire avec des étudiants de douze pays. Personne ne va loin tout seul.", "falc": "J'ai construit une maison sur la Lune avec des étudiants. Ensemble, on va loin." },
-            { "min": 4, "text": "D'ici, la Terre ressemble à un musée flottant. Fragile et magnifique.", "falc": "Vue de la Lune, la Terre est belle et fragile." }
+            {
+              "min": 0,
+              "text": "Bienvenue à bord ! La Capsule Temporelle est rangée tout au fond, à gauche, près du hublot. Elle doit être scellée avant l'appareillage.",
+              "falc": "La capsule est au fond, à gauche, près du hublot."
+            },
+            {
+              "min": 4,
+              "text": "Capsule scellée. Les visiteurs de 2066 sauront ce qu'on a réussi ensemble.",
+              "falc": "C'est fini. Merci !"
+            }
           ]
         }
-      ]
-    },
-    {
-      "id": "atelier",
-      "name": "Atelier des Inventeurs farfelus",
-      "theme": "collection insolite, esprit concours Lépine",
-      "description": "Un atelier de bric et de broc, toit de travers et cheminée qui fume : des inventions drôles mais utiles.",
-      "falc": "L'atelier des inventions rigolotes mais utiles.",
-      "tags": ["quotidien", "humour", "energie"],
-      "difficulty": 1,
-      "main": false,
-      "color": "#c0603a",
-      "special": "lever",
-      "npcs": [
-        {
-          "id": "inventeur",
-          "name": "Gaston Boulon, inventeur",
-          "sprite": "npc-inventeur",
-          "x": 15, "y": 4,
-          "lines": [
-            { "min": 0, "text": "Le concours Lépine existe depuis 1901 ! Moi, j'ai perdu une chaussette dans la réserve… Tire le levier pour l'ouvrir.", "falc": "J'ai perdu une chaussette dans le placard. Tire le levier pour ouvrir." },
-            { "min": 2, "text": "Une invention farfelue, c'est juste une invention utile qui n'a pas encore trouvé son public !", "falc": "Une idée bizarre peut devenir utile." }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "hasards",
-      "name": "Galerie des Heureux Hasards",
-      "theme": "découvertes nées d'un accident ou d'un échec",
-      "description": "Un petit bâtiment mystérieux au toit étoilé. Un chat veille sur les découvertes accidentelles.",
-      "falc": "La salle des découvertes faites par hasard ou après une erreur.",
-      "tags": ["hasard", "sante", "quotidien"],
-      "difficulty": 3,
-      "main": false,
-      "color": "#3b2a6b",
-      "special": "codeDoor",
-      "npcs": [
-        {
-          "id": "conservatrice",
-          "name": "Séléna, conservatrice",
-          "sprite": "npc-conservatrice",
-          "x": 15, "y": 4,
-          "lines": [
-            { "min": 0, "text": "Ici, chaque œuvre est née d'une erreur. Les échecs sont des brouillons de réussite.", "falc": "Ici, les inventions viennent d'erreurs. Se tromper, ça aide." },
-            { "min": 2, "text": "Le chat garde un placard à code. On dit que le code est l'année du plus célèbre des hasards : une moisissure dans une boîte oubliée…", "falc": "Le placard a un code. C'est l'année où on a trouvé un médicament par hasard." }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "ephemere",
-      "name": "Exposition éphémère",
-      "theme": "exposition temporaire qui change à chaque visite",
-      "description": "Un chapiteau dont la bannière change à chaque visite.",
-      "falc": "Une expo qui change à chaque visite.",
-      "tags": ["numerique", "quotidien", "cooperation"],
-      "difficulty": 1,
-      "main": false,
-      "color": "#2ec4b6",
-      "goal": 4,
-      "npcs": [
-        {
-          "id": "guide-expo",
-          "name": "Malo, guide de l'expo",
-          "sprite": "npc-guide-expo",
-          "x": 15, "y": 4,
-          "lines": [
-            { "min": 0, "text": "Bienvenue ! Cette expo ne reste jamais pareille : reviens plus tard, la bannière aura changé.", "falc": "Cette expo change. Reviens plus tard pour en voir une autre." },
-            { "min": 3, "text": "Tu as l'œil ! Encore un souvenir et la salle sera validée.", "falc": "Encore un souvenir et c'est gagné." }
-          ]
-        }
-      ],
-      "exhibitions": [
-        { "id": "ndi20", "banner": "Nuit de l'Info – 20 ans", "works": ["ndi-hackathon", "ndi-lyceens", "ndi-eco", "ndi-archives"] },
-        { "id": "quotidien", "banner": "Objets du quotidien de 2040", "works": ["eph-frigo", "eph-velo", "eph-lampe", "eph-telephone"] }
       ]
     }
   ],
   "finalRoom": {
-    "id": "2046",
-    "name": "Salle 2046 – Musée complet de l'Humanité",
-    "description": "Un dôme futuriste, gris et fermé tant que toutes les salles ne sont pas restaurées.",
-    "falc": "La dernière salle. Elle s'ouvre quand toutes les autres sont finies.",
-    "message": "Ce musée n'existe pas encore. À toi de le remplir."
+    "id": "ephemere",
+    "name": "Le Pavillon Éphémère",
+    "short": "Éphémère",
+    "theme": "salle cachée : coulisses du projet, crédits de l'équipe et archives 2026",
+    "description": "Derrière le rideau de velours, les coulisses du musée : caisses, projecteurs et le Terminal des Créateurs.",
+    "falc": "La salle cachée. On y voit l'équipe qui a fait le musée.",
+    "keyObject": "Le Terminal des Créateurs (2026) · Livre d'or et crédits interactifs",
+    "message": "Ce musée n'existe pas encore. À toi de le remplir.",
+    "npcs": [
+      {
+        "id": "equipe",
+        "name": "L'équipe ChronoMuseum",
+        "role": "créateurs du musée (Nuit de l'Info 2026)",
+        "sprite": "equipe",
+        "real": false,
+        "x": 5.2,
+        "y": 8.6,
+        "lines": [
+          {
+            "min": 0,
+            "text": "Tu as trouvé les coulisses ! Ce musée a été construit en une nuit, pendant la Nuit de l'Info 2026. Le Terminal des Créateurs, au fond, garde le livre d'or et les crédits.",
+            "falc": "Bravo ! Ici, c'est l'équipe qui a fait le musée. Va au terminal, au fond."
+          }
+        ]
+      },
+      {
+        "id": "regisseuse",
+        "name": "Margaux",
+        "role": "régisseuse des archives 2026",
+        "sprite": "regisseuse",
+        "real": false,
+        "x": 15.4,
+        "y": 10.2,
+        "lines": [
+          {
+            "min": 0,
+            "text": "Ces caisses contiennent les archives de 2026 : des croquis, du café froid et beaucoup d'idées. La Nuit de l'Info existe depuis 2007 : des étudiants de toute la France codent du coucher au lever du soleil.",
+            "falc": "La Nuit de l'Info existe depuis 2007. Des étudiants codent toute la nuit."
+          }
+        ]
+      }
+    ]
   },
   "works": [
     {
-      "id": "drones-ocean", "room": "terre", "year": 2031, "rarity": "rare", "icon": "🛸", "alt": "Drone flottant ramassant des déchets plastiques",
-      "title": "Drones qui nettoient le plastique des océans",
-      "inventors": "Coopérative Mer Propre (Brest) et 300 lycéens bénévoles",
-      "why": "Des essaims de petits drones à voile repèrent les déchets plastiques, les ramassent et les confient à des bactéries qui les digèrent. Les plages se vident de plastique en dix ans.",
-      "falc": "Des petits robots flottants ramassent le plastique dans la mer. Des bactéries le mangent ensuite.",
-      "details": "Les drones fonctionnent au vent et au soleil ; ils rentrent au port quand leur cale est pleine.",
-      "heritage": { "label": "bactérie mangeuse de plastique Ideonella sakaiensis", "year": 2016, "fact": "Des chercheurs japonais décrivent en 2016 une bactérie capable de digérer le PET des bouteilles." },
-      "tags": ["ocean", "nature", "dechets"],
-      "puzzle": {
-        "type": "sort",
-        "intro": "Les drones ont faim ! Trie les déchets pour les nourrir : seuls les plastiques vont aux bactéries.",
-        "bins": ["Bactéries (plastique)", "Compost", "Verre"],
-        "items": [
-          { "label": "Bouteille en PET", "bin": 0 },
-          { "label": "Épluchures de pomme", "bin": 1 },
-          { "label": "Pot de confiture en verre", "bin": 2 },
-          { "label": "Filet de pêche en plastique", "bin": 0 }
-        ],
-        "hints": ["PET veut dire polyéthylène téréphtalate : c'est un plastique.", "Les restes de fruits vont au compost, le verre se recycle à part."]
-      }
+      "id": "subvocal",
+      "plate": "SubVocal-1",
+      "room": "liens",
+      "year": 2029,
+      "real": false,
+      "rarity": "rare",
+      "icon": "🎧",
+      "image": "assets/paintings/liens-subvocal.jpg",
+      "alt": "Tableau : une oreillette en céramique nacrée et laiton, posée près d'un buste d'étude acoustique",
+      "title": "Le SubVocal-1",
+      "subtitle": "L'oreillette de pensée silencieuse",
+      "inventors": "Consortium Neuro-Lingua (Kyoto / Zurich)",
+      "why": "À la fin des années 2020, les claviers, les microphones et les écrans tactiles ont commencé à disparaître de l'espace public, jugés trop intrusifs et bruyants. Ce transducteur ergonomique en céramique nacrée se logeait derrière le pavillon de l'oreille et captait les micro-impulsions neuromusculaires subvocales à la base de la mâchoire. Il suffisait de formuler mentalement une phrase, sans émettre le moindre son ni bouger les lèvres, pour qu'elle soit décodée, traduite instantanément dans 84 langues et transmise par conduction osseuse à son interlocuteur.",
+      "falc": "Une oreillette qui lit les mots qu'on pense, sans parler. Elle traduit dans 84 langues.",
+      "details": "Premier modèle grand public à autonomie thermique cutanée (alimenté par la chaleur corporelle) ; boîtier en zircone poli et articulations en laiton brossé.",
+      "clue": "Dissimulé près d'un buste d'étude acoustique ou d'un combiné téléphonique ancien sur l'établi.",
+      "heritage": {
+        "label": "AlterEgo, interface de parole silencieuse du MIT Media Lab",
+        "year": 2018,
+        "fact": "En 2018, Arnav Kapur (MIT Media Lab) présente AlterEgo, un casque qui capte les signaux de la parole intérieure au niveau de la mâchoire."
+      },
+      "tags": [
+        "communication",
+        "numerique"
+      ]
     },
     {
-      "id": "fusion-grid", "room": "terre", "year": 2034, "rarity": "legendaire", "icon": "⚛️", "alt": "Petit soleil artificiel au centre d'un anneau",
-      "title": "Premier réseau électrique alimenté par la fusion",
-      "inventors": "Consortium européen Héliodore, dirigé par l'ingénieure Inès Ferrand",
-      "why": "Pour la première fois, une centrale à fusion fournit du courant à une ville en continu, sans gaz à effet de serre ni déchets à vie longue.",
-      "falc": "Une centrale fait de l'électricité comme le Soleil. Elle ne pollue pas l'air.",
-      "details": "La fusion assemble des noyaux légers ; elle produit beaucoup d'énergie avec très peu de combustible.",
-      "heritage": { "label": "première ignition en fusion au NIF", "year": 2022, "fact": "En décembre 2022, le National Ignition Facility (États-Unis) obtient plus d'énergie de fusion que l'énergie laser reçue par la cible." },
-      "tags": ["energie", "climat"],
-      "puzzle": {
-        "type": "choice",
-        "question": "Quelle étoile la fusion nucléaire imite-t-elle ?",
-        "options": ["Le Soleil", "La Lune", "L'étoile Polaire, parce qu'elle est fixe"],
-        "answer": 0,
-        "hints": ["Elle nous éclaire tous les jours.", "La Lune n'est pas une étoile !"]
-      }
+      "id": "sceau-agora",
+      "plate": "Sceau Agora",
+      "room": "liens",
+      "year": 2031,
+      "real": false,
+      "rarity": "commune",
+      "icon": "🔏",
+      "image": "assets/paintings/liens-sceau-agora.jpg",
+      "alt": "Tableau : un médaillon hexagonal en verre irisé, gravé de circuits dorés, cerclé de titane",
+      "title": "Le Sceau Agora",
+      "subtitle": "Le passeport biométrique d'authenticité humaine",
+      "inventors": "Fondation Protocole Agora",
+      "why": "Lors de la crise dite de la « Grande Saturation » de 2030, plus de 95 % des échanges vocaux, textuels et visuels en ligne étaient générés par des agents synthétiques indiscernables des humains. Ce médaillon hexagonal en verre borosilicate lisait en continu la signature électrocardiographique unique et le pouls micro-vasculaire de son porteur. Il apposait ainsi une clé cryptographique vivante sur chaque message ou prise de parole, prouvant de manière infalsifiable qu'un être humain réel se trouvait derrière l'écran.",
+      "falc": "Un médaillon qui prouve qu'un vrai humain parle, et pas une machine.",
+      "details": "Verre borosilicate irisé gravé au laser avec circuits conducteurs en or ; cerclage octogonal en titane brossé haute résistance.",
+      "clue": "Posé près d'un terminal de correspondance ou accroché à un manteau d'époque.",
+      "heritage": {
+        "label": "le CAPTCHA, test pour distinguer humains et machines",
+        "year": 2003,
+        "fact": "En 2003, Luis von Ahn, Manuel Blum et leurs collègues de Carnegie Mellon publient le terme CAPTCHA : un test qu'un humain réussit mais pas un programme."
+      },
+      "tags": [
+        "numerique",
+        "ia"
+      ]
     },
     {
-      "id": "ville-sans-voiture", "room": "terre", "year": 2036, "rarity": "rare", "icon": "🚲", "alt": "Rue arborée remplie de vélos et de tramways",
-      "title": "Première ville sans voiture et neutre en carbone",
-      "inventors": "Les habitants de Lumen-sur-Loire, ville pilote",
-      "why": "Tramways, vélos, rues-jardins : une ville de 200 000 habitants atteint la neutralité carbone et redonne ses rues aux enfants.",
-      "falc": "Une ville sans voitures. Les gens se déplacent en vélo et en tram. L'air est propre.",
-      "details": "Les anciens parkings sont devenus des potagers et des places de jeux.",
-      "heritage": { "label": "Accord de Paris sur le climat", "year": 2015, "fact": "En 2015, 195 pays s'engagent à limiter le réchauffement nettement en dessous de 2 °C." },
-      "tags": ["climat", "cooperation", "ville"],
-      "puzzle": { "type": "heritage", "hints": ["C'est un accord signé par presque tous les pays du monde.", "Il porte le nom d'une capitale européenne."] }
+      "id": "chambre-miroir",
+      "plate": "Chambre Miroir",
+      "room": "liens",
+      "year": 2034,
+      "real": false,
+      "rarity": "rare",
+      "icon": "🪞",
+      "image": "assets/paintings/liens-chambre-miroir.jpg",
+      "alt": "Tableau : un projecteur à lentilles concentriques de quartz sur un socle de bronze, projetant une silhouette lumineuse",
+      "title": "La Chambre Miroir",
+      "subtitle": "Le projecteur de co-présence holographique",
+      "inventors": "Atelier Lumina-Tactile (Lyon)",
+      "why": "Exposée ici dans sa version domestique de salon, la Chambre Miroir a définitivement mis fin à l'ère des appels vidéo sur écran plat. Ses lentilles concentriques à champ lumineux reconstituaient le relief et le regard d'un proche à l'échelle 1:1 au milieu de la pièce, sans nécessiter le port d'un casque. Simultanément, ses émetteurs ultrasoniques focalisés créaient des zones de pression dans l'air, reproduisant la sensation thermique et tactile d'une poignée de main ou d'une présence physique à travers les continents.",
+      "falc": "Un projecteur qui fait apparaître un proche en 3D, en vrai taille, dans le salon.",
+      "details": "Lentille centrale à étages en cristal de quartz ; socle dissipateur thermique en bronze anodisé avec capteur optique grand-angle.",
+      "clue": "Posé sur une table basse au centre du salon, projetant une silhouette lumineuse.",
+      "heritage": {
+        "label": "Project Starline, cabine de visioconférence en 3D de Google",
+        "year": 2021,
+        "fact": "En 2021, Google présente Project Starline : une cabine qui affiche son interlocuteur en relief, à taille réelle, sans lunettes."
+      },
+      "tags": [
+        "communication",
+        "numerique"
+      ]
     },
     {
-      "id": "recifs", "room": "terre", "year": 2038, "rarity": "rare", "icon": "🪸", "alt": "Récif de corail coloré entouré de poissons",
-      "title": "Récifs coralliens restaurés",
-      "inventors": "Réseau Corail Vivant : plongeurs, pêcheurs et biologistes de l'océan Indien",
-      "why": "Des millions de larves de corail élevées à terre sont replantées : des récifs déclarés morts redeviennent des nurseries à poissons.",
-      "falc": "Des plongeurs replantent des coraux. Les poissons reviennent.",
-      "details": "Les coraux choisis résistent mieux aux vagues de chaleur.",
-      "heritage": { "label": "réensemencement des coraux par larves sur la Grande Barrière", "year": 2016, "fact": "Dès 2016, des chercheurs australiens réensemencent des récifs abîmés avec des larves de corail récoltées lors de la ponte." },
-      "tags": ["ocean", "nature"],
-      "puzzle": { "type": "bluff", "hints": ["Les coraux sont des animaux, pas des plantes.", "Le Croupier aime changer les années…"] }
+      "id": "aegis",
+      "plate": "A.E.G.I.S. & V-1",
+      "room": "liens",
+      "year": 2038,
+      "real": false,
+      "rarity": "legendaire",
+      "icon": "🔮",
+      "image": "assets/paintings/liens-aegis.jpg",
+      "alt": "Tableau : une sphère à processeur sur un socle de laiton, entourée d'un globe holographique et d'une paire de lunettes fines",
+      "title": "Le Noyau A.E.G.I.S. & Lunettes V-1",
+      "subtitle": "Le premier majordome cognitif domestique",
+      "inventors": "Stark-Vanguard Dynamics (Genève / Austin)",
+      "why": "Inspiré directement par les fantasmes de la science-fiction du début du XXIe siècle, le système A.E.G.I.S. (Autonomous Executive & General Intelligence Sphere) a marqué la fin des applications séparées et des interfaces complexes. Couplé à une paire de lunettes ultra-légères dépourvues de verre épais, ce noyau domestique calculait l'intégralité des données localement, projetait des plans d'ingénierie et des simulations en 3D directement sur la rétine de son utilisateur, et dialoguait avec une voix posée dotée d'un humour britannique discret.",
+      "falc": "Un assistant intelligent à la maison, avec des lunettes qui affichent des images en 3D.",
+      "details": "Sphère centrale à processeur photonique local sur socle en laiton ; monture en titane brossé à projection rétinienne directe sans latence.",
+      "clue": "Trônant sur le bureau principal d'ingénierie, entouré de schémas flottants.",
+      "heritage": {
+        "label": "ChatGPT, l'assistant conversationnel grand public",
+        "year": 2022,
+        "fact": "Le 30 novembre 2022, OpenAI ouvre ChatGPT au public : en deux mois, il compte environ 100 millions d'utilisateurs."
+      },
+      "tags": [
+        "ia",
+        "numerique"
+      ]
     },
     {
-      "id": "ozone", "room": "terre", "year": 2042, "rarity": "commune", "icon": "🌍", "alt": "La Terre entourée d'un bouclier bleu",
-      "title": "Couche d'ozone entièrement reconstituée",
-      "inventors": "Toute l'humanité, et les scientifiques de l'atmosphère qui l'ont mesurée",
-      "why": "Le trou au-dessus de l'Antarctique se referme : la preuve qu'un accord mondial peut réparer une erreur planétaire.",
-      "falc": "Le trou dans le ciel est réparé. Tous les pays ont aidé.",
-      "details": "Les gaz CFC, interdits, ont lentement quitté l'atmosphère.",
-      "heritage": { "label": "Protocole de Montréal, dont les effets sont observés depuis les années 2010", "year": 1987, "fact": "Signé en 1987, le Protocole de Montréal interdit les gaz CFC ; la reconstitution de la couche d'ozone est observée depuis les années 2010." },
-      "tags": ["climat", "cooperation"],
-      "puzzle": { "type": "order", "hints": ["Commence par la plus ancienne œuvre.", "La fusion arrive avant la ville sans voiture."] }
-    },
-
-    {
-      "id": "ecole-ouverte", "room": "humains", "year": 2032, "rarity": "commune", "icon": "🎓", "alt": "Tablette affichant une salle de classe ouverte",
-      "title": "École en ligne gratuite et ouverte à tous",
-      "inventors": "Fondation Tableau Noir, réseau de 50 000 enseignants bénévoles",
-      "why": "Des cours de qualité, gratuits, dans toutes les langues et adaptés à chaque handicap : apprendre ne dépend plus de l'endroit où l'on naît.",
-      "falc": "Une école sur Internet. Elle est gratuite pour tout le monde.",
-      "details": "Chaque leçon existe en version audio, en langue des signes et en FALC.",
-      "heritage": { "label": "Wikipédia, encyclopédie libre", "year": 2001, "fact": "Lancée en 2001, Wikipédia montre qu'un savoir écrit par tous peut être offert à tous." },
-      "tags": ["education", "accessibilite", "numerique"],
-      "puzzle": {
-        "type": "choice",
-        "question": "Que signifie FALC, utilisé par l'école ouverte ?",
-        "options": ["Facile à lire et à comprendre", "Format accéléré de leçons connectées", "Fichier audio long et complet"],
-        "answer": 0,
-        "hints": ["C'est une méthode pour écrire simplement.", "Le « F » veut dire « Facile »."]
-      }
+      "id": "ips",
+      "plate": "Cellules iPS",
+      "room": "vivant",
+      "year": 2006,
+      "real": true,
+      "rarity": "rare",
+      "icon": "🧫",
+      "alt": "Boîte de Petri contenant des cellules souches lumineuses",
+      "title": "Les cellules souches pluripotentes induites (iPS)",
+      "subtitle": "Remonter le temps d'une cellule",
+      "inventors": "Shinya Yamanaka et Kazutoshi Takahashi (université de Kyoto)",
+      "why": "En 2006, Shinya Yamanaka montre qu'en activant seulement quatre gènes, on peut transformer une cellule adulte de souris en cellule souche capable de devenir n'importe quel type de cellule. En 2007, son équipe y parvient avec des cellules humaines. Plus besoin d'embryons : on peut fabriquer des cellules sur mesure à partir de la peau d'un patient.",
+      "falc": "En 2006, on apprend à transformer une cellule de peau en cellule qui peut tout devenir.",
+      "details": "Les quatre gènes sont appelés « facteurs de Yamanaka » (Oct4, Sox2, Klf4, c-Myc). Prix Nobel de médecine 2012, partagé avec John Gurdon.",
+      "heritage": {
+        "label": "la brebis Dolly, premier mammifère cloné à partir d'une cellule adulte",
+        "year": 1996,
+        "fact": "En 1996, au Roslin Institute (Écosse), naît Dolly : la preuve qu'une cellule adulte peut être « reprogrammée »."
+      },
+      "tags": [
+        "sante",
+        "genetique"
+      ]
     },
     {
-      "id": "pansement", "room": "humains", "year": 2033, "rarity": "commune", "icon": "🩹", "alt": "Pansement qui change de couleur",
-      "title": "Pansement intelligent qui détecte les infections",
-      "inventors": "Startup Cicatrix (Lyon), fondée par deux infirmières",
-      "why": "Le pansement change de couleur dès qu'une infection commence : on soigne plus tôt et on utilise moins d'antibiotiques.",
-      "falc": "Un pansement change de couleur si la plaie s'infecte.",
-      "details": "Ses capteurs souples, fins comme un cheveu, mesurent la température et l'acidité de la plaie.",
-      "heritage": { "label": "isolement du graphène", "year": 2004, "fact": "En 2004, Andre Geim et Konstantin Novoselov isolent le graphène, matériau ultrafin utilisé dans les capteurs souples (Nobel 2010)." },
-      "tags": ["sante"],
-      "puzzle": { "type": "bluff", "hints": ["Le graphène est une couche d'atomes de carbone.", "Méfie-toi des dates trop rondes."] }
+      "id": "crispr",
+      "plate": "CRISPR-Cas9",
+      "room": "vivant",
+      "year": 2012,
+      "real": true,
+      "rarity": "legendaire",
+      "icon": "✂️",
+      "alt": "Des ciseaux moléculaires coupant une double hélice d'ADN",
+      "title": "CRISPR-Cas9, les ciseaux génétiques",
+      "subtitle": "Corriger l'ADN avec précision",
+      "inventors": "Emmanuelle Charpentier et Jennifer Doudna",
+      "why": "En juin 2012, Emmanuelle Charpentier et Jennifer Doudna publient la preuve qu'un système de défense des bactéries, CRISPR-Cas9, peut être programmé pour couper l'ADN à un endroit choisi. Cet outil simple et bon marché a transformé la biologie : recherche, agriculture, et premiers traitements de maladies génétiques comme la drépanocytose (autorisé fin 2023).",
+      "falc": "En 2012, deux chercheuses trouvent des ciseaux pour couper l'ADN au bon endroit. Cela soigne des maladies.",
+      "details": "Prix Nobel de chimie 2020, attribué à Emmanuelle Charpentier et Jennifer Doudna : c'était la première fois que deux femmes le partageaient seules.",
+      "heritage": {
+        "label": "les répétitions CRISPR, repérées dans l'ADN d'une bactérie",
+        "year": 1987,
+        "fact": "En 1987, Yoshizumi Ishino et son équipe (université d'Osaka) remarquent d'étranges séquences répétées dans l'ADN de la bactérie E. coli."
+      },
+      "tags": [
+        "genetique",
+        "sante"
+      ]
     },
     {
-      "id": "exosquelette", "room": "humains", "year": 2035, "rarity": "rare", "icon": "🦿", "alt": "Personne marchant avec un exosquelette léger",
-      "title": "Exosquelette léger accessible à tous ceux qui en ont besoin",
-      "inventors": "Atelier coopératif Pas-à-Pas et ses utilisateurs testeurs",
-      "why": "Un exosquelette de 3 kg, remboursé et réparable, permet à des personnes paralysées ou âgées de marcher à nouveau.",
-      "falc": "Une armure légère aide les gens à marcher.",
-      "details": "Il se commande par la pensée grâce à un petit implant.",
-      "heritage": { "label": "interface cerveau-moelle épinière qui a fait remarcher un homme paralysé", "year": 2023, "fact": "En 2023, une équipe suisse et française permet à un homme paralysé de remarcher grâce à un « pont numérique » entre cerveau et moelle épinière." },
-      "tags": ["sante", "accessibilite"],
-      "puzzle": { "type": "heritage", "hints": ["Ça relie le cerveau aux jambes.", "C'est une découverte de 2023."] }
+      "id": "organes",
+      "plate": "Rein bio-imprimé",
+      "room": "vivant",
+      "year": 2035,
+      "real": false,
+      "rarity": "rare",
+      "icon": "🫘",
+      "alt": "Un rein rosé imprimé couche par couche dans une bio-imprimante",
+      "title": "Le rein bio-imprimé sur mesure",
+      "subtitle": "La fin des listes d'attente",
+      "inventors": "Réseau hospitalier Organa (Lyon, Boston, Séoul)",
+      "why": "À partir des propres cellules du patient, reprogrammées puis déposées couche par couche avec leurs vaisseaux sanguins, la bio-imprimante fabrique un rein compatible en six semaines. Aucun rejet, aucun donneur à attendre : en 2035, les listes d'attente de greffe de rein disparaissent dans plusieurs pays.",
+      "falc": "Une machine imprime un nouveau rein avec les cellules du malade. Plus besoin d'attendre un donneur.",
+      "details": "L'encre biologique contient des cellules iPS différenciées et un gel nourricier qui se résorbe une fois l'organe vascularisé.",
+      "heritage": {
+        "label": "les premières vessies fabriquées en laboratoire et greffées",
+        "year": 2006,
+        "fact": "En 2006, Anthony Atala publie dans The Lancet les résultats de vessies cultivées à partir des cellules de jeunes patients puis greffées."
+      },
+      "tags": [
+        "sante",
+        "medecine"
+      ]
     },
     {
-      "id": "crispr-injection", "room": "humains", "year": 2037, "rarity": "legendaire", "icon": "🧬", "alt": "Double hélice d'ADN réparée",
-      "title": "Maladie génétique guérie en une seule injection",
-      "inventors": "Hôpital universitaire de Dakar et réseau Gènes Solidaires",
-      "why": "Une seule injection corrige la mutation responsable d'une maladie du sang : des milliers d'enfants guéris, à prix coûtant.",
-      "falc": "Une piqûre répare une erreur dans le corps. Des enfants guérissent.",
-      "details": "Les « ciseaux génétiques » coupent l'ADN à l'endroit exact de l'erreur.",
-      "heritage": { "label": "ciseaux génétiques CRISPR-Cas9", "year": 2012, "fact": "En 2012, Emmanuelle Charpentier et Jennifer Doudna décrivent CRISPR-Cas9, prix Nobel de chimie 2020." },
-      "tags": ["sante", "genetique"],
-      "puzzle": { "type": "heritage", "hints": ["On les appelle des « ciseaux génétiques ».", "Prix Nobel 2020, deux chercheuses."] }
+      "id": "sequenceur",
+      "plate": "Séquenceur Cellulaire",
+      "room": "vivant",
+      "year": 2040,
+      "real": false,
+      "rarity": "legendaire",
+      "icon": "🧬",
+      "alt": "Une machine blanche sous dôme de verre, réparant un brin d'ADN lumineux",
+      "title": "Le Séquenceur Cellulaire",
+      "subtitle": "Réparer l'ADN directement dans le corps",
+      "inventors": "Institut Rosalind (Paris) et Consortium Helix",
+      "why": "Le Séquenceur lit l'ADN d'un patient en quelques minutes, repère les erreurs responsables d'une maladie, puis guide des nano-réparateurs qui corrigent le brin directement dans les cellules. Des maladies génétiques autrefois incurables se soignent en une seule séance.",
+      "falc": "Une machine lit l'ADN et le répare directement dans le corps.",
+      "details": "Il porte le nom de Rosalind Franklin, dont les clichés aux rayons X ont révélé la forme en double hélice de l'ADN en 1952.",
+      "heritage": {
+        "label": "le premier génome humain lu entièrement, sans aucun trou",
+        "year": 2022,
+        "fact": "En 2022, le consortium Telomere-to-Telomere publie la première séquence vraiment complète du génome humain."
+      },
+      "tags": [
+        "genetique",
+        "medecine"
+      ]
     },
     {
-      "id": "vaccin-grippe", "room": "humains", "year": 2040, "rarity": "legendaire", "icon": "💉", "alt": "Seringue entourée d'un bouclier",
-      "title": "Vaccin universel contre la grippe",
-      "inventors": "Alliance mondiale des instituts de santé publique",
-      "why": "Un seul vaccin protège contre toutes les grippes, même les nouvelles : fini la course annuelle contre les virus.",
-      "falc": "Un vaccin protège contre toutes les grippes.",
-      "details": "Il cible les parties du virus qui ne changent jamais.",
-      "heritage": { "label": "vaccins à ARN messager", "year": 2020, "fact": "En 2020, les premiers vaccins à ARN messager sont autorisés ; Katalin Karikó et Drew Weissman reçoivent le Nobel 2023." },
-      "tags": ["sante", "cooperation"],
-      "puzzle": { "type": "order", "hints": ["L'école ouverte est la plus ancienne.", "Le vaccin est la plus récente."] }
-    },
-
-    {
-      "id": "traducteur", "room": "connexions", "year": 2035, "rarity": "rare", "icon": "🗣️", "alt": "Deux bulles de dialogue dans des langues différentes",
-      "title": "Traducteur instantané gratuit pour toutes les langues",
-      "inventors": "Collectif Babel Ouvert, linguistes et locuteurs de 7 000 langues",
-      "why": "Même les langues rares, parlées par quelques centaines de personnes, sont traduites en direct : plus personne n'est exclu d'une conversation.",
-      "falc": "Un appareil traduit toutes les langues. Tout le monde se comprend.",
-      "details": "Les communautés gardent le contrôle des données de leur langue.",
-      "heritage": { "label": "architecture Transformer pour l'apprentissage automatique", "year": 2017, "fact": "En 2017, l'article « Attention Is All You Need » présente l'architecture Transformer, base des traducteurs automatiques modernes." },
-      "tags": ["numerique", "cooperation", "accessibilite"],
-      "puzzle": {
-        "type": "choice",
-        "question": "Combien de langues environ sont parlées dans le monde aujourd'hui ?",
-        "options": ["Environ 7 000", "Environ 70", "Environ 700 000"],
-        "answer": 0,
-        "hints": ["C'est beaucoup plus que le nombre de pays (environ 200).", "C'est entre mille et dix mille."]
-      }
+      "id": "paris",
+      "plate": "Accord de Paris",
+      "room": "terre",
+      "year": 2015,
+      "real": true,
+      "rarity": "legendaire",
+      "icon": "🌍",
+      "alt": "Des mains de toutes les couleurs autour d'un globe terrestre",
+      "title": "L'Accord de Paris sur le climat",
+      "subtitle": "Le monde s'engage ensemble",
+      "inventors": "Les 196 parties de la COP21 (Paris)",
+      "why": "Le 12 décembre 2015, à la COP21, presque tous les pays du monde adoptent l'Accord de Paris : contenir le réchauffement nettement en dessous de 2 °C, et poursuivre les efforts pour le limiter à 1,5 °C. Chaque pays s'engage à réduire ses émissions et à revoir ses objectifs à la hausse tous les cinq ans.",
+      "falc": "En 2015, presque tous les pays promettent ensemble de lutter contre le réchauffement du climat.",
+      "details": "C'est un accord « universel » : pour la première fois, pays riches et pays en développement prennent tous des engagements.",
+      "heritage": {
+        "label": "la création du GIEC, groupe d'experts sur le climat",
+        "year": 1988,
+        "fact": "En 1988, l'ONU crée le GIEC pour faire régulièrement le bilan de la science du climat."
+      },
+      "tags": [
+        "climat",
+        "cooperation"
+      ]
     },
     {
-      "id": "entraide", "room": "connexions", "year": 2039, "rarity": "commune", "icon": "🤝", "alt": "Deux mains qui se serrent devant une carte de l'Europe",
-      "title": "Réseau d'entraide entre voisins à l'échelle européenne",
-      "inventors": "Association Voisins Sans Frontières",
-      "why": "Prêter une perceuse, garder un chat, aider aux devoirs : un réseau public et sans publicité relie 100 millions de voisins.",
-      "falc": "Un site aide les voisins à s'entraider. Il est gratuit et sans publicité.",
-      "details": "Le réseau est un logiciel libre géré par ses membres.",
-      "heritage": { "label": "World Wide Web, versé dans le domaine public", "year": 1993, "fact": "Proposé au CERN en 1989, le Web est versé dans le domaine public en 1993 : tout le monde peut l'utiliser librement." },
-      "tags": ["cooperation", "numerique"],
-      "puzzle": { "type": "bluff", "hints": ["Le Web est né en Europe.", "Le CERN est près de Genève."] }
+      "id": "solaire",
+      "plate": "Solaire pour tous",
+      "room": "terre",
+      "year": 2020,
+      "real": true,
+      "rarity": "commune",
+      "icon": "☀️",
+      "alt": "Un champ de panneaux solaires sous un grand soleil",
+      "title": "Le solaire, électricité la moins chère de l'histoire",
+      "subtitle": "Quand l'énergie propre devient la plus économique",
+      "inventors": "Des milliers d'ingénieurs, d'usines et de chercheurs du monde entier",
+      "why": "En 2020, l'Agence internationale de l'énergie constate que les meilleures centrales solaires produisent l'électricité la moins chère jamais vue. Le prix des panneaux a été divisé par plus de dix en dix ans : produire proprement devient aussi le choix le plus économique.",
+      "falc": "En 2020, l'électricité du soleil devient la moins chère du monde.",
+      "details": "Constat publié dans le World Energy Outlook 2020 de l'AIE pour les projets les mieux financés.",
+      "heritage": {
+        "label": "la première cellule solaire en silicium pratique",
+        "year": 1954,
+        "fact": "En 1954, aux Bell Labs, Daryl Chapin, Calvin Fuller et Gerald Pearson présentent la première cellule solaire en silicium vraiment utilisable."
+      },
+      "tags": [
+        "energie",
+        "climat"
+      ]
     },
     {
-      "id": "telescope-lune", "room": "connexions", "year": 2041, "rarity": "legendaire", "icon": "🔭", "alt": "Télescope géant posé sur la face cachée de la Lune",
-      "title": "Télescope géant sur la face cachée de la Lune",
-      "inventors": "Agences spatiales de 30 pays et 2 000 astronomes amateurs",
-      "why": "À l'abri du bruit radio de la Terre, il écoute l'aube de l'Univers et repère des planètes où l'eau pourrait couler.",
-      "falc": "Un très grand télescope sur la Lune regarde très loin dans l'espace.",
-      "details": "Ses données sont publiques : n'importe qui peut chercher une nouvelle planète.",
-      "heritage": { "label": "télescope spatial James Webb", "year": 2021, "fact": "Lancé le 25 décembre 2021, le télescope James Webb observe les premières galaxies de l'Univers." },
-      "tags": ["espace", "cooperation"],
-      "puzzle": { "type": "heritage", "hints": ["Il a été lancé un jour de Noël.", "Il porte le nom d'un ancien administrateur de la NASA."] }
+      "id": "beton-vivant",
+      "plate": "Matériaux vivants",
+      "room": "terre",
+      "year": 2034,
+      "real": false,
+      "rarity": "rare",
+      "icon": "🧱",
+      "alt": "Un mur couvert de mousses et de fleurs, dont les fissures se referment",
+      "title": "Les matériaux vivants autoréparants",
+      "subtitle": "Des murs qui cicatrisent et respirent",
+      "inventors": "Atelier BioBâti (Delft, Marseille)",
+      "why": "Ce béton contient des bactéries dormantes et des micro-algues. Quand une fissure apparaît, l'eau les réveille : elles produisent du calcaire qui la referme, tout en captant du CO₂. Les façades vivantes de 2034 abritent aussi mousses et insectes pollinisateurs.",
+      "falc": "Des murs avec des bactéries qui réparent les fissures toutes seules et nettoient l'air.",
+      "details": "Un bâtiment en matériaux vivants dure deux fois plus longtemps et capte du carbone au lieu d'en émettre.",
+      "heritage": {
+        "label": "le béton bactérien auto-cicatrisant d'Henk Jonkers",
+        "year": 2015,
+        "fact": "En 2015, le microbiologiste Henk Jonkers (TU Delft) est finaliste du Prix de l'inventeur européen pour son béton qui se répare grâce à des bactéries."
+      },
+      "tags": [
+        "nature",
+        "climat"
+      ]
     },
     {
-      "id": "base-lunaire", "room": "connexions", "year": 2044, "rarity": "rare", "icon": "🌙", "alt": "Petite base sur la Lune avec des étudiants",
-      "title": "Base lunaire construite par des étudiants",
-      "inventors": "Programme Erasmus Lune : 400 étudiants de 12 pays",
-      "why": "Une base imprimée en 3D avec la poussière lunaire, conçue et assemblée par des étudiants : l'espace devient une salle de classe.",
-      "falc": "Des étudiants ont construit une maison sur la Lune.",
-      "details": "Les briques sont fabriquées avec la poussière de la Lune.",
-      "heritage": { "label": "fusées réutilisables (premier atterrissage d'un premier étage orbital)", "year": 2015, "fact": "En décembre 2015, le premier étage d'une fusée orbitale atterrit pour la première fois à la verticale, ouvrant la voie aux fusées réutilisables." },
-      "tags": ["espace", "education", "cooperation"],
-      "puzzle": { "type": "order", "hints": ["Le traducteur arrive en premier.", "La Nuit de l'Info mondiale est en 2046."] }
+      "id": "voile",
+      "plate": "Voile Solaire",
+      "room": "terre",
+      "year": 2042,
+      "real": false,
+      "rarity": "legendaire",
+      "icon": "⛵",
+      "alt": "Une immense voile dorée en orbite, envoyant un faisceau vers la Terre",
+      "title": "La Voile Solaire Orbitale",
+      "subtitle": "L'énergie du soleil, jour et nuit",
+      "inventors": "Agence spatiale européenne et coopérative Helios",
+      "why": "En orbite à 36 000 km, une voile photovoltaïque de deux kilomètres reçoit le soleil en permanence, sans nuage ni nuit. Elle transforme cette énergie en faisceau de micro-ondes peu intense, capté au sol par des stations de réception discrètes au milieu des prairies.",
+      "falc": "Une grande voile dans l'espace attrape le soleil et envoie l'énergie sur Terre.",
+      "details": "Le faisceau est volontairement peu concentré : on peut se promener sous la station de réception sans danger.",
+      "heritage": {
+        "label": "IKAROS, première voile solaire à naviguer entre les planètes",
+        "year": 2010,
+        "fact": "En 2010, la sonde japonaise IKAROS (JAXA) déploie une voile de 14 m et prouve qu'on peut naviguer grâce à la lumière du Soleil."
+      },
+      "tags": [
+        "energie",
+        "espace"
+      ]
     },
     {
-      "id": "ndi-mondiale", "room": "connexions", "year": 2046, "rarity": "legendaire", "icon": "🌐", "alt": "Globe terrestre illuminé de nuit par des écrans",
-      "title": "Première Nuit de l'Info mondiale",
-      "inventors": "Des milliers d'étudiants sur tous les fuseaux horaires",
-      "why": "Pendant une nuit qui fait le tour de la Terre, des équipes du monde entier codent des solutions pour des associations.",
-      "falc": "Des étudiants du monde entier codent ensemble pendant une nuit.",
-      "details": "La nuit dure 36 heures : elle suit le coucher du soleil d'un fuseau à l'autre.",
-      "heritage": { "label": "la Nuit de l'Info, 20e édition", "year": 2026, "fact": "La Nuit de l'Info, défi national créé en 2007, fête sa 20e édition en 2026." },
-      "tags": ["numerique", "cooperation", "education"],
-      "puzzle": {
-        "type": "choice",
-        "question": "En quelle année a eu lieu la première Nuit de l'Info ?",
-        "options": ["2007", "1999", "2016"],
-        "answer": 0,
-        "hints": ["La 20e édition a lieu en 2026.", "2026 − 19 = ?"]
-      }
-    },
-
-    {
-      "id": "parapluie", "room": "atelier", "year": 2029, "rarity": "commune", "icon": "☂️", "alt": "Parapluie dont les gouttes glissent sans mouiller",
-      "title": "Parapluie qui sèche tout seul",
-      "inventors": "Mireille Goutte, retraitée et 1er prix d'un concours d'inventions",
-      "why": "Sa toile ne retient pas une goutte : on le referme sec, sans flaque dans le bus. Il dure dix ans.",
-      "falc": "Un parapluie qui ne reste pas mouillé.",
-      "details": "Sa toile imite la feuille de lotus, couverte de minuscules bosses.",
-      "heritage": { "label": "effet lotus (surfaces superhydrophobes)", "year": 1977, "fact": "Le botaniste Wilhelm Barthlott décrit à partir de 1977 comment la feuille de lotus repousse l'eau et la saleté." },
-      "tags": ["quotidien", "humour", "nature"],
-      "puzzle": {
-        "type": "choice",
-        "question": "Quelle plante a inspiré la toile du parapluie ?",
-        "options": ["Le lotus", "Le cactus", "Le pissenlit"],
-        "answer": 0,
-        "hints": ["C'est une fleur aquatique.", "Ses feuilles restent toujours propres."]
-      }
+      "id": "philae",
+      "plate": "Philae",
+      "room": "horizon",
+      "year": 2014,
+      "real": true,
+      "rarity": "rare",
+      "icon": "☄️",
+      "alt": "Un petit robot posé sur une comète sombre et accidentée",
+      "title": "Philae se pose sur une comète",
+      "subtitle": "Un atterrissage à 500 millions de km",
+      "inventors": "Agence spatiale européenne (mission Rosetta), avec le CNES et le DLR",
+      "why": "Le 12 novembre 2014, après dix ans de voyage à bord de la sonde Rosetta, le petit robot Philae se pose sur la comète 67P/Tchourioumov-Guérassimenko. C'est la première fois qu'un engin atterrit sur une comète : il rebondit deux fois, mais envoie ses premières mesures.",
+      "falc": "En 2014, un petit robot européen se pose pour la première fois sur une comète.",
+      "details": "Rosetta a étudié la comète pendant deux ans avant de s'y poser à son tour, en 2016.",
+      "heritage": {
+        "label": "la sonde Giotto, qui frôle la comète de Halley",
+        "year": 1986,
+        "fact": "En 1986, la sonde européenne Giotto photographie de près le noyau de la comète de Halley."
+      },
+      "tags": [
+        "espace",
+        "cooperation"
+      ]
     },
     {
-      "id": "chaussette", "room": "atelier", "year": 2031, "rarity": "rare", "icon": "🧦", "alt": "Deux chaussettes reliées par un petit signal",
-      "title": "Chaussette qui retrouve sa jumelle",
-      "inventors": "Gaston Boulon, inventeur farfelu",
-      "why": "Une puce lavable dans chaque chaussette : la machine à laver signale quand il en manque une. Moins de gaspillage textile !",
-      "falc": "Une chaussette perdue sonne pour qu'on la retrouve.",
-      "details": "La puce n'a pas de pile : elle s'alimente avec les ondes du lecteur.",
-      "heritage": { "label": "puces RFID passives", "year": 1973, "fact": "En 1973, Mario Cardullo dépose le premier brevet d'étiquette radio à mémoire, ancêtre des puces RFID." },
-      "tags": ["quotidien", "humour", "numerique"],
-      "puzzle": { "type": "fetch", "item": "chaussette", "itemLabel": "la chaussette perdue", "npc": "inventeur", "hints": ["La chaussette est dans la réserve fermée.", "Tire le levier près du mur pour ouvrir la réserve."] }
+      "id": "webb",
+      "plate": "James Webb",
+      "room": "horizon",
+      "year": 2022,
+      "real": true,
+      "rarity": "legendaire",
+      "icon": "🔭",
+      "alt": "Le grand miroir doré en nid d'abeille du télescope James Webb",
+      "title": "Les premières images du télescope James Webb",
+      "subtitle": "Voir les toutes premières galaxies",
+      "inventors": "NASA, Agence spatiale européenne et Agence spatiale canadienne",
+      "why": "Lancé le 25 décembre 2021 par une fusée Ariane 5 depuis Kourou, le télescope James Webb dévoile ses premières images en juillet 2022. Son miroir doré de 6,5 m observe l'infrarouge : il voit des galaxies nées quelques centaines de millions d'années après le Big Bang.",
+      "falc": "Un très grand télescope dans l'espace. En 2022, il montre des galaxies très lointaines.",
+      "details": "Le télescope est installé à 1,5 million de km de la Terre, protégé du Soleil par un pare-soleil grand comme un court de tennis.",
+      "heritage": {
+        "label": "le télescope spatial Hubble",
+        "year": 1990,
+        "fact": "En 1990, Hubble est mis en orbite : il change notre vision de l'Univers pendant plus de trente ans."
+      },
+      "tags": [
+        "espace",
+        "cooperation"
+      ]
     },
     {
-      "id": "tartine", "room": "atelier", "year": 2033, "rarity": "commune", "icon": "🍞", "alt": "Tartine qui retombe côté pain",
-      "title": "Tartine qui retombe toujours du bon côté",
-      "inventors": "Club de bricolage du collège Jules-Verne",
-      "why": "Une assiette gyroscopique pour personnes qui tremblent : la nourriture reste stable, les repas redeviennent un plaisir.",
-      "falc": "Une assiette qui reste droite. Elle aide les personnes qui tremblent.",
-      "details": "Derrière la blague de la tartine, une vraie aide pour les personnes atteintes de tremblements.",
-      "heritage": { "label": "gyroscope de Léon Foucault", "year": 1852, "fact": "En 1852, Léon Foucault invente et nomme le gyroscope, qui garde son orientation." },
-      "tags": ["quotidien", "humour", "accessibilite"],
-      "puzzle": { "type": "bluff", "hints": ["Foucault est aussi célèbre pour son pendule.", "C'est au XIXe siècle."] }
+      "id": "matiere",
+      "plate": "Matière programmable",
+      "room": "horizon",
+      "year": 2037,
+      "real": false,
+      "rarity": "rare",
+      "icon": "🧊",
+      "alt": "Un cube argenté qui se transforme en clé, puis en tasse",
+      "title": "La matière programmable",
+      "subtitle": "Un objet qui change de forme sur commande",
+      "inventors": "Laboratoire Protée (Grenoble) et université de Kyoto",
+      "why": "Des milliards de micro-modules de la taille d'un grain de sable s'accrochent les uns aux autres et se réorganisent sur commande. Un même bloc devient outil, pièce de rechange ou meuble : sur une station spatiale de 2037, plus besoin d'emporter mille objets.",
+      "falc": "Une matière faite de minuscules robots. Elle peut prendre la forme qu'on veut.",
+      "details": "Chaque module ne sait faire que trois choses : s'accrocher, se décrocher et transmettre un message à ses voisins.",
+      "heritage": {
+        "label": "les Kilobots, essaim de 1 024 petits robots",
+        "year": 2014,
+        "fact": "En 2014, une équipe de Harvard fait s'organiser 1 024 petits robots en formes choisies, sans chef d'orchestre."
+      },
+      "tags": [
+        "quantique",
+        "futur"
+      ]
     },
     {
-      "id": "lampe-marche", "room": "atelier", "year": 2036, "rarity": "rare", "icon": "🔦", "alt": "Lampe allumée par les pas",
-      "title": "Lampe de poche rechargée par la marche",
-      "inventors": "Fatou et Hugo, lauréats d'un concours d'inventions scolaires",
-      "why": "Des semelles transforment chaque pas en électricité : une lumière gratuite pour les randonneurs et les pays sans réseau.",
-      "falc": "Quand tu marches, tes chaussures rechargent une lampe.",
-      "details": "Certains cristaux produisent de l'électricité quand on les écrase.",
-      "heritage": { "label": "effet piézoélectrique", "year": 1880, "fact": "En 1880, Pierre et Jacques Curie découvrent que certains cristaux produisent de l'électricité quand on les comprime." },
-      "tags": ["energie", "quotidien"],
-      "puzzle": { "type": "heritage", "hints": ["Une découverte de deux frères français.", "Pierre est aussi connu grâce à Marie."] }
-    },
-
-    {
-      "id": "antibiotique-pique-nique", "room": "hasards", "year": 2033, "rarity": "legendaire", "icon": "🧫", "alt": "Boîte de pique-nique oubliée avec une moisissure",
-      "title": "Antibiotique trouvé dans une boîte de pique-nique oubliée",
-      "inventors": "Noé Petit, stagiaire distrait au laboratoire de Grenoble",
-      "why": "Une moisissure née dans un sandwich oublié tue des bactéries résistantes à tous les médicaments connus.",
-      "falc": "Un sandwich oublié a moisi. La moisissure soigne des maladies.",
-      "details": "Le stagiaire a eu le réflexe d'observer au lieu de jeter.",
-      "heritage": { "label": "découverte de la pénicilline par Alexander Fleming", "year": 1928, "fact": "En 1928, Alexander Fleming remarque qu'une moisissure tue les bactéries d'une boîte de culture oubliée." },
-      "tags": ["hasard", "sante"],
-      "puzzle": { "type": "heritage", "hints": ["Une moisissure, une boîte oubliée…", "Alexander Fleming, 1928."] }
-    },
-    {
-      "id": "colle-reversible", "room": "hasards", "year": 2037, "rarity": "rare", "icon": "🧴", "alt": "Tube de colle et objet réparé",
-      "title": "Colle réversible pour réparer plutôt que jeter",
-      "inventors": "Laboratoire Recolle, après l'échec d'une super-glue",
-      "why": "Elle tient fort mais se décolle à l'eau tiède : on démonte, on répare, on recycle les objets au lieu de les jeter.",
-      "falc": "Une colle qui se décolle avec de l'eau tiède. On peut réparer les objets.",
-      "details": "Le laboratoire voulait une colle ultra-forte : elle était ratée… et géniale.",
-      "heritage": { "label": "colle « ratée » des Post-it de Spencer Silver", "year": 1968, "fact": "En 1968, Spencer Silver crée par erreur une colle faible et repositionnable, qui deviendra celle des Post-it." },
-      "tags": ["hasard", "quotidien"],
-      "puzzle": { "type": "bluff", "hints": ["Pense aux petits papiers jaunes.", "La colle ratée date des années 1960."] }
-    },
-    {
-      "id": "four-solaire", "room": "hasards", "year": 2040, "rarity": "commune", "icon": "☀️", "alt": "Petit four solaire pliable",
-      "title": "Four solaire de poche",
-      "inventors": "Amina Traoré, en voulant faire fondre du chocolat au soleil",
-      "why": "Un four pliable qui cuit un repas au soleil : moins de bois coupé et moins de fumée dans les cuisines.",
-      "falc": "Un petit four qui cuit avec le soleil.",
-      "details": "Son revêtement concentre la lumière comme une loupe.",
-      "heritage": { "label": "four à micro-ondes et la barre chocolatée fondue de Percy Spencer", "year": 1945, "fact": "Vers 1945, l'ingénieur Percy Spencer remarque qu'un radar a fait fondre la barre chocolatée dans sa poche : le micro-ondes est né." },
-      "tags": ["hasard", "energie", "quotidien"],
-      "puzzle": {
-        "type": "choice",
-        "question": "Quel aliment fondu a mis Percy Spencer sur la piste du micro-ondes ?",
-        "options": ["Une barre chocolatée", "Un glaçon", "Une part de fromage"],
-        "answer": 0,
-        "hints": ["C'est sucré.", "Comme Amina avec son four solaire !"]
-      }
-    },
-    {
-      "id": "tissu-accroche", "room": "hasards", "year": 2043, "rarity": "commune", "icon": "🧵", "alt": "Deux tissus qui s'accrochent sans couture",
-      "title": "Tissu qui s'assemble sans couture",
-      "inventors": "Yuki Tanaka, après une promenade dans les ronces",
-      "why": "Des vêtements qui se démontent pièce par pièce : on remplace une manche usée au lieu de jeter tout le pull.",
-      "falc": "Des vêtements qu'on répare en changeant juste une partie.",
-      "details": "Des micro-crochets inspirés des plantes tiennent les pièces ensemble.",
-      "heritage": { "label": "Velcro, inspiré des bardanes", "year": 1941, "fact": "En 1941, George de Mestral observe les fruits de bardane accrochés aux poils de son chien : il invente le Velcro." },
-      "tags": ["hasard", "quotidien", "nature"],
-      "puzzle": { "type": "order", "hints": ["L'antibiotique est le plus ancien.", "Le tissu est le plus récent."] }
-    },
-
-    {
-      "id": "ndi-hackathon", "room": "ephemere", "year": 2028, "rarity": "rare", "icon": "♿", "alt": "Écran de site web avec un symbole d'accessibilité",
-      "title": "La nuit où 1 000 sites sont devenus accessibles",
-      "inventors": "Les équipes de la Nuit de l'Info 2028",
-      "why": "En une nuit, des étudiants corrigent les sites de mille associations pour qu'ils soient utilisables au clavier et au lecteur d'écran.",
-      "falc": "En une nuit, des étudiants rendent 1 000 sites faciles à utiliser pour tout le monde.",
-      "details": "Contrastes, textes alternatifs, navigation au clavier : les bases qui changent tout.",
-      "heritage": { "label": "règles d'accessibilité WCAG 2.0 du W3C", "year": 2008, "fact": "En 2008, le W3C publie les WCAG 2.0, règles internationales pour un Web accessible." },
-      "tags": ["numerique", "accessibilite", "cooperation"],
-      "puzzle": { "type": "heritage", "hints": ["Ce sont des règles pour le Web accessible.", "Publiées par le W3C."] }
-    },
-    {
-      "id": "ndi-lyceens", "room": "ephemere", "year": 2031, "rarity": "commune", "icon": "🏆", "alt": "Coupe tenue par une équipe de lycéens",
-      "title": "Première équipe 100 % lycéenne lauréate",
-      "inventors": "L'équipe « Les Pingouins Debout », lycée de Saint-Denis de La Réunion",
-      "why": "Des lycéens remportent un défi national face à des étudiants : la Nuit de l'Info s'ouvre à tous les âges.",
-      "falc": "Des lycéens gagnent un défi contre des étudiants.",
-      "details": "Ils ont codé un jeu pour apprendre les gestes qui sauvent.",
-      "heritage": { "label": "première édition de la Nuit de l'Info", "year": 2007, "fact": "La Nuit de l'Info est créée en 2007 : une nuit pour coder, du coucher au lever du soleil." },
-      "tags": ["education", "cooperation"],
-      "puzzle": { "type": "bluff", "hints": ["Le défi dure du coucher au lever du soleil.", "Sa 20e édition est en 2026."] }
-    },
-    {
-      "id": "ndi-eco", "room": "ephemere", "year": 2036, "rarity": "commune", "icon": "🌿", "alt": "Ordinateur portable avec une feuille verte",
-      "title": "Le défi du code éco-conçu",
-      "inventors": "Le jury écoconception de la Nuit de l'Info",
-      "why": "Les sites gagnants pèsent 10 fois moins lourd : ils marchent sur de vieux téléphones et consomment peu d'énergie.",
-      "falc": "Des sites très légers qui marchent même sur les vieux téléphones.",
-      "details": "Moins d'images inutiles, moins de scripts : plus de monde peut se connecter.",
-      "heritage": { "label": "référentiel général d'écoconception de services numériques (RGESN)", "year": 2022, "fact": "Publié en France en 2022, le RGESN donne des règles pour concevoir des services numériques plus sobres." },
-      "tags": ["numerique", "climat"],
-      "puzzle": {
-        "type": "choice",
-        "question": "Pourquoi un site léger est-il plus accessible ?",
-        "options": ["Il fonctionne même sur de vieux appareils et de petites connexions", "Il a plus de publicités", "Il est forcément en noir et blanc"],
-        "answer": 0,
-        "hints": ["Pense aux personnes avec un vieux téléphone.", "Moins de données à télécharger…"]
-      }
-    },
-    {
-      "id": "ndi-archives", "room": "ephemere", "year": 2041, "rarity": "rare", "icon": "🗄️", "alt": "Armoire d'archives numériques ouverte",
-      "title": "Les archives de 20 Nuits ouvertes à tous",
-      "inventors": "Les anciens participants de la Nuit de l'Info",
-      "why": "Tout le code des éditions passées devient libre : chacun peut réutiliser une idée née une nuit de décembre.",
-      "falc": "Le code des anciens défis est donné à tout le monde.",
-      "details": "Des associations utilisent encore des projets codés il y a quinze ans.",
-      "heritage": { "label": "projet GNU et logiciel libre", "year": 1983, "fact": "En 1983, Richard Stallman lance le projet GNU, point de départ du mouvement du logiciel libre." },
-      "tags": ["numerique", "cooperation"],
-      "puzzle": { "type": "order", "hints": ["Le hackathon accessibilité est le plus ancien.", "Les archives sont les plus récentes."] }
-    },
-    {
-      "id": "eph-frigo", "room": "ephemere", "year": 2030, "rarity": "commune", "icon": "🧊", "alt": "Réfrigérateur qui affiche une recette",
-      "title": "Frigo anti-gaspi qui propose des recettes",
-      "inventors": "Coopérative Zéro Miette",
-      "why": "Il repère les aliments qui vont périmer et propose une recette : un tiers de nourriture gaspillée en moins.",
-      "falc": "Un frigo propose des recettes avec ce qui va périmer.",
-      "details": "Il lit les étiquettes des produits quand on les range.",
-      "heritage": { "label": "premier article scanné avec un code-barres", "year": 1974, "fact": "En 1974, un paquet de chewing-gums devient le premier article vendu grâce au scan d'un code-barres." },
-      "tags": ["quotidien", "climat"],
-      "puzzle": { "type": "heritage", "hints": ["On le scanne à la caisse.", "Le premier article était un paquet de chewing-gums."] }
-    },
-    {
-      "id": "eph-velo", "room": "ephemere", "year": 2034, "rarity": "commune", "icon": "🚴", "alt": "Vélo cargo chargé de courses",
-      "title": "Vélo cargo partagé de quartier",
-      "inventors": "Les habitants du quartier des Tilleuls",
-      "why": "Des vélos cargos électriques en libre-service : déménager, livrer, emmener les enfants sans voiture.",
-      "falc": "Des vélos avec un grand panier, prêtés aux habitants.",
-      "details": "Ils sont réparés dans un atelier tenu par les habitants.",
-      "heritage": { "label": "vélos en libre-service Vélib' à Paris", "year": 2007, "fact": "En 2007, Paris lance Vélib', l'un des premiers grands réseaux de vélos en libre-service." },
-      "tags": ["ville", "climat", "cooperation"],
-      "puzzle": { "type": "bluff", "hints": ["C'était à Paris.", "La même année que la première Nuit de l'Info !"] }
-    },
-    {
-      "id": "eph-lampe", "room": "ephemere", "year": 2038, "rarity": "rare", "icon": "💡", "alt": "Ampoule qui brille fort",
-      "title": "Lampe qui ne s'use jamais",
-      "inventors": "Atelier Lumière Durable",
-      "why": "Une lampe garantie 50 ans et réparable : moins de déchets et presque aucune consommation.",
-      "falc": "Une lampe qui marche pendant 50 ans.",
-      "details": "Ses diodes consomment dix fois moins que les anciennes ampoules.",
-      "heritage": { "label": "LED bleue, prix Nobel de physique", "year": 2014, "fact": "En 2014, Isamu Akasaki, Hiroshi Amano et Shuji Nakamura reçoivent le Nobel pour la LED bleue, qui a permis l'éclairage LED blanc." },
-      "tags": ["energie", "quotidien"],
-      "puzzle": {
-        "type": "choice",
-        "question": "Quelle couleur de LED manquait pour fabriquer de la lumière blanche ?",
-        "options": ["Bleue", "Rouge", "Verte"],
-        "answer": 0,
-        "hints": ["Ses inventeurs ont eu un Nobel en 2014.", "C'est la couleur du ciel."]
-      }
-    },
-    {
-      "id": "eph-telephone", "room": "ephemere", "year": 2045, "rarity": "commune", "icon": "📱", "alt": "Téléphone démonté en modules",
-      "title": "Téléphone réparable en 5 minutes",
-      "inventors": "Réseau des Repair Cafés européens",
-      "why": "Batterie, écran, caméra : tout se change avec un seul tournevis. Un téléphone dure 15 ans.",
-      "falc": "Un téléphone facile à réparer. Il dure longtemps.",
-      "details": "Les pièces sont standard et vendues partout.",
-      "heritage": { "label": "premier Fairphone", "year": 2013, "fact": "En 2013, le premier Fairphone est mis en vente, pensé pour être plus équitable et réparable." },
-      "tags": ["numerique", "quotidien"],
-      "puzzle": { "type": "order", "hints": ["Le frigo est le plus ancien.", "Le téléphone est le plus récent."] }
+      "id": "capsule",
+      "plate": "Capsule 2066",
+      "room": "horizon",
+      "year": 2046,
+      "real": false,
+      "rarity": "legendaire",
+      "icon": "⏳",
+      "alt": "Une capsule ovale argentée cerclée d'or, scellée par un sceau lumineux",
+      "title": "La Capsule Temporelle 2066",
+      "subtitle": "Un message pour les visiteurs de demain",
+      "inventors": "ChronoMuseum et les visiteurs du musée",
+      "why": "En 2046, le musée scelle une capsule qui ne s'ouvrira qu'en 2066. À l'intérieur : un souvenir de chaque galerie et les réussites écrites par les visiteurs. Une façon de dire à ceux qui viendront après nous : voilà ce que nous avons réussi ensemble, à vous de continuer.",
+      "falc": "Une boîte fermée en 2046, qu'on ouvrira en 2066, avec des souvenirs dedans.",
+      "details": "Sa coque est conçue pour résister à mille ans de stockage ; son sceau doré ne s'ouvre qu'à la date prévue.",
+      "heritage": {
+        "label": "le disque d'or des sondes Voyager",
+        "year": 1977,
+        "fact": "En 1977, les sondes Voyager emportent un disque doré : sons, images et musiques de la Terre pour d'éventuels lecteurs lointains."
+      },
+      "tags": [
+        "futur",
+        "espace"
+      ]
     }
   ]
 }

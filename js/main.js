@@ -1,20 +1,23 @@
 // ChronoMuseum — point d'entrée : charge le contenu, crée l'état, le guide, le moteur, et relie les scènes.
+// Plan : le Grand Hall (départ, roulette) → une porte par galerie → un monde par galerie (objet clé + mini-jeu)
+//        → le Pavillon Éphémère (salle cachée finale, derrière le rideau de velours).
 import { loadContent } from './core/content.js';
 import { MuseumState } from './core/state.js';
 import { createGuide } from './guide/guide.js';
 import { GameEngine } from './game/engine.js';
 import { Input } from './game/input.js';
-import { buildVillage, TILE } from './game/village.js';
-import { buildRoom } from './game/rooms.js';
+import { TILE, faceToward } from './game/kit.js';
+import { buildHall, doorSpawn } from './game/hall.js';
+import { buildWorld, buildPavilion } from './game/worlds.js';
 import { paintFrame } from './game/sprite.js';
 import { RouletteWheel } from './casino/roulette.js';
-import { buildHub } from './casino/hub.js';
 import { createWorkDialog } from './casino/work-dialog.js';
 import { renderAlbum } from './casino/album.js';
 import { createAvatar } from './casino/avatar.js';
 import { renderTimeline } from './museum/timeline.js';
 import { createFreeTour } from './museum/free-tour.js';
-import { buildFinalRoom, achievementForm, recap } from './museum/final-room.js';
+import { createMinigames } from './museum/minigames.js';
+import { creatorsTerminal } from './museum/creators.js';
 import { createSecretTokens } from './egg/secret-tokens.js';
 import { createPinguPanic } from './egg/pingu-panic.js';
 import { initSettings, reducedMotion } from './a11y/settings.js';
@@ -25,24 +28,31 @@ import { irisTransition } from './ui/transition.js';
 import { createMinimap } from './ui/minimap.js';
 import { h, $, $$ } from './ui/dom.js';
 
-const SHEET = 'assets/tux-spritesheet.png';
+const PORTRAIT_SHEET = 'assets/tux-spritesheet.png'; // grands portraits (planche TuxMath)
+const WALK_SHEET = 'assets/tux-rpg.png'; // Tux RPG 4 directions
 const TUX_PORTRAIT = 'assets/tux-portrait.png';
 const CROUPIER = 'assets/tiles/croupier.png';
+const npcPortrait = (n) => `assets/npc/${n.sprite}.png`;
 
 async function boot() {
   let content;
-  let atlas;
+  let portraitAtlas;
+  let walkAtlas;
   try {
-    [content, atlas] = await Promise.all([loadContent(), fetch('assets/tux-atlas.json').then((r) => r.json())]);
+    [content, portraitAtlas, walkAtlas] = await Promise.all([
+      loadContent(),
+      fetch('assets/tux-atlas.json').then((r) => r.json()),
+      fetch('assets/tux-rpg.json').then((r) => r.json()),
+    ]);
   } catch (err) {
-    $('#main').prepend(h('p', { class: 'boot-error', role: 'alert' },
+    document.body.prepend(h('p', { class: 'boot-error', role: 'alert' },
       'Le contenu du musée n\'a pas pu être chargé. Ouvre le site via un serveur web (voir README : « python -m http.server »).'));
     console.error(err);
     return;
   }
 
   const state = new MuseumState(content);
-  // Mode test : ?unlock=true ouvre tout le musée (salles, œuvres, jetons Tux, salle 2046)
+  // Mode test : ?unlock=true ouvre tout le musée (galeries, œuvres, jetons Tux, Pavillon Éphémère)
   const unlockMode = new URLSearchParams(location.search).get('unlock') === 'true';
   if (unlockMode) state.unlockAll();
 
@@ -50,8 +60,9 @@ async function boot() {
   initSound(() => state.prefs.sound);
   const guide = createGuide(state);
   const isReduced = () => reducedMotion(state.prefs);
+  const FINAL = content.finalRoom.id;
 
-  // ------------------------------------------------------------ boîte de dialogue (Croupier, PNJ, panneaux)
+  // ------------------------------------------------------------ boîte de dialogue (Croupier, PNJ, cartels)
   const dialogue = createDialogue({ box: $('[data-dialogue-box]'), isReduced });
   function say(text, { speaker = guide.name, img = CROUPIER } = {}) {
     dialogue.say(text, { speaker, img });
@@ -60,7 +71,7 @@ async function boot() {
   // ------------------------------------------------------------ moteur
   let mode = 'game';
   let busy = false; // transition de porte en cours
-  let sceneId = 'village';
+  let sceneId = 'hall';
   let pendingCelebration = null;
   const viewport = $('#viewport');
   const anyDialogOpen = () => Boolean(document.querySelector('dialog[open]'));
@@ -72,7 +83,7 @@ async function boot() {
   });
   input.bindTouchPad($('[data-touch-pad]'));
   const engine = new GameEngine({
-    viewport, world: $('#world'), atlas, imageUrl: SHEET, input, prompt: $('[data-interact-prompt]'), isReduced,
+    viewport, world: $('#world'), atlas: walkAtlas, imageUrl: WALK_SHEET, input, prompt: $('[data-interact-prompt]'), isReduced,
   });
   const pauseCheck = () => { engine.paused = mode !== 'game' || anyDialogOpen(); };
   setInterval(pauseCheck, 100);
@@ -80,31 +91,56 @@ async function boot() {
 
   const minimap = createMinimap({ el: $('[data-minimap]'), content, state });
   engine.addEventListener('tick', () => {
-    if (sceneId === 'village') minimap.moveDot(engine.feet.x, engine.feet.y, TILE);
+    if (sceneId === 'hall') minimap.moveDot(engine.feet.x, engine.feet.y, TILE);
   });
 
   const wheel = new RouletteWheel(content, state);
 
-  // ------------------------------------------------------------ fiches, album, avatar, visite libre
+  // ------------------------------------------------------------ fiches, mini-jeux, album, avatar, visite libre
   const workDialog = createWorkDialog({
     dialog: $('#work-dialog'), content, state, guide,
-    onRestored: handleRestored,
     onClose: () => {
       engine.release();
-      if (mode === 'game') refreshScene();
-      if (pendingCelebration) {
-        engine.playOnce(pendingCelebration, { duration: 2200 });
-        pendingCelebration = null;
-      }
+      afterModal();
     },
   });
-  const avatar = createAvatar({ content, state, atlas, imageUrl: SHEET, dialog: $('#avatar-dialog') });
+  let restoredDuringGame = [];
+  const minigames = createMinigames({
+    dialog: $('#game-dialog'), content, state,
+    onRestore: (work, result) => {
+      restoredDuringGame.push(work);
+      handleRestored(work, result, { quiet: true });
+    },
+    onClose: (room) => {
+      engine.release();
+      refreshScene();
+      if (restoredDuringGame.length) {
+        const done = state.isRoomDone(room.id);
+        const last = restoredDuringGame.at(-1);
+        restoredDuringGame = [];
+        pendingCelebration = 'cheer';
+        say(done
+          ? `${room.game.done} ${state.finalUnlocked() ? guide.message('finalUnlocked') : guide.message('roomDone', { room: room.name })}`
+          : `Souvenir restauré : « ${last.title} ». Approche-toi du tableau pour l'admirer.`);
+        if (done) jackpot(room.name);
+      }
+      afterModal();
+    },
+  });
+  function afterModal() {
+    if (mode === 'game') refreshScene();
+    if (pendingCelebration) {
+      engine.playOnce(pendingCelebration, { duration: 2000 });
+      pendingCelebration = null;
+    }
+  }
+  const avatar = createAvatar({ content, state, atlas: portraitAtlas, imageUrl: PORTRAIT_SHEET, dialog: $('#avatar-dialog') });
   const freeTour = createFreeTour({ section: $('#free-tour'), content, state, guide, workDialog });
   const tokens = createSecretTokens({ state, say: (t) => say(t) });
   const panic = createPinguPanic({
-    engine, state, atlas, imageUrl: SHEET, dialog: $('#panic-dialog'), viewport, isReduced,
-    loadVillage: () => enterScene('village'),
-    onQuit: () => enterScene('hub'),
+    engine, state, dialog: $('#panic-dialog'), viewport, isReduced,
+    loadHall: () => enterScene('hall'),
+    onQuit: () => enterScene('hall'),
   });
 
   // ------------------------------------------------------------ portes : battants qui s'ouvrent, Tux entre, iris
@@ -114,118 +150,56 @@ async function boot() {
     dialogue.close();
     btn.classList.add('is-opening');
     sound.door?.();
-    await new Promise((r) => setTimeout(r, isReduced() ? 0 : 280));
+    await new Promise((r) => setTimeout(r, isReduced() ? 0 : 320));
     await engine.enterDoor(btn, { down });
     await irisTransition($('[data-iris]'), () => engine.screenCenter(), () => enterScene(sceneTo, spawn), { reduced: isReduced() });
     busy = false;
     viewport.focus({ preventScroll: true });
   }
+  const exitTo = (roomId, btn) => goThrough(btn, 'hall', doorSpawn(roomId), { down: true });
+
+  function rattle(btn) {
+    sound.bump();
+    btn.classList.remove('is-rattling');
+    void btn.offsetWidth;
+    btn.classList.add('is-rattling');
+  }
+
+  function talk(npcData, btn) {
+    engine.approach(btn);
+    const fig = btn.closest('.npc');
+    if (fig) {
+      const r = engine.find(fig);
+      if (r) faceToward(fig, { x: r.x + r.w / 2, y: r.y + r.h }, engine.feet);
+    }
+    const done = content.roomsById[sceneId] ? state.roomProgress(sceneId).done : Object.keys(state.data.restored).length;
+    const line = npcData.lines.filter((l) => l.min <= done).at(-1) ?? npcData.lines[0];
+    say(state.prefs.falc ? line.falc : line.text, { speaker: `${npcData.name} · ${npcData.role}`, img: npcPortrait(npcData) });
+  }
 
   // ------------------------------------------------------------ scènes
-  const villageHandlers = {
+  const hallHandlers = {
     onDoor(roomId, btn) {
       engine.approach(btn);
+      const room = content.roomsById[roomId];
       if (!state.isUnlocked(roomId)) {
-        sound.bump();
-        btn.classList.remove('is-rattling');
-        void btn.offsetWidth;
-        btn.classList.add('is-rattling');
-        say(roomId === '2046'
-          ? 'La pyramide 2046 est encore grise et fermée : termine toutes les salles pour l\'illuminer.'
-          : 'Porte verrouillée. Va au Casino du Futur, la rotonde au centre de la cour : la roulette décidera quelle salle ouvrir.',
-        { speaker: 'Gardien du musée', img: 'assets/tiles/padlock.png' });
+        rattle(btn);
+        say(`${room.name} est fermée. Lance la roulette, au centre du hall : elle décidera quelle galerie s'ouvre.`,
+          { speaker: 'Gardien du musée', img: 'assets/tiles/padlock.png' });
         return;
-      }
-      if (roomId === 'ephemere') {
-        state.data.ephemeralVisits += 1;
-        state.commit('visit');
       }
       goThrough(btn, roomId);
     },
-    onSign(sign, btn) {
+    onCurtain(btn) {
       engine.approach(btn);
-      engine.playOnce('read', { duration: 1800 });
-      say(sign.text, { speaker: sign.title, img: 'assets/tiles/signpost.png' });
-    },
-    onSecret(id, btn) {
-      tokens.collect(id);
-      btn.remove();
-      engine.refresh();
-    },
-  };
-
-  const exitTo = (roomId, btn) => goThrough(btn, 'village', doorSpawn(roomId), { down: true });
-
-  const roomHandlers = {
-    onWork(work, btn) {
-      engine.approach(btn);
-      engine.hold('read');
-      dialogue.close();
-      workDialog.open(work);
-    },
-    onNpc(npc, btn) {
-      engine.approach(btn);
-      const room = content.roomsById[sceneId];
-      const img = `assets/tiles/${npc.sprite}.png`;
-      const fetchWork = content.worksByRoom[room.id].find((w) => w.puzzle.type === 'fetch' && w.puzzle.npc === npc.id && !state.isRestored(w.id));
-      if (fetchWork && state.hasItem(fetchWork.puzzle.item)) {
-        state.removeItem(fetchWork.puzzle.item);
-        say(`Ma ${fetchWork.puzzle.item} ! Tu l'as retrouvée ! Le souvenir « ${fetchWork.title} » revient…`, { speaker: npc.name, img });
-        const result = state.restore(fetchWork, { firstTry: true });
-        workDialog.reveal(fetchWork);
-        handleRestored(fetchWork, result);
+      if (!state.finalUnlocked()) {
+        rattle(btn);
+        say('Un lourd rideau de velours rouge. On entend des voix derrière… Il se lèvera quand les quatre galeries seront restaurées.',
+          { speaker: 'Rideau de velours', img: 'assets/tiles/padlock.png' });
         return;
       }
-      const done = state.roomProgress(room.id).done;
-      const line = npc.lines.filter((l) => l.min <= done).at(-1);
-      say(state.prefs.falc ? line.falc : line.text, { speaker: npc.name, img });
+      goThrough(btn, FINAL);
     },
-    onPanel(room, btn) {
-      engine.approach(btn);
-      engine.playOnce('read', { duration: 1800 });
-      say(`${state.prefs.falc ? room.falc : room.description} Thème : ${room.theme}.`, { speaker: `Cartel · ${room.name}`, img: 'assets/tiles/signpost.png' });
-    },
-    onFetch(item, btn) {
-      engine.approach(btn);
-      state.addItem(item);
-      btn.closest('ul').remove();
-      engine.refresh();
-      say('Tu as ramassé la chaussette perdue ! Rapporte-la à Gaston, l\'inventeur.', { speaker: 'Tux', img: TUX_PORTRAIT });
-      announce('Objet ramassé : la chaussette perdue.');
-    },
-    onLever(id, btn) {
-      engine.approach(btn);
-      if (state.data.switches[id]) {
-        say('Le levier est déjà baissé : la réserve est ouverte.');
-        return;
-      }
-      state.setSwitch(id);
-      sound.chip();
-      refreshScene();
-      say('Clac ! Le levier ouvre la porte de la réserve.');
-    },
-    onCode(code, form) {
-      engine.approach(form);
-      if (code === '1928') {
-        state.setSwitch('hasards-closet');
-        sound.chip();
-        refreshScene();
-        say('Le code est bon : 1928, l\'année de la pénicilline ! Le placard s\'ouvre…');
-      } else {
-        sound.wrong();
-        say('Code incorrect. Indice : une moisissure, une boîte oubliée, un médecin écossais…');
-        form.code.select();
-      }
-    },
-    onSecret: (id, btn) => villageHandlers.onSecret(id, btn),
-    onCat(btn) {
-      engine.approach(btn);
-      say('Miaou… Le chat fixe le placard à code. Sur son collier est gravé : « 19_8 ».', { speaker: 'Le chat de la galerie', img: 'assets/tiles/cat.png' });
-    },
-    onExit: exitTo,
-  };
-
-  const hubHandlers = {
     onSpin: spin,
     onCroupier(btn) {
       engine.approach(btn);
@@ -243,62 +217,91 @@ async function boot() {
       engine.approach(btn);
       panic.intro();
     },
+    onNpc: talk,
+    onSecret(id, btn) {
+      engine.approach(btn);
+      tokens.collect(id);
+      btn.remove();
+      engine.refresh();
+    },
+  };
+
+  const worldHandlers = {
+    onPainting(work, btn) {
+      engine.approach(btn);
+      if (!state.isRestored(work.id)) {
+        const room = content.roomsById[work.room];
+        rattle(btn.closest('.painting'));
+        say(`Souvenir fragmenté — verrouillé. Il faut d'abord reconstituer les archives : trouve l'objet clé de la galerie (${room.game.station}) et réussis son épreuve.`,
+          { speaker: 'Cartel du tableau', img: 'assets/tiles/padlock.png' });
+        return;
+      }
+      engine.hold('read');
+      dialogue.close();
+      workDialog.open(work);
+    },
+    onStation(room, btn) {
+      engine.approach(btn);
+      engine.hold('read');
+      dialogue.close();
+      minigames.open(room);
+    },
+    onNpc: talk,
+    onPanel(room, btn) {
+      engine.approach(btn);
+      engine.playOnce('read', { duration: 1500 });
+      const p = state.roomProgress(room.id);
+      say(`${state.prefs.falc ? room.falc : room.description} Thème : ${room.theme}. Objet clé : ${room.game.subtitle}. Souvenirs restaurés : ${p.done}/${p.goal}.`,
+        { speaker: `Cartel · ${room.name}`, img: 'assets/tiles/signpost.png' });
+    },
+    onSecret: (id, btn) => hallHandlers.onSecret(id, btn),
     onExit: exitTo,
   };
 
   const finalHandlers = {
-    onPingu2046(btn) {
+    onTerminal(btn) {
       engine.approach(btn);
-      engine.playOnce('trumpet', { duration: 2400 });
-      say(`« ${content.finalRoom.message} »`, { speaker: 'Tux de 2046', img: TUX_PORTRAIT });
+      engine.hold('read');
+      showInfo('Le Terminal des Créateurs', creatorsTerminal(content, state, { onSaved: () => { updateHud(); avatar.renderHud(); } }));
     },
-    onAchievement(btn) {
-      engine.approach(btn);
-      showInfo('Ta réussite pour 2046', achievementForm(state, () => { updateHud(); }));
-    },
-    onRecap(btn) {
-      engine.approach(btn);
-      showInfo('Récapitulatif de ta visite', recap(content, state), h('button', { type: 'button', onclick: openAlbum }, 'Ouvrir l\'album'));
-    },
+    onNpc: talk,
     onExit: exitTo,
   };
 
-  function doorSpawn(roomId) {
-    const house = content.village.houses.find((x) => x.room === roomId);
-    return { x: (house.x + house.door.x + house.door.w / 2) * TILE, y: (house.y + house.h + 0.6) * TILE };
-  }
-
   function buildScene(id) {
-    if (id === 'village') return buildVillage({ content, state, ...villageHandlers });
-    if (id === 'hub') return buildHub({ content, state, wheel, handlers: hubHandlers });
-    if (id === '2046') return buildFinalRoom({ content, state, atlas, imageUrl: SHEET, handlers: finalHandlers });
-    return buildRoom({ content, state, roomId: id, handlers: roomHandlers });
+    if (id === 'hall') return buildHall({ content, state, wheel, handlers: hallHandlers });
+    if (id === FINAL) return buildPavilion({ content, state, handlers: finalHandlers });
+    return buildWorld({ content, state, roomId: id, handlers: worldHandlers });
   }
 
   function enterScene(id, spawn) {
     sceneId = id;
     const scene = buildScene(id);
+    engine.face(id === 'hall' && !spawn ? 'up' : spawn ? 'down' : 'up');
     engine.loadScene(scene, spawn ?? scene.spawn);
-    $('#game').dataset.scene = id === 'village' ? 'village' : id === 'hub' ? 'hub' : id === '2046' ? 'final' : 'room';
-    const name = id === 'village' ? 'La cour du musée' : content.roomName(id);
-    announce(`${name}.`);
-    if (id === '2046' && !state.data.finalSeen) {
+    $('#game').dataset.scene = id === 'hall' ? 'hall' : id === FINAL ? 'final' : 'world';
+    $('#game').dataset.world = id;
+    announce(`${content.roomName(id)}.`);
+    if (id === FINAL && !state.data.finalSeen) {
       state.data.finalSeen = true;
       state.commit('final');
-      say('La salle grise se remplit de toutes les œuvres que tu as restaurées… Va parler au Tux de 2046.');
-    } else if (id === 'hub') {
+      for (const f of state.checkFrames()) announce(`Nouveau cadre d'avatar débloqué : ${f.name}.`);
+      say('Les coulisses du musée ! Va jusqu\'au Terminal des Créateurs, sur la scène : signe le livre d\'or et découvre les crédits.');
+    } else if (id === 'hall' && spawn) {
       const status = state.spinStatus();
-      say(status.ok ? 'Bienvenue au Casino du Futur. Approche de la table et lance la roulette !' : guide.message(status.reason, { room: content.roomName(status.room), left: status.left }));
+      if (state.finalUnlocked()) say(guide.message('finalUnlocked'));
+      else if (status.ok) say('La roulette peut tourner à nouveau : approche-toi de la table, au centre du hall.');
     } else if (content.roomsById[id]) {
-      const npc = content.roomsById[id].npcs[0];
-      const line = npc.lines.filter((l) => l.min <= state.roomProgress(id).done).at(-1);
-      say(state.prefs.falc ? line.falc : line.text, { speaker: npc.name, img: `assets/tiles/${npc.sprite}.png` });
+      const room = content.roomsById[id];
+      const guideNpc = room.npcs.find((n) => !n.real) ?? room.npcs[0];
+      const line = guideNpc.lines.filter((l) => l.min <= state.roomProgress(id).done).at(-1);
+      say(state.prefs.falc ? line.falc : line.text, { speaker: `${guideNpc.name} · ${guideNpc.role}`, img: npcPortrait(guideNpc) });
     }
     updateHud();
     return scene;
   }
 
-  /** Reconstruit la scène courante en gardant Tux à sa place (carte retournée, porte ouverte…). */
+  /** Reconstruit la scène courante en gardant Tux à sa place (tableau dévoilé, porte ouverte…). */
   function refreshScene() {
     const feet = engine.feet;
     const scene = buildScene(sceneId);
@@ -310,7 +313,7 @@ async function boot() {
   viewport.addEventListener('click', (e) => {
     if (e.detail === 0 || mode !== 'game' || busy || engine.paused) return; // clavier : comportement natif
     if (e.target.closest('input, select, textarea, label, form')) return;
-    // Clic sur un bouton du monde, ou sur un objet solide qui en contient un (la maison → sa porte)
+    // Clic sur un bouton du monde, ou sur un objet solide qui en contient un (la table → son levier)
     const btn = e.target.closest('[data-interact]') ?? e.target.closest('[data-solid]')?.querySelector('[data-interact]');
     if (btn && (btn.disabled || engine.isNear(btn))) return;
     e.preventDefault();
@@ -340,9 +343,9 @@ async function boot() {
     state.unlockRoom(choice.roomId);
     wheel.paint();
     const name = content.roomName(choice.roomId);
-    say(`La bille s'arrête sur ${name} ! ${choice.explanation} Sa porte est maintenant ouverte dans la cour.`);
+    say(`La bille s'arrête sur ${name} ! ${choice.explanation} Sa porte s'ouvre au fond du hall.`);
     announce(`La roulette s'arrête sur ${name}.`);
-    engine.playOnce('trumpet', { duration: 2200 });
+    engine.playOnce('cheer', { duration: 2000 });
     refreshScene();
   }
 
@@ -391,19 +394,10 @@ async function boot() {
   }
 
   // ------------------------------------------------------------ progression
-  function handleRestored(work, result) {
+  function handleRestored(work, result, { quiet = false } = {}) {
     updateHud();
     const room = content.roomName(work.room);
-    const parts = [`+${result.gained} jetons de mémoire.`];
-    pendingCelebration = 'trumpet';
-    if (result.roomDone) parts.push(guide.message('roomDone', { room }));
-    if (result.jackpot) {
-      parts.push(guide.message('jackpot', { room }));
-      pendingCelebration = 'accordion';
-      jackpot(room);
-    }
-    if (result.roomDone && state.finalUnlocked()) parts.push(guide.message('finalUnlocked'));
-    say(parts.join(' '));
+    if (result.jackpot && !quiet) jackpot(room);
     for (const f of state.checkFrames()) announce(`Nouveau cadre d'avatar débloqué : ${f.name}.`);
     avatar.renderHud();
   }
@@ -411,7 +405,7 @@ async function boot() {
   function jackpot(room) {
     const el = $('[data-jackpot]');
     el.replaceChildren(
-      h('div', { class: 'jackpot-plaque' }, h('strong', {}, 'Jackpot de salle !'), h('span', {}, `${room} · 100 %`),
+      h('div', { class: 'jackpot-plaque' }, h('strong', {}, 'Galerie restaurée !'), h('span', {}, `${room} · 100 %`),
         h('div', { class: 'jackpot-reels', 'aria-hidden': 'true' }, ...['🏛️', '🏛️', '🏛️'].map((s, i) => h('span', { style: { '--i': i } }, s)))),
       ...Array.from({ length: 16 }, (_, i) => h('span', { class: 'jackpot-chip', style: { '--i': i } })));
     el.hidden = false;
@@ -424,15 +418,15 @@ async function boot() {
     const mem = Math.round(state.memoryRatio() * 100);
     $('[data-memory-meter]').value = mem;
     $('[data-memory-value]').textContent = `${mem} %`;
-    const bar = $('[data-room-bar]');
+    // La progression de la galerie est affichée dans le plan du musée (à droite) : rien ne masque le mur du fond
     const room = content.roomsById[sceneId];
-    bar.hidden = !room;
+    $('[data-room-bar]').hidden = true;
     if (room) {
       const p = state.roomProgress(room.id);
       const pct = Math.round(p.ratio * 100);
-      $('[data-room-name]').textContent = `${room.name} · ${Math.min(p.done, p.goal)}/${p.goal}`;
+      $('[data-room-name]').textContent = room.name;
       $('[data-room-meter]').value = pct;
-      $('[data-room-value]').textContent = p.ratio >= 0.8 ? `${pct} % · terminée !` : `${pct} % · encore ${p.left} pour 80 %`;
+      $('[data-room-value]').textContent = p.done >= p.goal ? `${p.done}/${p.goal} · restaurée !` : `${p.done}/${p.goal} souvenirs`;
     }
     minimap.render(sceneId);
   }
@@ -474,7 +468,9 @@ async function boot() {
     album: openAlbum,
     timeline() {
       $('[data-timeline]').replaceChildren(renderTimeline(content, state));
-      $('#timeline-dialog').showModal();
+      const tl = $('#timeline-dialog');
+      tl.showModal();
+      tl.scrollTop = 0;
     },
     settings() {
       settings.sync();
@@ -485,7 +481,7 @@ async function boot() {
     avatar: () => avatar.open(),
     advice() {
       const status = state.spinStatus();
-      if (status.ok) say(state.data.spins === 0 ? guide.message('firstSpin') : 'La roulette peut tourner à nouveau : retourne au Casino du Futur !');
+      if (status.ok) say(state.data.spins === 0 ? guide.message('firstSpin') : 'La roulette peut tourner à nouveau : retourne au centre du Grand Hall !');
       else say(`${guide.message(status.reason, { room: content.roomName(status.room), left: status.left })} ${guide.idleTip(state.data.spins + Object.keys(state.data.restored).length)}`);
     },
     surprise: () => freeTour.surprise(),
@@ -516,21 +512,21 @@ async function boot() {
     } else if (e.key === 'Escape' && dialogue.open) dialogue.close();
   });
 
-  // Temps passé par salle : alimente le profil du visiteur pour le Croupier-guide
+  // Temps passé par galerie : alimente le profil du visiteur pour le Croupier-guide
   setInterval(() => {
-    if (mode === 'game' && !anyDialogOpen() && document.visibilityState === 'visible' && sceneId !== 'village') {
+    if (mode === 'game' && !anyDialogOpen() && document.visibilityState === 'visible' && content.roomsById[sceneId]) {
       state.addTime('roomTime', sceneId, 1000);
     }
   }, 1000);
 
-  // Poussière en suspension dans les faisceaux des verrières (décor, coupé si animations réduites)
-  $('.ambient').append(...Array.from({ length: 18 }, (_, i) => h('span', {
-    class: 'mote', style: { '--i': i, '--x': `${(i * 37) % 100}%`, '--d': `${8 + (i % 5) * 2}s` },
+  // Poussière en suspension dans la lumière (décor, coupé si animations réduites)
+  $('.ambient').append(...Array.from({ length: 14 }, (_, i) => h('span', {
+    class: 'mote', style: { '--i': i, '--x': `${(i * 37) % 100}%`, '--d': `${9 + (i % 5) * 2}s` },
   })));
 
   // ------------------------------------------------------------ intro
   const intro = $('#intro-dialog');
-  paintFrame(intro.querySelector('[data-sprite]'), atlas, SHEET, 'portrait', 0, 0.8);
+  paintFrame(intro.querySelector('[data-sprite]'), portraitAtlas, PORTRAIT_SHEET, 'portrait', 0, 0.8);
   intro.addEventListener('click', (e) => {
     const choice = e.target.closest('[data-intro]')?.dataset.intro;
     if (!choice) return;
@@ -542,8 +538,8 @@ async function boot() {
   });
 
   avatar.renderHud();
-  enterScene('village');
-  if (unlockMode) say('Mode test : tout le musée est débloqué (salles, œuvres, jetons Tux, salle 2046). « Recommencer la visite », dans le menu, remet tout à zéro.');
+  enterScene('hall');
+  if (unlockMode) say('Mode test : tout le musée est débloqué (galeries, souvenirs, jetons Tux, Pavillon Éphémère). « Recommencer la visite », dans le menu ☰, remet tout à zéro.');
   else say(state.data.unlocked.length ? welcomeBack() : `${guide.message('intro')} ${guide.message('firstSpin')}`);
   state.addEventListener('change', () => avatar.renderHud());
   if (!state.data.introSeen) intro.showModal();
@@ -551,7 +547,7 @@ async function boot() {
   function welcomeBack() {
     if (state.finalUnlocked()) return guide.message('finalUnlocked');
     const status = state.spinStatus();
-    return status.ok ? 'Bon retour ! La roulette t\'attend au Casino du Futur.' : guide.message(status.reason, { room: content.roomName(status.room), left: status.left });
+    return status.ok ? 'Bon retour ! La roulette t\'attend au centre du Grand Hall.' : guide.message(status.reason, { room: content.roomName(status.room), left: status.left });
   }
 }
 

@@ -4,9 +4,9 @@
 
 ## Où est le jeu ?
 
-Sur la **page principale**, en plein écran, dès l'arrivée : la cour de ChronoMuseum, avec Tux. Après l'écran d'intro (« Jouer avec Tux »), on déplace Tux avec les flèches, ZQSD ou WASD (Maj pour glisser), en cliquant où l'on veut aller, ou avec le pavé tactile sur mobile. On interagit avec Espace ou Entrée.
+Sur la **page principale**, en plein écran, dès l'arrivée : le Grand Hall de ChronoMuseum, avec Tux. Après l'écran d'intro (« Jouer avec Tux »), on déplace Tux avec les flèches, ZQSD ou WASD (Maj pour courir), en cliquant où l'on veut aller, ou avec le pavé tactile sur mobile. On interagit avec Espace ou Entrée.
 
-Tux est animé **uniquement** à partir de la planche de sprites fournie (TuxMath, extraite par sonicfan32 ; Tux de Larry Ewing) : atlas JSON, transparence, retournement horizontal pour la gauche.
+Tux est la mascotte d'un bout à l'autre : un sprite RPG en 4 directions (repos, marche, course, joie, choc) dessiné par l'équipe d'après le Tux de Larry Ewing (`tools/draw_tux_rpg.py`) ; les portraits (intro, avatar, 404) viennent de la planche TuxMath fournie (extraite par sonicfan32).
 
 ## Les éléments HTML détournés
 
@@ -14,33 +14,33 @@ Pas de canvas : le monde du jeu **est** la page. Les collisions sont calculées 
 
 | Élément HTML | Rôle dans le jeu |
 |---|---|
-| `<article>` (une par salle) | **Pavillon** de la cour du musée : bloc solide habillé par son sprite, avec titre, description et état verrouillé ou ouvert |
-| `<button>` porte de pavillon | **Porte** : ses deux battants s'ouvrent et Tux entre ; elle tremble avec un cadenas tant que la roulette ne l'a pas ouverte |
-| `<ul>` / `<li>` de décor | **Murs** de la cour : ifs taillés, marronniers, buis, grilles, bancs, réverbères (seul le tronc des arbres bloque, grâce à une hitbox partielle) |
-| `<p>` panneaux | **Pupitres et cartels** : leur texte s'affiche dans la boîte de dialogue du jeu |
-| `<article class="work-card">` | **Tableaux** en cadre doré derrière un cordon de velours, obstacles à contourner. Leur `<button>` ouvre la carte à retourner |
-| `<figure>` PNJ | **Personnages** solides (jardinier, chercheuse, robot bibliothécaire, astronaute, inventeur, chat…) |
-| `<ul class="objectives">` | **Rayonnage** de la salle, qui est aussi la **liste d'objectifs cochés** |
-| `<button class="lever">` | **Levier** qui ouvre la porte de la réserve de l'Atelier (la grille cesse d'être solide) |
-| `<form class="code-door">` + `<input>` | **Porte à code** du placard de la Galerie des Heureux Hasards |
-| `<dialog>` + `<form>` | **Terminal d'énigme** et **découverte d'une œuvre** : la carte qui se retourne |
-| `<ol>` frise | **Mur** du hub, où se placent les œuvres restaurées |
-| `<div>` table de roulette | Meuble solide ; son `<button>` est le levier de la roulette |
-| `<nav>` plan du musée | **Mini-carte** en haut à droite : salle actuelle qui clignote, compteur d'œuvres |
+| `<button class="gallery-door">` | **Porte d'une galerie** au fond du Grand Hall : ses battants s'ouvrent et Tux entre ; elle tremble, cadenas affiché, tant que la roulette ne l'a pas ouverte |
+| `<p class="door-plaque">` | **Plaque** au-dessus de chaque porte (numéro et nom de la salle) |
+| `<button class="velvet-curtain">` | **Rideau de velours** du Pavillon Éphémère, qui se lève quand les quatre galeries sont restaurées |
+| `<ul class="hall-register">` | **Registre** du hall, qui est aussi la **liste d'objectifs** (galeries fermées, ouvertes, restaurées) |
+| `<div class="roulette-table">` | Meuble solide ; son `<button>` lance la roulette |
+| `<article class="painting">` | **Tableau** accroché au mur d'une galerie, voilé (« souvenir fragmenté ») tant qu'il n'est pas restauré ; son `<button>` ouvre la fiche |
+| `<p class="floor-label">` | **Plaque de laiton** du tableau, qui s'allume une fois le souvenir restauré |
+| `<figure class="npc">` | **Personnages** solides, qui se tournent vers Tux quand il leur parle (dont des scientifiques réels, marqués ★) |
+| `<div class="station">` + `<button>` | **Objet clé** de la galerie (console, séquenceur, station, capsule) : solide, il scintille et lance l'épreuve |
+| `<div class="stream">` | **Ruisseau** de la Galerie de la Terre : un mur d'eau, franchissable seulement par le pont |
+| `<button class="room-cartel">` | **Cartel de salle** : son texte s'affiche dans la boîte de dialogue du jeu |
+| `<dialog>` | **Épreuves** des objets clés (fresque à objets cachés, ADN, miroirs, capsule) et **fiche d'une œuvre** |
+| `<nav>` plan du musée | **Mini-carte** en haut à droite : position de Tux dans le hall, galerie actuelle et ses souvenirs restaurés |
 
 ## Débloquer « Tux Panic »
 
 Trouver les **trois jetons Tux** (ou ouvrir le site avec `?unlock=true` pour tout débloquer) :
 
-1. **Cour** : tout au sud-est, derrière les ifs taillés, un objet brillant.
+1. **Grand Hall** : tout au sud-est, derrière le palmier, un objet brillant.
 2. **Interface** : dans le menu ☰, rubrique « À propos », le « journal de bord » parle du prompt de l'**obscure** IA. Ce mot souligné est cliquable.
-3. **Galerie des Heureux Hasards** (à débloquer par la roulette) : le chat garde un placard à code. Indice du chat et de la conservatrice : l'année de la pénicilline, **1928**.
+3. **Galerie de la Terre** (à ouvrir par la roulette) : tout en haut à droite, derrière la station de réception.
 
-Une **porte secrète ★** apparaît alors dans le hub (mur de droite). Tux Panic dure 30 s et se joue dans la cour, qui est encore détourné :
+Une **porte secrète ★** apparaît alors dans le Grand Hall (côté droit). Tux Panic dure 30 s et se joue dans le hall, qui est encore détourné :
 
-- les **titres `<h2>` des maisons s'envolent** et deviennent des obstacles mobiles (choc : Tux est sonné, étoiles, −1 point) ;
-- les **chemins** (`<div class="path">`) deviennent des **plaques de glace** où Tux roule plus vite ;
-- pavillons, arbres et haies restent des murs ;
+- les **plaques `<p>` des portes s'envolent** et deviennent des obstacles mobiles (choc : Tux est sonné, étoiles, −1 point) ;
+- les **tapis rouges** (`<div class="carpet">`) deviennent des **plaques de glace** où Tux file plus vite ;
+- murs, colonnes, bustes et table restent des obstacles ;
 - des `<span>` jetons de mémoire apparaissent à ramasser.
 
 Le jeu affiche le score, le chronomètre, un message de fin et le meilleur score. Il est facultatif et ne bloque jamais la visite.

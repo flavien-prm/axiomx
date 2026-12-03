@@ -32,7 +32,7 @@ export function renderAlbum(content, state, { onOpenWork } = {}) {
 
   const mine = state.data.myAchievement;
   return h('div', { class: 'album' },
-    h('p', { class: 'album-summary' }, `${owned} carte(s) sur ${total}. Les cartes manquantes se restaurent dans les salles du village.`),
+    h('p', { class: 'album-summary' }, `${owned} carte(s) sur ${total}. Les cartes manquantes se restaurent dans les galeries du musée.`),
     mine ? h('section', { class: 'album-room' }, h('h3', {}, 'Ta réussite pour 2046'),
       h('div', { class: 'tcg-card tcg-card--mine rarity--legendaire' },
         h('span', { class: 'tcg-art', 'aria-hidden': 'true' }, '⭐'),

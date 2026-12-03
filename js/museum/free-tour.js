@@ -1,7 +1,8 @@
 // Mode « Visite libre » : tout le musée consultable sans jeu, au clavier ou au lecteur d'écran.
 // Toutes les œuvres sont lisibles, même celles qui ne sont pas encore restaurées en jeu.
 import { h } from '../ui/dom.js';
-import { achievementForm } from './final-room.js';
+import { achievementForm } from './creators.js';
+import { workArt } from '../casino/work-dialog.js';
 
 export function createFreeTour({ section, content, state, guide, workDialog }) {
   const nav = section.querySelector('[data-free-nav]');
@@ -26,12 +27,12 @@ export function createFreeTour({ section, content, state, guide, workDialog }) {
       h('section', { class: 'free-room' },
         h('h3', {}, content.finalRoom.name),
         h('ul', {}, h('li', {}, h('a', {
-          href: '#salle-2046',
+          href: '#pavillon',
           onclick: (e) => {
             e.preventDefault();
             showFinal();
           },
-        }, 'Le message de 2046 et ta réussite')))),
+        }, "Le livre d'or et le message de Tux")))),
     );
   }
 
@@ -42,7 +43,7 @@ export function createFreeTour({ section, content, state, guide, workDialog }) {
     const prev = content.worksById[order[(i - 1 + order.length) % order.length]];
     const next = content.worksById[order[(i + 1) % order.length]];
     view.replaceChildren(
-      h('div', { class: 'free-work-art', role: 'img', 'aria-label': work.alt }, work.icon),
+      h('div', { class: 'free-work-art' }, workArt(work, { big: true })),
       workDialog.cartel(work),
       h('nav', { class: 'free-pager', 'aria-label': 'Œuvre précédente ou suivante' },
         h('button', { type: 'button', onclick: () => show(prev.id) }, `← ${prev.title}`),
@@ -58,7 +59,7 @@ export function createFreeTour({ section, content, state, guide, workDialog }) {
     currentId = null;
     view.replaceChildren(
       h('h3', { id: 'free-work-title' }, content.finalRoom.name),
-      h('p', {}, content.finalRoom.description),
+      h('p', {}, content.finalRoom.description ?? content.finalRoom.theme ?? ''),
       h('blockquote', { class: 'final-quote' }, `« ${content.finalRoom.message} »`),
       achievementForm(state),
     );

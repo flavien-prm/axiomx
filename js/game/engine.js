@@ -1,6 +1,6 @@
 // Moteur de jeu vu de dessus : boucle, déplacement, collisions sur les éléments HTML,
 // interaction de proximité, caméra, déplacement automatique (clic) et entrée animée par les portes.
-// Les scènes (village, salles) sont du HTML ordinaire.
+// Les scènes (grand hall, galeries) sont du HTML ordinaire.
 import { SpriteAnimator } from './sprite.js';
 import { scanScene, moveAndCollide, rectDistance, overlaps } from './collisions.js';
 
@@ -9,6 +9,11 @@ const RUN = 1.7;
 const FEET = { w: 28, h: 14 }; // boîte de collision : les pieds de Tux
 const REACH = 22; // distance d'interaction (px)
 const GRID = 12; // pas de la grille de recherche de chemin (px)
+const SCALE = 1.5; // Tux RPG : cases de 48 px affichées à 72 px
+const TUX_H = 64; // hauteur visible de Tux à l'écran (bulle « ! » au-dessus)
+// Anciennes animations (planche TuxMath) → animations du Tux RPG
+const ALIAS = { trumpet: 'cheer', accordion: 'cheer', hit: 'hurt', stars: 'hurt', front: 'idle-down', portrait: 'idle-down' };
+const dirOf = (x, y, prev) => (Math.abs(x) > Math.abs(y) + 0.01 ? (x < 0 ? 'left' : 'right') : y ? (y < 0 ? 'up' : 'down') : prev);
 
 export class GameEngine extends EventTarget {
   constructor({ viewport, world, atlas, imageUrl, input, prompt, isReduced }) {
@@ -30,12 +35,18 @@ export class GameEngine extends EventTarget {
     this.wasMoving = false;
     this.zoom = 1;
 
+    this.dir = 'up';
     this.pingu = document.createElement('div');
-    this.pingu.className = 'pingu tux is-idle';
+    this.pingu.className = 'tux is-idle';
     this.pingu.setAttribute('role', 'img');
     this.pingu.setAttribute('aria-label', 'Tux, la mascotte');
-    this.sprite = new SpriteAnimator(this.pingu, atlas, { scale: 0.95, imageUrl });
-    this.sprite.play('idle');
+    const shadow = document.createElement('span');
+    shadow.className = 'tux-shadow';
+    const body = document.createElement('span');
+    body.className = 'tux-sprite';
+    this.pingu.append(shadow, body);
+    this.sprite = new SpriteAnimator(body, atlas, { scale: SCALE, imageUrl });
+    this.play('idle');
     this.bubble = document.createElement('span');
     this.bubble.className = 'tux-bubble';
     this.bubble.setAttribute('aria-hidden', 'true');
@@ -45,6 +56,17 @@ export class GameEngine extends EventTarget {
     new ResizeObserver(() => { this.dirty = true; }).observe(viewport);
     this.last = performance.now();
     requestAnimationFrame((t) => this.loop(t));
+  }
+
+  /** Joue une animation (gère la direction : « walk » → « walk-left »…). */
+  play(name, opts) {
+    const anim = ALIAS[name] ?? name;
+    const full = ['idle', 'walk', 'run'].includes(anim) ? `${anim}-${this.dir}` : anim;
+    this.sprite.play(full, opts);
+  }
+
+  face(dir) {
+    this.dir = dir;
   }
 
   /** Monte une scène : { id, el, width, height, spawn:{x,y} } (coordonnées en px). */
@@ -89,7 +111,11 @@ export class GameEngine extends EventTarget {
   approach(el) {
     if (!this.scene?.el.contains(el)) return;
     const target = this.find(el);
-    if (!target || rectDistance(this.body, target) <= REACH) return;
+    if (!target) return;
+    if (rectDistance(this.body, target) <= REACH) {
+      this.faceTarget(target);
+      return;
+    }
     // Si le bouton fait partie d'un meuble solide (levier d'une table…), on se place devant le meuble.
     const holder = this.solids.find((s) => s.el !== el && s.el.contains(el)) ?? target;
     const bottom = Math.max(target.y + target.h, holder.y + holder.h);
@@ -97,7 +123,18 @@ export class GameEngine extends EventTarget {
     const above = { x: below.x, y: Math.min(target.y, holder.y) - 2 };
     const spot = below.y < this.scene.height ? below : above;
     this.placeAt(spot.x, spot.y);
+    this.faceTarget(target);
     this.updateCamera(true);
+  }
+
+  /** Tourne Tux vers un objet (tableau au mur → de dos, PNJ à côté → de profil…). */
+  faceTarget(t) {
+    const { x, y } = this.feet;
+    const dx = t.x + t.w / 2 - x;
+    const dy = Math.max(t.y, Math.min(y, t.y + t.h)) - y;
+    this.dir = dirOf(dx, dy || (t.y + t.h / 2 < y ? -1 : 1), this.dir);
+    if (Math.abs(dy) > 2 && Math.abs(dx) < t.w / 2 + 8) this.dir = dy < 0 ? 'up' : 'down';
+    if (!this.lock) this.play('idle');
   }
 
   // ------------------------------------------------------------ déplacement automatique (clic / tap)
@@ -188,8 +225,8 @@ export class GameEngine extends EventTarget {
     this.cancelWalk();
     const from = { ...this.feet };
     const to = { x: t.x + t.w / 2, y: down ? t.y + t.h + 6 : t.y + t.h - 4 };
-    if (to.x !== from.x) this.sprite.setFlip(to.x < from.x);
-    this.sprite.play('walk');
+    this.dir = down ? 'down' : 'up';
+    this.play('walk');
     return new Promise((resolve) => {
       this.script = { from, to, t0: performance.now(), dur: this.isReduced() ? 60 : 520, resolve };
     });
@@ -197,23 +234,24 @@ export class GameEngine extends EventTarget {
 
   playOnce(anim, { duration = 1600, then = 'idle' } = {}) {
     this.lock = anim;
-    this.sprite.play(anim, { restart: true });
+    this.play(anim, { restart: true });
     clearTimeout(this.lockTimer);
     this.lockTimer = setTimeout(() => {
       this.lock = null;
-      this.sprite.play(then);
+      this.play(then);
     }, duration);
   }
 
   hold(anim) {
     clearTimeout(this.lockTimer);
     this.lock = anim;
-    this.sprite.play(anim, { restart: true });
+    if (anim === 'read') this.dir = 'up';
+    this.play(anim, { restart: true });
   }
 
   release() {
     this.lock = null;
-    this.sprite.play('idle');
+    this.play('idle');
   }
 
   scan() {
@@ -275,12 +313,12 @@ export class GameEngine extends EventTarget {
         x: 0, y: 0, w: this.scene.width, h: this.scene.height,
       });
       if (hit) this.dispatchEvent(new CustomEvent('bump', { detail: hit }));
-      if (Math.abs(v.x) > 0.2) this.sprite.setFlip(v.x < 0);
-      this.sprite.play(this.moveAnim ?? (this.input.run && !this.path ? 'slide' : 'walk'));
+      this.dir = dirOf(v.x, v.y, this.dir);
+      this.play(this.moveAnim ?? (this.input.run && !this.path ? 'run' : 'walk'));
       if (!this.wasMoving || (this.input.run && Math.random() < dt * 6)) this.dust();
       this.dispatchEvent(new CustomEvent('move'));
     } else if (!this.lock) {
-      this.sprite.play(this.idleAnim ?? 'idle');
+      this.play(this.idleAnim ?? 'idle');
     }
     this.pingu.classList.toggle('is-idle', !moving && !this.lock);
     this.wasMoving = moving;
@@ -346,19 +384,19 @@ export class GameEngine extends EventTarget {
 
   render() {
     const { x, y } = this.feet;
-    this.pingu.style.transform = `translate3d(${Math.round(x)}px, ${Math.round(y)}px, 0) translate(-50%, -100%) scaleX(var(--flip, 1))`;
+    this.pingu.style.transform = `translate3d(${Math.round(x)}px, ${Math.round(y)}px, 0)`;
     this.pingu.style.zIndex = String(Math.round(y));
     if (!this.bubble.hidden) {
-      const h = this.pingu.offsetHeight || 54;
-      this.bubble.style.transform = `translate3d(${Math.round(x)}px, ${Math.round(y - h - 6)}px, 0) translate(-50%, -100%)`;
+      this.bubble.style.transform = `translate3d(${Math.round(x)}px, ${Math.round(y - TUX_H - 6)}px, 0) translate(-50%, -100%)`;
     }
   }
 
   updateCamera(instant = false) {
     if (!this.scene) return;
     // Plein écran : la scène est agrandie juste assez pour couvrir l'écran, sans bande noire.
+    // Zoom par tiers : un pixel du dessin (3 px) tombe toujours sur un nombre entier de pixels → net partout (Firefox, Safari).
     const cover = Math.max(this.viewport.clientWidth / this.scene.width, this.viewport.clientHeight / this.scene.height);
-    const zoom = Math.min(2.5, Math.max(1, Math.ceil(cover * 20) / 20));
+    const zoom = Math.min(3, Math.max(1, Math.ceil(cover * 3 - 0.02) / 3));
     if (zoom !== this.zoom) {
       this.zoom = zoom;
       this.dirty = true;
@@ -368,7 +406,9 @@ export class GameEngine extends EventTarget {
     const { x, y } = this.feet;
     const clamp = (v, size, view) => (size <= view ? (size - view) / 2 : Math.max(0, Math.min(size - view, v)));
     const cx = clamp(x - vw / 2, this.scene.width, vw);
-    const cy = clamp(y - 30 - vh / 2, this.scene.height, vh);
+    // Marge de « plafond » au-dessus du mur du fond : le HUD ne recouvre jamais les tableaux et les plaques
+    const top = Math.min(110, this.viewport.clientHeight * 0.16) / zoom;
+    const cy = clamp(y - 30 - vh / 2 + top, this.scene.height + top, vh) - top;
     this.world.style.transform = `translate3d(${Math.round(-cx * zoom)}px, ${Math.round(-cy * zoom)}px, 0) scale(${zoom})`;
     if (instant) this.dirty = true;
   }

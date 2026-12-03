@@ -1,41 +1,46 @@
-// Mini-carte (coin supérieur droit) : plan du village, salle actuelle qui clignote, position de Tux,
-// et compteur d'œuvres retrouvées. C'est une liste de liens d'état, lisible par un lecteur d'écran.
+// Plan du musée (coin supérieur droit) : le Grand Hall et ses portes, la salle actuelle qui clignote,
+// la position de Tux dans le hall et le compteur d'œuvres. Lisible par un lecteur d'écran.
 import { h } from './dom.js';
+import { HALL, HALL_DOORS } from '../game/hall.js';
 
 export function createMinimap({ el, content, state }) {
-  const v = content.village;
-  const map = h('div', { class: 'minimap-plan', style: { '--cols': v.size.cols, '--rows': v.size.rows } });
+  const map = h('div', { class: 'minimap-plan', style: { '--cols': HALL.cols, '--rows': HALL.rows } });
   const dot = h('span', { class: 'minimap-dot', 'aria-hidden': 'true' });
   const list = h('ul', { class: 'minimap-list' });
   const counter = h('p', { class: 'minimap-counter' });
-  el.replaceChildren(h('p', { class: 'minimap-title', 'aria-hidden': 'true' }, 'Plan du musée'), map, counter);
-  map.append(h('span', { class: 'minimap-plaza', style: { '--x': v.plaza.x, '--y': v.plaza.y, '--w': v.plaza.w, '--h': v.plaza.h } }), list, dot);
+  const where = h('p', { class: 'minimap-where' });
+  el.replaceChildren(h('p', { class: 'minimap-title', 'aria-hidden': 'true' }, 'Plan du musée'), map, where, counter);
+  map.append(h('span', { class: 'minimap-table', 'aria-hidden': 'true' }), list, dot);
 
   function render(sceneId) {
-    list.replaceChildren(...v.houses.map((house) => {
-      const id = house.room;
+    const ids = [...content.rooms.map((r) => r.id), content.finalRoom.id];
+    list.replaceChildren(...ids.map((id) => {
+      const d = HALL_DOORS[id];
       const unlocked = state.isUnlocked(id);
-      const done = id !== 'hub' && id !== '2046' && state.isRoomDone(id);
+      const done = content.roomsById[id] ? state.isRoomDone(id) : state.data.finalSeen;
       const name = content.roomName(id);
-      const status = id === 'hub' ? 'ouvert' : done ? 'terminée' : unlocked ? 'ouverte' : 'fermée';
+      const status = done ? 'restaurée' : unlocked ? 'ouverte' : 'fermée';
       return h('li', {
         class: `minimap-room${unlocked ? ' is-open' : ''}${done ? ' is-done' : ''}${sceneId === id ? ' is-here' : ''}`,
-        style: {
-          '--x': house.x, '--y': house.y, '--w': house.w, '--h': house.h,
-          '--c': content.roomsById[id]?.color ?? (id === 'hub' ? '#8b1e24' : '#4ff0ff'),
-        },
+        style: { '--x': d.x, '--w': d.w, '--c': content.roomsById[id]?.color ?? '#b23a3a' },
         'aria-current': sceneId === id ? 'location' : null,
       }, h('span', { class: 'visually-hidden' }, `${name} : ${status}${sceneId === id ? ' (tu es ici)' : ''}`));
     }));
     const total = content.works.length;
-    const found = Object.keys(state.data.restored).length;
+    const found = content.works.filter((w) => state.isRestored(w.id)).length;
     counter.textContent = `Œuvres ${found} / ${total}`;
-    dot.hidden = sceneId !== 'village';
+    const room = content.roomsById[sceneId];
+    if (room) {
+      const p = state.roomProgress(room.id);
+      where.replaceChildren(room.name, h('span', { class: `minimap-progress${p.done >= p.goal ? ' is-done' : ''}` }, ` ${p.done}/${p.goal} souvenirs`));
+    } else where.textContent = sceneId === 'hall' ? 'Grand Hall' : content.roomName(sceneId);
+    dot.hidden = sceneId !== 'hall';
+    map.classList.toggle('is-away', sceneId !== 'hall');
   }
 
   return {
     render,
-    /** Position de Tux dans le village (px du monde). */
+    /** Position de Tux dans le hall (px du monde). */
     moveDot(x, y, tile) {
       dot.style.setProperty('--px', x / tile);
       dot.style.setProperty('--py', y / tile);

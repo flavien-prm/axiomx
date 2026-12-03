@@ -1,28 +1,27 @@
 // « Tux Panic » : mini-jeu facultatif de 30 secondes, débloqué par les trois jetons Tux.
-// Il se joue dans le village : les éléments HTML de la page sont détournés une seconde fois.
-//   - les titres <h2> des maisons s'envolent et deviennent des obstacles mobiles ;
-//   - les chemins (<div class="path">) deviennent des plaques de glace où Tux file plus vite ;
-//   - maisons, arbres et haies restent des murs ; des <span> jetons de mémoire apparaissent à ramasser.
+// Il se joue dans le Grand Hall : les éléments HTML de la page sont détournés une seconde fois.
+//   - les plaques <p> des portes de galerie s'envolent et deviennent des obstacles mobiles ;
+//   - les tapis rouges (<div class="carpet">) deviennent des plaques de glace où Tux file plus vite ;
+//   - table, bustes, colonnes et banquettes restent des murs ; des <span> jetons de mémoire apparaissent à ramasser.
 import { h } from '../ui/dom.js';
 import { worldRect, overlaps } from '../game/collisions.js';
-import { SpriteAnimator } from '../game/sprite.js';
 import { sound } from '../ui/sound.js';
 import { announce } from '../a11y/announcer.js';
 
 const DURATION = 30;
 const TOKENS = 7;
 
-export function createPinguPanic({ engine, state, atlas, imageUrl, dialog, viewport, loadVillage, onQuit, isReduced }) {
+export function createPinguPanic({ engine, state, dialog, viewport, loadHall, onQuit, isReduced }) {
   const content = dialog.querySelector('[data-panic-content]');
   let run = null;
 
   function intro() {
     content.replaceChildren(
       h('h2', { id: 'panic-title' }, 'Tux Panic !'),
-      h('p', {}, 'Le prompt de l\'obscure IA a semé la pagaille : les enseignes des maisons s\'envolent ! Pendant 30 secondes, fais rouler Tux pour ramasser un maximum de jetons de mémoire.'),
+      h('p', {}, 'Le prompt de l\'obscure IA a semé la pagaille : les plaques des galeries s\'envolent ! Pendant 30 secondes, fais rouler Tux pour ramasser un maximum de jetons de mémoire.'),
       h('ul', {},
-        h('li', {}, 'Évite les enseignes volantes (−1 point et Tux est sonné).'),
-        h('li', {}, 'Les chemins sont gelés : Tux y glisse plus vite.'),
+        h('li', {}, 'Évite les plaques volantes (−1 point et Tux est sonné).'),
+        h('li', {}, 'Les tapis rouges sont gelés : Tux y glisse plus vite.'),
         h('li', {}, 'Facultatif : ce mini-jeu ne bloque jamais la visite.')),
       h('p', {}, `Meilleur score : ${state.data.panicBest}`),
       h('div', { class: 'modal-actions' },
@@ -32,7 +31,7 @@ export function createPinguPanic({ engine, state, atlas, imageUrl, dialog, viewp
   }
 
   function start() {
-    const scene = loadVillage();
+    const scene = loadHall();
     const world = engine.world;
     const hud = h('div', { class: 'panic-hud' },
       h('p', {}, 'Score : ', h('strong', { 'data-panic-score': true }, '0')),
@@ -40,19 +39,19 @@ export function createPinguPanic({ engine, state, atlas, imageUrl, dialog, viewp
       h('button', { type: 'button', onclick: () => finish(true) }, 'Quitter'));
     viewport.append(hud);
 
-    const flyers = [...scene.el.querySelectorAll('.house-name')].map((el, i) => {
+    const flyers = [...scene.el.querySelectorAll('.door-plaque')].map((el, i) => {
       el.classList.add('panic-flyer');
       const base = worldRect(el, world);
       const speed = (isReduced() ? 50 : 90) + (i % 3) * 30;
       return { el, base, axis: i % 2 ? 'y' : 'x', offset: 0, dir: i % 4 < 2 ? 1 : -1, speed };
     });
-    const ice = [...scene.el.querySelectorAll('.path')].map((el) => {
+    const ice = [...scene.el.querySelectorAll('.carpet')].map((el) => {
       el.classList.add('is-ice');
       return worldRect(el, world);
     });
 
     run = { scene, hud, flyers, ice, tokens: [], score: 0, time: DURATION, stun: 0, warned: false };
-    engine.moveAnim = 'roll';
+    engine.moveAnim = 'run';
     for (let i = 0; i < TOKENS; i += 1) spawnToken();
     engine.addEventListener('tick', onTick);
     announce('Tux Panic commence : 30 secondes.');
@@ -76,16 +75,8 @@ export function createPinguPanic({ engine, state, atlas, imageUrl, dialog, viewp
     const feet = engine.feet;
     el.style.transform = `translate(${feet.x - 20}px, ${feet.y - 90}px)`;
     run.scene.el.append(el);
-    const anim = new SpriteAnimator(el, atlas, { scale: 1, imageUrl });
-    anim.play('stars');
-    let t = 0;
-    const step = () => {
-      t += 1 / 60;
-      anim.update(1 / 60);
-      if (t < 0.5) requestAnimationFrame(step);
-      else el.remove();
-    };
-    requestAnimationFrame(step);
+    el.textContent = '★ ✦ ★';
+    setTimeout(() => el.remove(), 600);
   }
 
   function onTick(e) {
@@ -93,7 +84,7 @@ export function createPinguPanic({ engine, state, atlas, imageUrl, dialog, viewp
     const body = engine.body;
     run.time -= dt;
 
-    // Obstacles volants : ils balaient le village en rebondissant sur les bords
+    // Obstacles volants : ils balaient le hall en rebondissant sur les bords
     for (const f of run.flyers) {
       f.offset += f.dir * f.speed * dt;
       const size = f.axis === 'x' ? run.scene.width - f.base.w : run.scene.height - f.base.h;
@@ -165,7 +156,7 @@ export function createPinguPanic({ engine, state, atlas, imageUrl, dialog, viewp
       h('p', { class: 'muted' }, 'Ces jetons de jeu ne comptent pas dans ta progression : le musée récompense l\'apprentissage.'),
       h('div', { class: 'modal-actions' },
         h('button', { type: 'button', class: 'button-casino', autofocus: true, onclick: () => { dialog.close(); start(); } }, 'Rejouer'),
-        h('button', { type: 'button', onclick: () => { dialog.close(); onQuit(); } }, 'Retour au hub')));
+        h('button', { type: 'button', onclick: () => { dialog.close(); onQuit(); } }, 'Retour au Grand Hall')));
     dialog.showModal();
     announce(`Fin de la partie : ${score} points.`);
   }

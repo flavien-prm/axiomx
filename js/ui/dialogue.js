@@ -89,6 +89,7 @@ export function createDialogue({ box, isReduced }) {
       speakerEl.textContent = speaker;
       imgEl.src = img;
       imgEl.classList.toggle('is-strip', /npc-/.test(img)); // PNJ : bande de 6 images, on n'en montre qu'une
+      imgEl.classList.toggle('is-sheet', /assets\/npc\//.test(img)); // PNJ RPG : planche 3 × 4, image de face
       liveEl.textContent = `${speaker} : ${text}`;
       pages = paginate(text);
       const wasHidden = box.hidden;

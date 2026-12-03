@@ -1,15 +1,21 @@
-// Fiche d'une œuvre : la carte face cachée (souvenir effacé) qui se retourne une fois l'énigme résolue,
-// puis le cartel complet, adapté au visiteur par le Croupier-guide.
+// Fiche d'une œuvre : le tableau en grand et son cartel complet, adapté au visiteur par le Croupier-guide.
+// Quand l'œuvre vient d'être restaurée : effet « objet obtenu » (rayons dorés, le voile se lève).
 import { h } from '../ui/dom.js';
-import { renderPuzzle } from './puzzles.js';
 import { speakButton, stopSpeaking } from '../a11y/speech.js';
-import { maskTitle } from '../game/rooms.js';
 import { sound } from '../ui/sound.js';
-import { announce } from '../a11y/announcer.js';
 
 const RARITY = { commune: 'Commune', rare: 'Rare', legendaire: 'Légendaire' };
 
-export function createWorkDialog({ dialog, content, state, guide, onRestored, onClose }) {
+/** Le tableau : image fournie, ou toile composée (icône sur fond de la galerie). */
+export function workArt(work, { big = true } = {}) {
+  return h('figure', { class: `work-art-frame rarity--${work.rarity}` },
+    work.image
+      ? h('img', { class: 'work-art-img', src: big ? work.image : work.image.replace('.jpg', '-mini.jpg'), alt: work.alt, decoding: 'async' })
+      : h('div', { class: `work-art-canvas painting-canvas--${work.room}`, role: 'img', 'aria-label': work.alt }, h('span', { 'aria-hidden': 'true' }, work.icon)),
+    h('figcaption', { class: 'work-art-caption' }, `${work.title} · ${work.year}`));
+}
+
+export function createWorkDialog({ dialog, content, state, guide, onClose }) {
   const body = dialog.querySelector('[data-work-content]');
   let current = null;
   let readStart = 0;
@@ -21,43 +27,34 @@ export function createWorkDialog({ dialog, content, state, guide, onRestored, on
     readStart = 0;
     const work = current;
     current = null;
+    dialog.classList.remove('is-item-get');
     onClose?.(work);
   });
-
-  function flipCard(work, flipped) {
-    return h('div', { class: `flip-card${flipped ? ' is-flipped' : ''}` },
-      h('div', { class: 'flip-inner' },
-        h('div', { class: 'flip-face flip-front', 'aria-hidden': flipped ? 'true' : null },
-          h('span', { class: 'flip-art', 'aria-hidden': 'true' }, work.icon),
-          h('span', { class: 'flip-mask' }, maskTitle(work.title))),
-        h('div', { class: `flip-face flip-back rarity--${work.rarity}`, 'aria-hidden': flipped ? null : 'true' },
-          h('span', { class: 'flip-art', role: 'img', 'aria-label': work.alt }, work.icon),
-          h('span', { class: 'flip-title' }, work.title),
-          h('span', { class: 'flip-year' }, String(work.year)))));
-  }
 
   function cartel(work) {
     const card = guide.adaptCard(work);
     const roomName = content.roomName(work.room);
     const speech = () => [
-      `${work.title}, ${work.year}.`, card.body,
+      `${work.title}, ${work.year}.`, work.subtitle ?? '', card.body,
       card.details && card.level !== 'essentiel' ? card.details : '',
       `Héritage : ${work.heritage.label}, ${work.heritage.year}. ${work.heritage.fact}`,
     ].join(' ');
     const details = card.details
       ? (card.level === 'complet'
-        ? h('p', {}, card.details)
-        : h('details', {}, h('summary', {}, 'Pour aller plus loin'), h('p', {}, card.details)))
+        ? h('p', { class: 'cartel-details' }, h('strong', {}, 'Détail technique : '), card.details)
+        : h('details', {}, h('summary', {}, 'Détail technique'), h('p', {}, card.details)))
       : null;
     const notes = [card.context, card.link].filter(Boolean);
     return h('div', { class: 'cartel' },
-      h('p', { class: 'cartel-meta' }, `${roomName} · `, h('span', { class: `rarity-badge rarity--${work.rarity}` }, RARITY[work.rarity])),
+      h('p', { class: 'cartel-meta' }, `${roomName} · `, h('span', { class: `rarity-badge rarity--${work.rarity}` }, RARITY[work.rarity]),
+        ' ', h('span', { class: `truth-badge ${work.real ? 'is-real' : 'is-future'}` }, work.real ? 'Fait réel' : 'Anticipation')),
       h('h2', { id: 'work-title', class: 'cartel-title' }, work.title),
+      work.subtitle ? h('p', { class: 'cartel-subtitle' }, work.subtitle) : null,
       h('p', { class: 'cartel-year' }, String(work.year)),
-      h('p', { class: 'cartel-inventors' }, h('strong', {}, 'Inventeurs : '), work.inventors),
+      h('p', { class: 'cartel-inventors' }, h('strong', {}, work.real ? 'Inventeurs : ' : 'Créateurs (2046) : '), work.inventors),
       h('p', { class: 'cartel-body' }, card.body),
       details,
-      h('p', { class: 'cartel-heritage' }, h('strong', {}, 'Héritage : '), `${work.heritage.label}, ${work.heritage.year}.`),
+      h('p', { class: 'cartel-heritage' }, h('strong', {}, 'Héritage réel : '), `${work.heritage.label}, ${work.heritage.year}.`),
       h('p', { class: 'cartel-fact' }, work.heritage.fact),
       notes.length ? h('aside', { class: 'croupier-note', 'aria-label': 'Note du Croupier-guide' },
         h('img', { src: 'assets/tiles/croupier.png', alt: '' }),
@@ -65,52 +62,21 @@ export function createWorkDialog({ dialog, content, state, guide, onRestored, on
       speakButton(speech));
   }
 
-  function showCartel(work, { justRestored = false } = {}) {
-    const card = flipCard(work, !justRestored);
-    body.replaceChildren(card, cartel(work));
-    // « Objet obtenu » façon Zelda : fond assombri, rayons qui tournent, la carte s'élève
+  function show(work, { justRestored = false } = {}) {
+    current = work;
+    body.replaceChildren(h('div', { class: 'work-sheet' }, workArt(work), cartel(work)));
     dialog.classList.toggle('is-item-get', justRestored);
-    if (justRestored) {
-      // La carte se retourne (instantané si les animations sont réduites, voir CSS)
-      setTimeout(() => card.classList.add('is-flipped'), 60);
-      sound.flip();
-    }
+    if (justRestored) sound.flip();
     readStart = performance.now();
-    body.querySelector('#work-title').setAttribute('tabindex', '-1');
-    body.querySelector('#work-title').focus();
-  }
-
-  function showPuzzle(work) {
-    dialog.classList.remove('is-item-get');
-    body.replaceChildren(
-      flipCard(work, false),
-      h('h2', { id: 'work-title', class: 'cartel-title' }, 'Souvenir effacé, à restaurer'),
-      h('p', { class: 'muted' }, `Salle : ${content.roomName(work.room)} · Cartel abîmé : « ${maskTitle(work.title)} »`),
-      renderPuzzle(work, {
-        guide, state, content,
-        onSolved: ({ firstTry }) => {
-          const result = state.restore(work, { firstTry });
-          showCartel(work, { justRestored: true });
-          announce(`Souvenir restauré : ${work.title}, ${work.year}. Plus ${result.gained} jetons de mémoire.`);
-          onRestored?.(work, result);
-        },
-      }),
-    );
+    const title = body.querySelector('#work-title');
+    title.setAttribute('tabindex', '-1');
+    if (!dialog.open) dialog.showModal();
+    title.focus();
   }
 
   return {
-    open(work) {
-      current = work;
-      if (state.isRestored(work.id)) showCartel(work);
-      else showPuzzle(work);
-      if (!dialog.open) dialog.showModal();
-    },
-    /** Utilisé quand une œuvre est restaurée hors de la fiche (objet rapporté à un PNJ). */
-    reveal(work) {
-      current = work;
-      showCartel(work, { justRestored: true });
-      if (!dialog.open) dialog.showModal();
-    },
+    open: (work) => show(work),
+    reveal: (work) => show(work, { justRestored: true }),
     cartel,
     get current() {
       return current;

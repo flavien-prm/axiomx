@@ -1,17 +1,84 @@
 {
   "comment": "Cadres d'avatar : débloqués par paliers de jetons gagnés (jamais achetés, jamais dépensés) ou par une salle terminée.",
-  "tokens": { "restore": 3, "firstTry": 1, "jackpot": 5, "bluffBonus": 1, "pinguToken": 2 },
+  "tokens": {
+    "restore": 3,
+    "firstTry": 1,
+    "jackpot": 5,
+    "bluffBonus": 1,
+    "pinguToken": 2
+  },
   "frames": [
-    { "id": "simple", "name": "Cadre de visiteur", "unlock": { "tokens": 0 }, "alt": "Cadre simple" },
-    { "id": "chip", "name": "Jeton de casino", "unlock": { "tokens": 10 }, "alt": "Cadre rayé façon jeton de casino" },
-    { "id": "card", "name": "Carte à jouer", "unlock": { "tokens": 25 }, "alt": "Cadre en forme de carte à jouer avec des piques" },
-    { "id": "roulette", "name": "Roulette", "unlock": { "tokens": 45 }, "alt": "Cadre circulaire aux cases rouges, noires et vertes" },
-    { "id": "terre", "name": "Cadre Terre", "unlock": { "room": "terre" }, "alt": "Cadre de feuillage" },
-    { "id": "humains", "name": "Cadre Humains", "unlock": { "room": "humains" }, "alt": "Cadre bleu clair avec des cœurs" },
-    { "id": "connexions", "name": "Cadre Connexions", "unlock": { "room": "connexions" }, "alt": "Cadre violet aux circuits lumineux" },
-    { "id": "atelier", "name": "Cadre Atelier", "unlock": { "room": "atelier" }, "alt": "Cadre en bois et engrenages" },
-    { "id": "hasards", "name": "Cadre Heureux Hasards", "unlock": { "room": "hasards" }, "alt": "Cadre nuit étoilée" },
-    { "id": "ephemere", "name": "Cadre Chapiteau", "unlock": { "room": "ephemere" }, "alt": "Cadre rayé turquoise et jaune" },
-    { "id": "2046", "name": "Cadre 2046", "unlock": { "room": "2046" }, "alt": "Cadre néon du futur" }
+    {
+      "id": "simple",
+      "name": "Cadre de visiteur",
+      "unlock": {
+        "tokens": 0
+      },
+      "alt": "Cadre simple"
+    },
+    {
+      "id": "chip",
+      "name": "Jeton de casino",
+      "unlock": {
+        "tokens": 10
+      },
+      "alt": "Cadre rayé façon jeton de casino"
+    },
+    {
+      "id": "card",
+      "name": "Carte à jouer",
+      "unlock": {
+        "tokens": 25
+      },
+      "alt": "Cadre en forme de carte à jouer avec des piques"
+    },
+    {
+      "id": "roulette",
+      "name": "Roulette",
+      "unlock": {
+        "tokens": 45
+      },
+      "alt": "Cadre circulaire aux cases rouges, noires et vertes"
+    },
+    {
+      "id": "liens",
+      "name": "Cadre des Liens",
+      "unlock": {
+        "room": "liens"
+      },
+      "alt": "Cadre d'ardoise aux circuits cyan"
+    },
+    {
+      "id": "vivant",
+      "name": "Cadre du Vivant",
+      "unlock": {
+        "room": "vivant"
+      },
+      "alt": "Cadre vert à double hélice"
+    },
+    {
+      "id": "terre",
+      "name": "Cadre de la Terre",
+      "unlock": {
+        "room": "terre"
+      },
+      "alt": "Cadre de feuillage"
+    },
+    {
+      "id": "horizon",
+      "name": "Cadre de l'Horizon",
+      "unlock": {
+        "room": "horizon"
+      },
+      "alt": "Cadre étoilé bleu nuit"
+    },
+    {
+      "id": "ephemere",
+      "name": "Cadre des Coulisses",
+      "unlock": {
+        "room": "ephemere"
+      },
+      "alt": "Cadre de rideau de velours rouge"
+    }
   ]
 }

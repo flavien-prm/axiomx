@@ -1,0 +1,239 @@
+{
+ "image": "tux-rpg.png",
+ "size": {
+  "w": 144,
+  "h": 240
+ },
+ "credit": "Tux en pixel art RPG : dessin original de l'équipe d'après Tux (Larry Ewing, The GIMP).",
+ "frames": {
+  "down0": {
+   "x": 0,
+   "y": 0,
+   "w": 48,
+   "h": 48
+  },
+  "down1": {
+   "x": 48,
+   "y": 0,
+   "w": 48,
+   "h": 48
+  },
+  "down2": {
+   "x": 96,
+   "y": 0,
+   "w": 48,
+   "h": 48
+  },
+  "up0": {
+   "x": 0,
+   "y": 48,
+   "w": 48,
+   "h": 48
+  },
+  "up1": {
+   "x": 48,
+   "y": 48,
+   "w": 48,
+   "h": 48
+  },
+  "up2": {
+   "x": 96,
+   "y": 48,
+   "w": 48,
+   "h": 48
+  },
+  "right0": {
+   "x": 0,
+   "y": 96,
+   "w": 48,
+   "h": 48
+  },
+  "right1": {
+   "x": 48,
+   "y": 96,
+   "w": 48,
+   "h": 48
+  },
+  "right2": {
+   "x": 96,
+   "y": 96,
+   "w": 48,
+   "h": 48
+  },
+  "left0": {
+   "x": 0,
+   "y": 144,
+   "w": 48,
+   "h": 48
+  },
+  "left1": {
+   "x": 48,
+   "y": 144,
+   "w": 48,
+   "h": 48
+  },
+  "left2": {
+   "x": 96,
+   "y": 144,
+   "w": 48,
+   "h": 48
+  },
+  "cheer0": {
+   "x": 0,
+   "y": 192,
+   "w": 48,
+   "h": 48
+  },
+  "cheer1": {
+   "x": 48,
+   "y": 192,
+   "w": 48,
+   "h": 48
+  },
+  "hurt0": {
+   "x": 96,
+   "y": 192,
+   "w": 48,
+   "h": 48
+  }
+ },
+ "animations": {
+  "idle-down": {
+   "frames": [
+    "down1"
+   ],
+   "fps": 1,
+   "loop": true
+  },
+  "walk-down": {
+   "frames": [
+    "down0",
+    "down1",
+    "down2",
+    "down1"
+   ],
+   "fps": 8,
+   "loop": true
+  },
+  "run-down": {
+   "frames": [
+    "down0",
+    "down1",
+    "down2",
+    "down1"
+   ],
+   "fps": 13,
+   "loop": true
+  },
+  "idle-up": {
+   "frames": [
+    "up1"
+   ],
+   "fps": 1,
+   "loop": true
+  },
+  "walk-up": {
+   "frames": [
+    "up0",
+    "up1",
+    "up2",
+    "up1"
+   ],
+   "fps": 8,
+   "loop": true
+  },
+  "run-up": {
+   "frames": [
+    "up0",
+    "up1",
+    "up2",
+    "up1"
+   ],
+   "fps": 13,
+   "loop": true
+  },
+  "idle-left": {
+   "frames": [
+    "left1"
+   ],
+   "fps": 1,
+   "loop": true
+  },
+  "walk-left": {
+   "frames": [
+    "left0",
+    "left1",
+    "left2",
+    "left1"
+   ],
+   "fps": 8,
+   "loop": true
+  },
+  "run-left": {
+   "frames": [
+    "left0",
+    "left1",
+    "left2",
+    "left1"
+   ],
+   "fps": 13,
+   "loop": true
+  },
+  "idle-right": {
+   "frames": [
+    "right1"
+   ],
+   "fps": 1,
+   "loop": true
+  },
+  "walk-right": {
+   "frames": [
+    "right0",
+    "right1",
+    "right2",
+    "right1"
+   ],
+   "fps": 8,
+   "loop": true
+  },
+  "run-right": {
+   "frames": [
+    "right0",
+    "right1",
+    "right2",
+    "right1"
+   ],
+   "fps": 13,
+   "loop": true
+  },
+  "cheer": {
+   "frames": [
+    "cheer0",
+    "cheer1"
+   ],
+   "fps": 5,
+   "loop": true
+  },
+  "hurt": {
+   "frames": [
+    "hurt0"
+   ],
+   "fps": 1,
+   "loop": true
+  },
+  "read": {
+   "frames": [
+    "up1"
+   ],
+   "fps": 1,
+   "loop": true
+  },
+  "portrait": {
+   "frames": [
+    "down1"
+   ],
+   "fps": 1,
+   "loop": true
+  }
+ }
+}

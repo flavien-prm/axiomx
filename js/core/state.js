@@ -1,11 +1,11 @@
 // Progression et mémoire du musée : un seul objet sérialisable, sauvegardé en local.
 import { loadSave, writeSave } from './store.js';
 
-export const DONE_RATIO = 0.8; // une salle est « terminée » à 80 %
+export const DONE_RATIO = 1; // une galerie est « terminée » quand tous ses souvenirs sont restaurés
 
 function freshState(prefs) {
   return {
-    version: 1,
+    version: 2,
     introSeen: false,
     unlocked: [], // salles ouvertes par la roulette, dans l'ordre
     restored: {}, // idŒuvre -> { at, attempts }
@@ -34,7 +34,8 @@ export class MuseumState extends EventTarget {
     super();
     this.content = content;
     const saved = loadSave();
-    this.data = saved?.version === 1 ? { ...freshState(), ...saved } : freshState();
+    // Version 2 : nouveau plan du musée (grand hall + 4 galeries) ; une ancienne sauvegarde repart de zéro en gardant les préférences
+    this.data = saved?.version === 2 ? { ...freshState(), ...saved } : freshState(saved?.prefs);
     this.saveTimer = 0;
   }
 
@@ -58,8 +59,7 @@ export class MuseumState extends EventTarget {
     d.unlocked = this.content.rooms.map((r) => r.id);
     d.spins = Math.max(d.spins, d.unlocked.length);
     for (const w of this.content.works) d.restored[w.id] ??= { at: Date.now(), attempts: 1 };
-    d.pinguTokens = ['village', 'footer', 'hasards'];
-    d.switches = { ...d.switches, 'atelier-store': true, 'hasards-closet': true };
+    d.pinguTokens = ['hall', 'footer', 'terre'];
     d.announcedDone = this.content.rooms.map((r) => r.id);
     d.jackpots = this.content.rooms.map((r) => r.id);
     d.tokens = Math.max(d.tokens, 120);
@@ -82,8 +82,8 @@ export class MuseumState extends EventTarget {
 
   // ---------- salles
   isUnlocked(roomId) {
-    if (roomId === 'hub') return true;
-    if (roomId === '2046') return this.finalUnlocked();
+    if (roomId === 'hall') return true;
+    if (roomId === this.content.finalRoom.id) return this.finalUnlocked();
     return this.data.unlocked.includes(roomId);
   }
 
@@ -212,8 +212,8 @@ export class MuseumState extends EventTarget {
       if (this.data.frames.includes(f.id)) continue;
       const u = f.unlock;
       const ok = (u.tokens !== undefined && this.data.tokens >= u.tokens)
-        || (u.room === '2046' && this.data.finalSeen)
-        || (u.room && u.room !== '2046' && this.isRoomDone(u.room));
+        || (u.room === this.content.finalRoom.id && this.data.finalSeen)
+        || (u.room && u.room !== this.content.finalRoom.id && this.isRoomDone(u.room));
       if (ok) {
         this.data.frames.push(f.id);
         fresh.push(f);
