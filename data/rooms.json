@@ -1,0 +1,584 @@
+{
+  "rooms": [
+    {
+      "id": "terre",
+      "name": "Salle Terre",
+      "theme": "climat, énergie, biodiversité, dépollution",
+      "description": "Une maison couverte de plantes grimpantes. Ici, la planète respire mieux en 2046.",
+      "falc": "La salle de la planète. On y voit des inventions qui protègent la nature.",
+      "tags": ["climat", "energie", "nature", "ocean"],
+      "difficulty": 1,
+      "main": true,
+      "color": "#4f9f4c",
+      "npcs": [
+        {
+          "id": "jardinier",
+          "name": "Basile, le jardinier du musée",
+          "sprite": "npc-jardinier",
+          "x": 15, "y": 4,
+          "lines": [
+            { "min": 0, "text": "Les murs sont tout gris… Chaque souvenir que tu restaures fait repousser la vigne. On commence par les drones dépollueurs ?", "falc": "Les murs sont gris. Répare les souvenirs : les plantes vont repousser." },
+            { "min": 2, "text": "Regarde, le lierre revient ! La nature n'attendait qu'un coup de main.", "falc": "Bravo ! Les plantes reviennent." },
+            { "min": 4, "text": "Presque tout est vert. En 2046, on a appris à réparer au lieu de jeter. Ça commence aujourd'hui.", "falc": "Presque fini ! Réparer la planète, ça commence aujourd'hui." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "humains",
+      "name": "Salle Humains",
+      "theme": "santé, accessibilité, éducation",
+      "description": "Un bâtiment blanc et lumineux, mi-clinique mi-école, avec un coin chaleureux plein de portraits.",
+      "falc": "La salle de la santé et de l'école. Des inventions pour soigner et apprendre.",
+      "tags": ["sante", "education", "accessibilite", "genetique"],
+      "difficulty": 2,
+      "main": true,
+      "color": "#8fc9f2",
+      "npcs": [
+        {
+          "id": "chercheuse",
+          "name": "Dre Awa Diallo, chercheuse de 2046",
+          "sprite": "npc-chercheuse",
+          "x": 15, "y": 3.6,
+          "lines": [
+            { "min": 0, "text": "Chaque traitement de 2046 repose sur une découverte d'aujourd'hui. Associe chaque œuvre à son héritage.", "falc": "Chaque invention vient d'une découverte d'aujourd'hui. Trouve laquelle." },
+            { "min": 3, "text": "Tu vois le fil ? CRISPR, ARN messager… les grandes idées mettent parfois vingt ans à soigner.", "falc": "Les grandes idées prennent du temps. Continue !" }
+          ]
+        },
+        {
+          "id": "benevole",
+          "name": "Mme Odette, bénévole",
+          "sprite": "npc-benevole",
+          "x": 15, "y": 7.4,
+          "lines": [
+            { "min": 0, "text": "J'avais 70 ans en 2026. Grâce à l'exosquelette, je marche encore au marché tous les samedis !", "falc": "Grâce à une invention, je marche encore. C'est super." },
+            { "min": 4, "text": "Toutes ces personnes sur les portraits ont fait avancer les choses. Toi aussi, tu peux.", "falc": "Ces personnes ont aidé les autres. Toi aussi, tu peux." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "connexions",
+      "name": "Salle Connexions",
+      "theme": "coopération, communication, technologies utiles",
+      "description": "Une bibliothèque futuriste pleine d'écrans et de câbles lumineux qui relient le monde.",
+      "falc": "La salle des liens entre les gens. On parle, on s'aide, on explore l'espace.",
+      "tags": ["cooperation", "numerique", "espace", "education"],
+      "difficulty": 2,
+      "main": true,
+      "color": "#7d5cff",
+      "npcs": [
+        {
+          "id": "bibliothecaire",
+          "name": "BIB-42, bibliothécaire un peu robot",
+          "sprite": "npc-bibliothecaire",
+          "x": 15, "y": 3.6,
+          "lines": [
+            { "min": 0, "text": "Bip. Mes archives sont dans le désordre. Peux-tu remettre les œuvres dans l'ordre sur la frise ?", "falc": "Bip. Mes livres sont mélangés. Aide-moi à les ranger par année." },
+            { "min": 3, "text": "Bip bip ! Indexation à 60 %. Les humains coopèrent mieux que mes algorithmes.", "falc": "Bip bip ! Ça avance bien." }
+          ]
+        },
+        {
+          "id": "astronaute",
+          "name": "Lina, astronaute",
+          "sprite": "npc-astronaute",
+          "x": 15, "y": 7.4,
+          "lines": [
+            { "min": 0, "text": "J'ai construit la base lunaire avec des étudiants de douze pays. Personne ne va loin tout seul.", "falc": "J'ai construit une maison sur la Lune avec des étudiants. Ensemble, on va loin." },
+            { "min": 4, "text": "D'ici, la Terre ressemble à un musée flottant. Fragile et magnifique.", "falc": "Vue de la Lune, la Terre est belle et fragile." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "atelier",
+      "name": "Atelier des Inventeurs farfelus",
+      "theme": "collection insolite, esprit concours Lépine",
+      "description": "Un atelier de bric et de broc, toit de travers et cheminée qui fume : des inventions drôles mais utiles.",
+      "falc": "L'atelier des inventions rigolotes mais utiles.",
+      "tags": ["quotidien", "humour", "energie"],
+      "difficulty": 1,
+      "main": false,
+      "color": "#c0603a",
+      "special": "lever",
+      "npcs": [
+        {
+          "id": "inventeur",
+          "name": "Gaston Boulon, inventeur",
+          "sprite": "npc-inventeur",
+          "x": 15, "y": 4,
+          "lines": [
+            { "min": 0, "text": "Le concours Lépine existe depuis 1901 ! Moi, j'ai perdu une chaussette dans la réserve… Tire le levier pour l'ouvrir.", "falc": "J'ai perdu une chaussette dans le placard. Tire le levier pour ouvrir." },
+            { "min": 2, "text": "Une invention farfelue, c'est juste une invention utile qui n'a pas encore trouvé son public !", "falc": "Une idée bizarre peut devenir utile." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hasards",
+      "name": "Galerie des Heureux Hasards",
+      "theme": "découvertes nées d'un accident ou d'un échec",
+      "description": "Un petit bâtiment mystérieux au toit étoilé. Un chat veille sur les découvertes accidentelles.",
+      "falc": "La salle des découvertes faites par hasard ou après une erreur.",
+      "tags": ["hasard", "sante", "quotidien"],
+      "difficulty": 3,
+      "main": false,
+      "color": "#3b2a6b",
+      "special": "codeDoor",
+      "npcs": [
+        {
+          "id": "conservatrice",
+          "name": "Séléna, conservatrice",
+          "sprite": "npc-conservatrice",
+          "x": 15, "y": 4,
+          "lines": [
+            { "min": 0, "text": "Ici, chaque œuvre est née d'une erreur. Les échecs sont des brouillons de réussite.", "falc": "Ici, les inventions viennent d'erreurs. Se tromper, ça aide." },
+            { "min": 2, "text": "Le chat garde un placard à code. On dit que le code est l'année du plus célèbre des hasards : une moisissure dans une boîte oubliée…", "falc": "Le placard a un code. C'est l'année où on a trouvé un médicament par hasard." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ephemere",
+      "name": "Exposition éphémère",
+      "theme": "exposition temporaire qui change à chaque visite",
+      "description": "Un chapiteau dont la bannière change à chaque visite.",
+      "falc": "Une expo qui change à chaque visite.",
+      "tags": ["numerique", "quotidien", "cooperation"],
+      "difficulty": 1,
+      "main": false,
+      "color": "#2ec4b6",
+      "goal": 4,
+      "npcs": [
+        {
+          "id": "guide-expo",
+          "name": "Malo, guide de l'expo",
+          "sprite": "npc-guide-expo",
+          "x": 15, "y": 4,
+          "lines": [
+            { "min": 0, "text": "Bienvenue ! Cette expo ne reste jamais pareille : reviens plus tard, la bannière aura changé.", "falc": "Cette expo change. Reviens plus tard pour en voir une autre." },
+            { "min": 3, "text": "Tu as l'œil ! Encore un souvenir et la salle sera validée.", "falc": "Encore un souvenir et c'est gagné." }
+          ]
+        }
+      ],
+      "exhibitions": [
+        { "id": "ndi20", "banner": "Nuit de l'Info – 20 ans", "works": ["ndi-hackathon", "ndi-lyceens", "ndi-eco", "ndi-archives"] },
+        { "id": "quotidien", "banner": "Objets du quotidien de 2040", "works": ["eph-frigo", "eph-velo", "eph-lampe", "eph-telephone"] }
+      ]
+    }
+  ],
+  "finalRoom": {
+    "id": "2046",
+    "name": "Salle 2046 – Musée complet de l'Humanité",
+    "description": "Un dôme futuriste, gris et fermé tant que toutes les salles ne sont pas restaurées.",
+    "falc": "La dernière salle. Elle s'ouvre quand toutes les autres sont finies.",
+    "message": "Ce musée n'existe pas encore. À toi de le remplir."
+  },
+  "works": [
+    {
+      "id": "drones-ocean", "room": "terre", "year": 2031, "rarity": "rare", "icon": "🛸", "alt": "Drone flottant ramassant des déchets plastiques",
+      "title": "Drones qui nettoient le plastique des océans",
+      "inventors": "Coopérative Mer Propre (Brest) et 300 lycéens bénévoles",
+      "why": "Des essaims de petits drones à voile repèrent les déchets plastiques, les ramassent et les confient à des bactéries qui les digèrent. Les plages se vident de plastique en dix ans.",
+      "falc": "Des petits robots flottants ramassent le plastique dans la mer. Des bactéries le mangent ensuite.",
+      "details": "Les drones fonctionnent au vent et au soleil ; ils rentrent au port quand leur cale est pleine.",
+      "heritage": { "label": "bactérie mangeuse de plastique Ideonella sakaiensis", "year": 2016, "fact": "Des chercheurs japonais décrivent en 2016 une bactérie capable de digérer le PET des bouteilles." },
+      "tags": ["ocean", "nature", "dechets"],
+      "puzzle": {
+        "type": "sort",
+        "intro": "Les drones ont faim ! Trie les déchets pour les nourrir : seuls les plastiques vont aux bactéries.",
+        "bins": ["Bactéries (plastique)", "Compost", "Verre"],
+        "items": [
+          { "label": "Bouteille en PET", "bin": 0 },
+          { "label": "Épluchures de pomme", "bin": 1 },
+          { "label": "Pot de confiture en verre", "bin": 2 },
+          { "label": "Filet de pêche en plastique", "bin": 0 }
+        ],
+        "hints": ["PET veut dire polyéthylène téréphtalate : c'est un plastique.", "Les restes de fruits vont au compost, le verre se recycle à part."]
+      }
+    },
+    {
+      "id": "fusion-grid", "room": "terre", "year": 2034, "rarity": "legendaire", "icon": "⚛️", "alt": "Petit soleil artificiel au centre d'un anneau",
+      "title": "Premier réseau électrique alimenté par la fusion",
+      "inventors": "Consortium européen Héliodore, dirigé par l'ingénieure Inès Ferrand",
+      "why": "Pour la première fois, une centrale à fusion fournit du courant à une ville en continu, sans gaz à effet de serre ni déchets à vie longue.",
+      "falc": "Une centrale fait de l'électricité comme le Soleil. Elle ne pollue pas l'air.",
+      "details": "La fusion assemble des noyaux légers ; elle produit beaucoup d'énergie avec très peu de combustible.",
+      "heritage": { "label": "première ignition en fusion au NIF", "year": 2022, "fact": "En décembre 2022, le National Ignition Facility (États-Unis) obtient plus d'énergie de fusion que l'énergie laser reçue par la cible." },
+      "tags": ["energie", "climat"],
+      "puzzle": {
+        "type": "choice",
+        "question": "Quelle étoile la fusion nucléaire imite-t-elle ?",
+        "options": ["Le Soleil", "La Lune", "L'étoile Polaire, parce qu'elle est fixe"],
+        "answer": 0,
+        "hints": ["Elle nous éclaire tous les jours.", "La Lune n'est pas une étoile !"]
+      }
+    },
+    {
+      "id": "ville-sans-voiture", "room": "terre", "year": 2036, "rarity": "rare", "icon": "🚲", "alt": "Rue arborée remplie de vélos et de tramways",
+      "title": "Première ville sans voiture et neutre en carbone",
+      "inventors": "Les habitants de Lumen-sur-Loire, ville pilote",
+      "why": "Tramways, vélos, rues-jardins : une ville de 200 000 habitants atteint la neutralité carbone et redonne ses rues aux enfants.",
+      "falc": "Une ville sans voitures. Les gens se déplacent en vélo et en tram. L'air est propre.",
+      "details": "Les anciens parkings sont devenus des potagers et des places de jeux.",
+      "heritage": { "label": "Accord de Paris sur le climat", "year": 2015, "fact": "En 2015, 195 pays s'engagent à limiter le réchauffement nettement en dessous de 2 °C." },
+      "tags": ["climat", "cooperation", "ville"],
+      "puzzle": { "type": "heritage", "hints": ["C'est un accord signé par presque tous les pays du monde.", "Il porte le nom d'une capitale européenne."] }
+    },
+    {
+      "id": "recifs", "room": "terre", "year": 2038, "rarity": "rare", "icon": "🪸", "alt": "Récif de corail coloré entouré de poissons",
+      "title": "Récifs coralliens restaurés",
+      "inventors": "Réseau Corail Vivant : plongeurs, pêcheurs et biologistes de l'océan Indien",
+      "why": "Des millions de larves de corail élevées à terre sont replantées : des récifs déclarés morts redeviennent des nurseries à poissons.",
+      "falc": "Des plongeurs replantent des coraux. Les poissons reviennent.",
+      "details": "Les coraux choisis résistent mieux aux vagues de chaleur.",
+      "heritage": { "label": "réensemencement des coraux par larves sur la Grande Barrière", "year": 2016, "fact": "Dès 2016, des chercheurs australiens réensemencent des récifs abîmés avec des larves de corail récoltées lors de la ponte." },
+      "tags": ["ocean", "nature"],
+      "puzzle": { "type": "bluff", "hints": ["Les coraux sont des animaux, pas des plantes.", "Le Croupier aime changer les années…"] }
+    },
+    {
+      "id": "ozone", "room": "terre", "year": 2042, "rarity": "commune", "icon": "🌍", "alt": "La Terre entourée d'un bouclier bleu",
+      "title": "Couche d'ozone entièrement reconstituée",
+      "inventors": "Toute l'humanité, et les scientifiques de l'atmosphère qui l'ont mesurée",
+      "why": "Le trou au-dessus de l'Antarctique se referme : la preuve qu'un accord mondial peut réparer une erreur planétaire.",
+      "falc": "Le trou dans le ciel est réparé. Tous les pays ont aidé.",
+      "details": "Les gaz CFC, interdits, ont lentement quitté l'atmosphère.",
+      "heritage": { "label": "Protocole de Montréal, dont les effets sont observés depuis les années 2010", "year": 1987, "fact": "Signé en 1987, le Protocole de Montréal interdit les gaz CFC ; la reconstitution de la couche d'ozone est observée depuis les années 2010." },
+      "tags": ["climat", "cooperation"],
+      "puzzle": { "type": "order", "hints": ["Commence par la plus ancienne œuvre.", "La fusion arrive avant la ville sans voiture."] }
+    },
+
+    {
+      "id": "ecole-ouverte", "room": "humains", "year": 2032, "rarity": "commune", "icon": "🎓", "alt": "Tablette affichant une salle de classe ouverte",
+      "title": "École en ligne gratuite et ouverte à tous",
+      "inventors": "Fondation Tableau Noir, réseau de 50 000 enseignants bénévoles",
+      "why": "Des cours de qualité, gratuits, dans toutes les langues et adaptés à chaque handicap : apprendre ne dépend plus de l'endroit où l'on naît.",
+      "falc": "Une école sur Internet. Elle est gratuite pour tout le monde.",
+      "details": "Chaque leçon existe en version audio, en langue des signes et en FALC.",
+      "heritage": { "label": "Wikipédia, encyclopédie libre", "year": 2001, "fact": "Lancée en 2001, Wikipédia montre qu'un savoir écrit par tous peut être offert à tous." },
+      "tags": ["education", "accessibilite", "numerique"],
+      "puzzle": {
+        "type": "choice",
+        "question": "Que signifie FALC, utilisé par l'école ouverte ?",
+        "options": ["Facile à lire et à comprendre", "Format accéléré de leçons connectées", "Fichier audio long et complet"],
+        "answer": 0,
+        "hints": ["C'est une méthode pour écrire simplement.", "Le « F » veut dire « Facile »."]
+      }
+    },
+    {
+      "id": "pansement", "room": "humains", "year": 2033, "rarity": "commune", "icon": "🩹", "alt": "Pansement qui change de couleur",
+      "title": "Pansement intelligent qui détecte les infections",
+      "inventors": "Startup Cicatrix (Lyon), fondée par deux infirmières",
+      "why": "Le pansement change de couleur dès qu'une infection commence : on soigne plus tôt et on utilise moins d'antibiotiques.",
+      "falc": "Un pansement change de couleur si la plaie s'infecte.",
+      "details": "Ses capteurs souples, fins comme un cheveu, mesurent la température et l'acidité de la plaie.",
+      "heritage": { "label": "isolement du graphène", "year": 2004, "fact": "En 2004, Andre Geim et Konstantin Novoselov isolent le graphène, matériau ultrafin utilisé dans les capteurs souples (Nobel 2010)." },
+      "tags": ["sante"],
+      "puzzle": { "type": "bluff", "hints": ["Le graphène est une couche d'atomes de carbone.", "Méfie-toi des dates trop rondes."] }
+    },
+    {
+      "id": "exosquelette", "room": "humains", "year": 2035, "rarity": "rare", "icon": "🦿", "alt": "Personne marchant avec un exosquelette léger",
+      "title": "Exosquelette léger accessible à tous ceux qui en ont besoin",
+      "inventors": "Atelier coopératif Pas-à-Pas et ses utilisateurs testeurs",
+      "why": "Un exosquelette de 3 kg, remboursé et réparable, permet à des personnes paralysées ou âgées de marcher à nouveau.",
+      "falc": "Une armure légère aide les gens à marcher.",
+      "details": "Il se commande par la pensée grâce à un petit implant.",
+      "heritage": { "label": "interface cerveau-moelle épinière qui a fait remarcher un homme paralysé", "year": 2023, "fact": "En 2023, une équipe suisse et française permet à un homme paralysé de remarcher grâce à un « pont numérique » entre cerveau et moelle épinière." },
+      "tags": ["sante", "accessibilite"],
+      "puzzle": { "type": "heritage", "hints": ["Ça relie le cerveau aux jambes.", "C'est une découverte de 2023."] }
+    },
+    {
+      "id": "crispr-injection", "room": "humains", "year": 2037, "rarity": "legendaire", "icon": "🧬", "alt": "Double hélice d'ADN réparée",
+      "title": "Maladie génétique guérie en une seule injection",
+      "inventors": "Hôpital universitaire de Dakar et réseau Gènes Solidaires",
+      "why": "Une seule injection corrige la mutation responsable d'une maladie du sang : des milliers d'enfants guéris, à prix coûtant.",
+      "falc": "Une piqûre répare une erreur dans le corps. Des enfants guérissent.",
+      "details": "Les « ciseaux génétiques » coupent l'ADN à l'endroit exact de l'erreur.",
+      "heritage": { "label": "ciseaux génétiques CRISPR-Cas9", "year": 2012, "fact": "En 2012, Emmanuelle Charpentier et Jennifer Doudna décrivent CRISPR-Cas9, prix Nobel de chimie 2020." },
+      "tags": ["sante", "genetique"],
+      "puzzle": { "type": "heritage", "hints": ["On les appelle des « ciseaux génétiques ».", "Prix Nobel 2020, deux chercheuses."] }
+    },
+    {
+      "id": "vaccin-grippe", "room": "humains", "year": 2040, "rarity": "legendaire", "icon": "💉", "alt": "Seringue entourée d'un bouclier",
+      "title": "Vaccin universel contre la grippe",
+      "inventors": "Alliance mondiale des instituts de santé publique",
+      "why": "Un seul vaccin protège contre toutes les grippes, même les nouvelles : fini la course annuelle contre les virus.",
+      "falc": "Un vaccin protège contre toutes les grippes.",
+      "details": "Il cible les parties du virus qui ne changent jamais.",
+      "heritage": { "label": "vaccins à ARN messager", "year": 2020, "fact": "En 2020, les premiers vaccins à ARN messager sont autorisés ; Katalin Karikó et Drew Weissman reçoivent le Nobel 2023." },
+      "tags": ["sante", "cooperation"],
+      "puzzle": { "type": "order", "hints": ["L'école ouverte est la plus ancienne.", "Le vaccin est la plus récente."] }
+    },
+
+    {
+      "id": "traducteur", "room": "connexions", "year": 2035, "rarity": "rare", "icon": "🗣️", "alt": "Deux bulles de dialogue dans des langues différentes",
+      "title": "Traducteur instantané gratuit pour toutes les langues",
+      "inventors": "Collectif Babel Ouvert, linguistes et locuteurs de 7 000 langues",
+      "why": "Même les langues rares, parlées par quelques centaines de personnes, sont traduites en direct : plus personne n'est exclu d'une conversation.",
+      "falc": "Un appareil traduit toutes les langues. Tout le monde se comprend.",
+      "details": "Les communautés gardent le contrôle des données de leur langue.",
+      "heritage": { "label": "architecture Transformer pour l'apprentissage automatique", "year": 2017, "fact": "En 2017, l'article « Attention Is All You Need » présente l'architecture Transformer, base des traducteurs automatiques modernes." },
+      "tags": ["numerique", "cooperation", "accessibilite"],
+      "puzzle": {
+        "type": "choice",
+        "question": "Combien de langues environ sont parlées dans le monde aujourd'hui ?",
+        "options": ["Environ 7 000", "Environ 70", "Environ 700 000"],
+        "answer": 0,
+        "hints": ["C'est beaucoup plus que le nombre de pays (environ 200).", "C'est entre mille et dix mille."]
+      }
+    },
+    {
+      "id": "entraide", "room": "connexions", "year": 2039, "rarity": "commune", "icon": "🤝", "alt": "Deux mains qui se serrent devant une carte de l'Europe",
+      "title": "Réseau d'entraide entre voisins à l'échelle européenne",
+      "inventors": "Association Voisins Sans Frontières",
+      "why": "Prêter une perceuse, garder un chat, aider aux devoirs : un réseau public et sans publicité relie 100 millions de voisins.",
+      "falc": "Un site aide les voisins à s'entraider. Il est gratuit et sans publicité.",
+      "details": "Le réseau est un logiciel libre géré par ses membres.",
+      "heritage": { "label": "World Wide Web, versé dans le domaine public", "year": 1993, "fact": "Proposé au CERN en 1989, le Web est versé dans le domaine public en 1993 : tout le monde peut l'utiliser librement." },
+      "tags": ["cooperation", "numerique"],
+      "puzzle": { "type": "bluff", "hints": ["Le Web est né en Europe.", "Le CERN est près de Genève."] }
+    },
+    {
+      "id": "telescope-lune", "room": "connexions", "year": 2041, "rarity": "legendaire", "icon": "🔭", "alt": "Télescope géant posé sur la face cachée de la Lune",
+      "title": "Télescope géant sur la face cachée de la Lune",
+      "inventors": "Agences spatiales de 30 pays et 2 000 astronomes amateurs",
+      "why": "À l'abri du bruit radio de la Terre, il écoute l'aube de l'Univers et repère des planètes où l'eau pourrait couler.",
+      "falc": "Un très grand télescope sur la Lune regarde très loin dans l'espace.",
+      "details": "Ses données sont publiques : n'importe qui peut chercher une nouvelle planète.",
+      "heritage": { "label": "télescope spatial James Webb", "year": 2021, "fact": "Lancé le 25 décembre 2021, le télescope James Webb observe les premières galaxies de l'Univers." },
+      "tags": ["espace", "cooperation"],
+      "puzzle": { "type": "heritage", "hints": ["Il a été lancé un jour de Noël.", "Il porte le nom d'un ancien administrateur de la NASA."] }
+    },
+    {
+      "id": "base-lunaire", "room": "connexions", "year": 2044, "rarity": "rare", "icon": "🌙", "alt": "Petite base sur la Lune avec des étudiants",
+      "title": "Base lunaire construite par des étudiants",
+      "inventors": "Programme Erasmus Lune : 400 étudiants de 12 pays",
+      "why": "Une base imprimée en 3D avec la poussière lunaire, conçue et assemblée par des étudiants : l'espace devient une salle de classe.",
+      "falc": "Des étudiants ont construit une maison sur la Lune.",
+      "details": "Les briques sont fabriquées avec la poussière de la Lune.",
+      "heritage": { "label": "fusées réutilisables (premier atterrissage d'un premier étage orbital)", "year": 2015, "fact": "En décembre 2015, le premier étage d'une fusée orbitale atterrit pour la première fois à la verticale, ouvrant la voie aux fusées réutilisables." },
+      "tags": ["espace", "education", "cooperation"],
+      "puzzle": { "type": "order", "hints": ["Le traducteur arrive en premier.", "La Nuit de l'Info mondiale est en 2046."] }
+    },
+    {
+      "id": "ndi-mondiale", "room": "connexions", "year": 2046, "rarity": "legendaire", "icon": "🌐", "alt": "Globe terrestre illuminé de nuit par des écrans",
+      "title": "Première Nuit de l'Info mondiale",
+      "inventors": "Des milliers d'étudiants sur tous les fuseaux horaires",
+      "why": "Pendant une nuit qui fait le tour de la Terre, des équipes du monde entier codent des solutions pour des associations.",
+      "falc": "Des étudiants du monde entier codent ensemble pendant une nuit.",
+      "details": "La nuit dure 36 heures : elle suit le coucher du soleil d'un fuseau à l'autre.",
+      "heritage": { "label": "la Nuit de l'Info, 20e édition", "year": 2026, "fact": "La Nuit de l'Info, défi national créé en 2007, fête sa 20e édition en 2026." },
+      "tags": ["numerique", "cooperation", "education"],
+      "puzzle": {
+        "type": "choice",
+        "question": "En quelle année a eu lieu la première Nuit de l'Info ?",
+        "options": ["2007", "1999", "2016"],
+        "answer": 0,
+        "hints": ["La 20e édition a lieu en 2026.", "2026 − 19 = ?"]
+      }
+    },
+
+    {
+      "id": "parapluie", "room": "atelier", "year": 2029, "rarity": "commune", "icon": "☂️", "alt": "Parapluie dont les gouttes glissent sans mouiller",
+      "title": "Parapluie qui sèche tout seul",
+      "inventors": "Mireille Goutte, retraitée et 1er prix d'un concours d'inventions",
+      "why": "Sa toile ne retient pas une goutte : on le referme sec, sans flaque dans le bus. Il dure dix ans.",
+      "falc": "Un parapluie qui ne reste pas mouillé.",
+      "details": "Sa toile imite la feuille de lotus, couverte de minuscules bosses.",
+      "heritage": { "label": "effet lotus (surfaces superhydrophobes)", "year": 1977, "fact": "Le botaniste Wilhelm Barthlott décrit à partir de 1977 comment la feuille de lotus repousse l'eau et la saleté." },
+      "tags": ["quotidien", "humour", "nature"],
+      "puzzle": {
+        "type": "choice",
+        "question": "Quelle plante a inspiré la toile du parapluie ?",
+        "options": ["Le lotus", "Le cactus", "Le pissenlit"],
+        "answer": 0,
+        "hints": ["C'est une fleur aquatique.", "Ses feuilles restent toujours propres."]
+      }
+    },
+    {
+      "id": "chaussette", "room": "atelier", "year": 2031, "rarity": "rare", "icon": "🧦", "alt": "Deux chaussettes reliées par un petit signal",
+      "title": "Chaussette qui retrouve sa jumelle",
+      "inventors": "Gaston Boulon, inventeur farfelu",
+      "why": "Une puce lavable dans chaque chaussette : la machine à laver signale quand il en manque une. Moins de gaspillage textile !",
+      "falc": "Une chaussette perdue sonne pour qu'on la retrouve.",
+      "details": "La puce n'a pas de pile : elle s'alimente avec les ondes du lecteur.",
+      "heritage": { "label": "puces RFID passives", "year": 1973, "fact": "En 1973, Mario Cardullo dépose le premier brevet d'étiquette radio à mémoire, ancêtre des puces RFID." },
+      "tags": ["quotidien", "humour", "numerique"],
+      "puzzle": { "type": "fetch", "item": "chaussette", "itemLabel": "la chaussette perdue", "npc": "inventeur", "hints": ["La chaussette est dans la réserve fermée.", "Tire le levier près du mur pour ouvrir la réserve."] }
+    },
+    {
+      "id": "tartine", "room": "atelier", "year": 2033, "rarity": "commune", "icon": "🍞", "alt": "Tartine qui retombe côté pain",
+      "title": "Tartine qui retombe toujours du bon côté",
+      "inventors": "Club de bricolage du collège Jules-Verne",
+      "why": "Une assiette gyroscopique pour personnes qui tremblent : la nourriture reste stable, les repas redeviennent un plaisir.",
+      "falc": "Une assiette qui reste droite. Elle aide les personnes qui tremblent.",
+      "details": "Derrière la blague de la tartine, une vraie aide pour les personnes atteintes de tremblements.",
+      "heritage": { "label": "gyroscope de Léon Foucault", "year": 1852, "fact": "En 1852, Léon Foucault invente et nomme le gyroscope, qui garde son orientation." },
+      "tags": ["quotidien", "humour", "accessibilite"],
+      "puzzle": { "type": "bluff", "hints": ["Foucault est aussi célèbre pour son pendule.", "C'est au XIXe siècle."] }
+    },
+    {
+      "id": "lampe-marche", "room": "atelier", "year": 2036, "rarity": "rare", "icon": "🔦", "alt": "Lampe allumée par les pas",
+      "title": "Lampe de poche rechargée par la marche",
+      "inventors": "Fatou et Hugo, lauréats d'un concours d'inventions scolaires",
+      "why": "Des semelles transforment chaque pas en électricité : une lumière gratuite pour les randonneurs et les pays sans réseau.",
+      "falc": "Quand tu marches, tes chaussures rechargent une lampe.",
+      "details": "Certains cristaux produisent de l'électricité quand on les écrase.",
+      "heritage": { "label": "effet piézoélectrique", "year": 1880, "fact": "En 1880, Pierre et Jacques Curie découvrent que certains cristaux produisent de l'électricité quand on les comprime." },
+      "tags": ["energie", "quotidien"],
+      "puzzle": { "type": "heritage", "hints": ["Une découverte de deux frères français.", "Pierre est aussi connu grâce à Marie."] }
+    },
+
+    {
+      "id": "antibiotique-pique-nique", "room": "hasards", "year": 2033, "rarity": "legendaire", "icon": "🧫", "alt": "Boîte de pique-nique oubliée avec une moisissure",
+      "title": "Antibiotique trouvé dans une boîte de pique-nique oubliée",
+      "inventors": "Noé Petit, stagiaire distrait au laboratoire de Grenoble",
+      "why": "Une moisissure née dans un sandwich oublié tue des bactéries résistantes à tous les médicaments connus.",
+      "falc": "Un sandwich oublié a moisi. La moisissure soigne des maladies.",
+      "details": "Le stagiaire a eu le réflexe d'observer au lieu de jeter.",
+      "heritage": { "label": "découverte de la pénicilline par Alexander Fleming", "year": 1928, "fact": "En 1928, Alexander Fleming remarque qu'une moisissure tue les bactéries d'une boîte de culture oubliée." },
+      "tags": ["hasard", "sante"],
+      "puzzle": { "type": "heritage", "hints": ["Une moisissure, une boîte oubliée…", "Alexander Fleming, 1928."] }
+    },
+    {
+      "id": "colle-reversible", "room": "hasards", "year": 2037, "rarity": "rare", "icon": "🧴", "alt": "Tube de colle et objet réparé",
+      "title": "Colle réversible pour réparer plutôt que jeter",
+      "inventors": "Laboratoire Recolle, après l'échec d'une super-glue",
+      "why": "Elle tient fort mais se décolle à l'eau tiède : on démonte, on répare, on recycle les objets au lieu de les jeter.",
+      "falc": "Une colle qui se décolle avec de l'eau tiède. On peut réparer les objets.",
+      "details": "Le laboratoire voulait une colle ultra-forte : elle était ratée… et géniale.",
+      "heritage": { "label": "colle « ratée » des Post-it de Spencer Silver", "year": 1968, "fact": "En 1968, Spencer Silver crée par erreur une colle faible et repositionnable, qui deviendra celle des Post-it." },
+      "tags": ["hasard", "quotidien"],
+      "puzzle": { "type": "bluff", "hints": ["Pense aux petits papiers jaunes.", "La colle ratée date des années 1960."] }
+    },
+    {
+      "id": "four-solaire", "room": "hasards", "year": 2040, "rarity": "commune", "icon": "☀️", "alt": "Petit four solaire pliable",
+      "title": "Four solaire de poche",
+      "inventors": "Amina Traoré, en voulant faire fondre du chocolat au soleil",
+      "why": "Un four pliable qui cuit un repas au soleil : moins de bois coupé et moins de fumée dans les cuisines.",
+      "falc": "Un petit four qui cuit avec le soleil.",
+      "details": "Son revêtement concentre la lumière comme une loupe.",
+      "heritage": { "label": "four à micro-ondes et la barre chocolatée fondue de Percy Spencer", "year": 1945, "fact": "Vers 1945, l'ingénieur Percy Spencer remarque qu'un radar a fait fondre la barre chocolatée dans sa poche : le micro-ondes est né." },
+      "tags": ["hasard", "energie", "quotidien"],
+      "puzzle": {
+        "type": "choice",
+        "question": "Quel aliment fondu a mis Percy Spencer sur la piste du micro-ondes ?",
+        "options": ["Une barre chocolatée", "Un glaçon", "Une part de fromage"],
+        "answer": 0,
+        "hints": ["C'est sucré.", "Comme Amina avec son four solaire !"]
+      }
+    },
+    {
+      "id": "tissu-accroche", "room": "hasards", "year": 2043, "rarity": "commune", "icon": "🧵", "alt": "Deux tissus qui s'accrochent sans couture",
+      "title": "Tissu qui s'assemble sans couture",
+      "inventors": "Yuki Tanaka, après une promenade dans les ronces",
+      "why": "Des vêtements qui se démontent pièce par pièce : on remplace une manche usée au lieu de jeter tout le pull.",
+      "falc": "Des vêtements qu'on répare en changeant juste une partie.",
+      "details": "Des micro-crochets inspirés des plantes tiennent les pièces ensemble.",
+      "heritage": { "label": "Velcro, inspiré des bardanes", "year": 1941, "fact": "En 1941, George de Mestral observe les fruits de bardane accrochés aux poils de son chien : il invente le Velcro." },
+      "tags": ["hasard", "quotidien", "nature"],
+      "puzzle": { "type": "order", "hints": ["L'antibiotique est le plus ancien.", "Le tissu est le plus récent."] }
+    },
+
+    {
+      "id": "ndi-hackathon", "room": "ephemere", "year": 2028, "rarity": "rare", "icon": "♿", "alt": "Écran de site web avec un symbole d'accessibilité",
+      "title": "La nuit où 1 000 sites sont devenus accessibles",
+      "inventors": "Les équipes de la Nuit de l'Info 2028",
+      "why": "En une nuit, des étudiants corrigent les sites de mille associations pour qu'ils soient utilisables au clavier et au lecteur d'écran.",
+      "falc": "En une nuit, des étudiants rendent 1 000 sites faciles à utiliser pour tout le monde.",
+      "details": "Contrastes, textes alternatifs, navigation au clavier : les bases qui changent tout.",
+      "heritage": { "label": "règles d'accessibilité WCAG 2.0 du W3C", "year": 2008, "fact": "En 2008, le W3C publie les WCAG 2.0, règles internationales pour un Web accessible." },
+      "tags": ["numerique", "accessibilite", "cooperation"],
+      "puzzle": { "type": "heritage", "hints": ["Ce sont des règles pour le Web accessible.", "Publiées par le W3C."] }
+    },
+    {
+      "id": "ndi-lyceens", "room": "ephemere", "year": 2031, "rarity": "commune", "icon": "🏆", "alt": "Coupe tenue par une équipe de lycéens",
+      "title": "Première équipe 100 % lycéenne lauréate",
+      "inventors": "L'équipe « Les Pingouins Debout », lycée de Saint-Denis de La Réunion",
+      "why": "Des lycéens remportent un défi national face à des étudiants : la Nuit de l'Info s'ouvre à tous les âges.",
+      "falc": "Des lycéens gagnent un défi contre des étudiants.",
+      "details": "Ils ont codé un jeu pour apprendre les gestes qui sauvent.",
+      "heritage": { "label": "première édition de la Nuit de l'Info", "year": 2007, "fact": "La Nuit de l'Info est créée en 2007 : une nuit pour coder, du coucher au lever du soleil." },
+      "tags": ["education", "cooperation"],
+      "puzzle": { "type": "bluff", "hints": ["Le défi dure du coucher au lever du soleil.", "Sa 20e édition est en 2026."] }
+    },
+    {
+      "id": "ndi-eco", "room": "ephemere", "year": 2036, "rarity": "commune", "icon": "🌿", "alt": "Ordinateur portable avec une feuille verte",
+      "title": "Le défi du code éco-conçu",
+      "inventors": "Le jury écoconception de la Nuit de l'Info",
+      "why": "Les sites gagnants pèsent 10 fois moins lourd : ils marchent sur de vieux téléphones et consomment peu d'énergie.",
+      "falc": "Des sites très légers qui marchent même sur les vieux téléphones.",
+      "details": "Moins d'images inutiles, moins de scripts : plus de monde peut se connecter.",
+      "heritage": { "label": "référentiel général d'écoconception de services numériques (RGESN)", "year": 2022, "fact": "Publié en France en 2022, le RGESN donne des règles pour concevoir des services numériques plus sobres." },
+      "tags": ["numerique", "climat"],
+      "puzzle": {
+        "type": "choice",
+        "question": "Pourquoi un site léger est-il plus accessible ?",
+        "options": ["Il fonctionne même sur de vieux appareils et de petites connexions", "Il a plus de publicités", "Il est forcément en noir et blanc"],
+        "answer": 0,
+        "hints": ["Pense aux personnes avec un vieux téléphone.", "Moins de données à télécharger…"]
+      }
+    },
+    {
+      "id": "ndi-archives", "room": "ephemere", "year": 2041, "rarity": "rare", "icon": "🗄️", "alt": "Armoire d'archives numériques ouverte",
+      "title": "Les archives de 20 Nuits ouvertes à tous",
+      "inventors": "Les anciens participants de la Nuit de l'Info",
+      "why": "Tout le code des éditions passées devient libre : chacun peut réutiliser une idée née une nuit de décembre.",
+      "falc": "Le code des anciens défis est donné à tout le monde.",
+      "details": "Des associations utilisent encore des projets codés il y a quinze ans.",
+      "heritage": { "label": "projet GNU et logiciel libre", "year": 1983, "fact": "En 1983, Richard Stallman lance le projet GNU, point de départ du mouvement du logiciel libre." },
+      "tags": ["numerique", "cooperation"],
+      "puzzle": { "type": "order", "hints": ["Le hackathon accessibilité est le plus ancien.", "Les archives sont les plus récentes."] }
+    },
+    {
+      "id": "eph-frigo", "room": "ephemere", "year": 2030, "rarity": "commune", "icon": "🧊", "alt": "Réfrigérateur qui affiche une recette",
+      "title": "Frigo anti-gaspi qui propose des recettes",
+      "inventors": "Coopérative Zéro Miette",
+      "why": "Il repère les aliments qui vont périmer et propose une recette : un tiers de nourriture gaspillée en moins.",
+      "falc": "Un frigo propose des recettes avec ce qui va périmer.",
+      "details": "Il lit les étiquettes des produits quand on les range.",
+      "heritage": { "label": "premier article scanné avec un code-barres", "year": 1974, "fact": "En 1974, un paquet de chewing-gums devient le premier article vendu grâce au scan d'un code-barres." },
+      "tags": ["quotidien", "climat"],
+      "puzzle": { "type": "heritage", "hints": ["On le scanne à la caisse.", "Le premier article était un paquet de chewing-gums."] }
+    },
+    {
+      "id": "eph-velo", "room": "ephemere", "year": 2034, "rarity": "commune", "icon": "🚴", "alt": "Vélo cargo chargé de courses",
+      "title": "Vélo cargo partagé de quartier",
+      "inventors": "Les habitants du quartier des Tilleuls",
+      "why": "Des vélos cargos électriques en libre-service : déménager, livrer, emmener les enfants sans voiture.",
+      "falc": "Des vélos avec un grand panier, prêtés aux habitants.",
+      "details": "Ils sont réparés dans un atelier tenu par les habitants.",
+      "heritage": { "label": "vélos en libre-service Vélib' à Paris", "year": 2007, "fact": "En 2007, Paris lance Vélib', l'un des premiers grands réseaux de vélos en libre-service." },
+      "tags": ["ville", "climat", "cooperation"],
+      "puzzle": { "type": "bluff", "hints": ["C'était à Paris.", "La même année que la première Nuit de l'Info !"] }
+    },
+    {
+      "id": "eph-lampe", "room": "ephemere", "year": 2038, "rarity": "rare", "icon": "💡", "alt": "Ampoule qui brille fort",
+      "title": "Lampe qui ne s'use jamais",
+      "inventors": "Atelier Lumière Durable",
+      "why": "Une lampe garantie 50 ans et réparable : moins de déchets et presque aucune consommation.",
+      "falc": "Une lampe qui marche pendant 50 ans.",
+      "details": "Ses diodes consomment dix fois moins que les anciennes ampoules.",
+      "heritage": { "label": "LED bleue, prix Nobel de physique", "year": 2014, "fact": "En 2014, Isamu Akasaki, Hiroshi Amano et Shuji Nakamura reçoivent le Nobel pour la LED bleue, qui a permis l'éclairage LED blanc." },
+      "tags": ["energie", "quotidien"],
+      "puzzle": {
+        "type": "choice",
+        "question": "Quelle couleur de LED manquait pour fabriquer de la lumière blanche ?",
+        "options": ["Bleue", "Rouge", "Verte"],
+        "answer": 0,
+        "hints": ["Ses inventeurs ont eu un Nobel en 2014.", "C'est la couleur du ciel."]
+      }
+    },
+    {
+      "id": "eph-telephone", "room": "ephemere", "year": 2045, "rarity": "commune", "icon": "📱", "alt": "Téléphone démonté en modules",
+      "title": "Téléphone réparable en 5 minutes",
+      "inventors": "Réseau des Repair Cafés européens",
+      "why": "Batterie, écran, caméra : tout se change avec un seul tournevis. Un téléphone dure 15 ans.",
+      "falc": "Un téléphone facile à réparer. Il dure longtemps.",
+      "details": "Les pièces sont standard et vendues partout.",
+      "heritage": { "label": "premier Fairphone", "year": 2013, "fact": "En 2013, le premier Fairphone est mis en vente, pensé pour être plus équitable et réparable." },
+      "tags": ["numerique", "quotidien"],
+      "puzzle": { "type": "order", "hints": ["Le frigo est le plus ancien.", "Le téléphone est le plus récent."] }
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "comment": "Modèles de phrases du Croupier-guide (moteur local). {variables} remplacées par le moteur. Chaque clé a une version standard et une version FALC.",
+  "name": "Le Croupier-guide du futur",
+  "intro": {
+    "text": "Bonsoir, voyageur de 2046. Je suis le Croupier-guide. La roulette du hub ouvre les salles : je veille à ce qu'elle tombe toujours… au bon endroit.",
+    "falc": "Bonjour ! Je suis le Croupier. Je t'aide à visiter le musée."
+  },
+  "firstSpin": {
+    "text": "Premier tour ! Va au Casino du Futur, au centre du village, et lance la roulette.",
+    "falc": "Va au Casino, au centre. Lance la roulette."
+  },
+  "spinReasons": {
+    "first": {
+      "text": "Un excellent point de départ pour retrouver tes souvenirs.",
+      "falc": "C'est un bon début."
+    },
+    "complement": {
+      "text": "Tu as exploré {seen}. {room} complétera ton parcours avec {missing}.",
+      "falc": "Tu as vu {seen}. Maintenant : {room}, pour découvrir {missing}."
+    },
+    "affinity": {
+      "text": "Tu as pris le temps de lire tout ce qui touche à {interest}. {room} prolonge cette piste.",
+      "falc": "Tu aimes {interest}. {room} parle aussi de ça."
+    },
+    "comfort": {
+      "text": "Les dernières énigmes étaient coriaces. {room} est plus accessible : de quoi reprendre confiance.",
+      "falc": "Les énigmes étaient dures. {room} est plus facile."
+    },
+    "challenge": {
+      "text": "Tu enchaînes les bonnes réponses ! {room} va te donner du fil à retordre.",
+      "falc": "Bravo, tu réponds bien ! {room} est plus difficile."
+    },
+    "story": {
+      "text": "Les trois grandes salles racontent l'essentiel du musée. Cap sur {room}.",
+      "falc": "Visite d'abord les grandes salles. Maintenant : {room}."
+    }
+  },
+  "cannotSpin": {
+    "text": "La roulette est bloquée : explore {room} à au moins 80 % (encore {left} souvenir(s) à restaurer).",
+    "falc": "Finis d'abord {room} : encore {left} souvenir(s)."
+  },
+  "allUnlocked": {
+    "text": "Toutes les salles sont ouvertes. Termine-les pour illuminer le dôme de 2046.",
+    "falc": "Toutes les salles sont ouvertes. Finis-les pour ouvrir la salle 2046."
+  },
+  "finalUnlocked": {
+    "text": "Toutes les salles sont restaurées ! Le dôme 2046 s'illumine au nord du village.",
+    "falc": "Bravo ! La salle 2046 est ouverte, au nord du village."
+  },
+  "roomDone": {
+    "text": "{room} est restaurée à 80 % ! Retourne au hub : la roulette t'attend.",
+    "falc": "{room} est finie. Retourne à la roulette."
+  },
+  "jackpot": {
+    "text": "Jackpot de salle ! {room} est restaurée à 100 %. Tous ses souvenirs sont revenus.",
+    "falc": "Super ! {room} est finie à 100 %."
+  },
+  "link": {
+    "text": "Ça rappelle « {other} » ({year}), que tu as restauré dans {room} : même famille d'idées, {tag}.",
+    "falc": "Tu as déjà vu « {other} ». C'est le même sujet : {tag}."
+  },
+  "heritage": {
+    "text": "Sans cette découverte ({heritage}, {hyear}), cette œuvre de {year} n'aurait jamais existé. {gap} ans séparent l'idée de la réussite.",
+    "falc": "Cette invention vient d'une découverte de {hyear} : {heritage}."
+  },
+  "hints": {
+    "retry": {
+      "text": "Pas tout à fait. Pas de panique, on réessaie autant qu'on veut.",
+      "falc": "Ce n'est pas ça. Tu peux réessayer."
+    },
+    "eliminate": {
+      "text": "Je retire une mauvaise carte du jeu : « {option} » n'est pas la bonne réponse.",
+      "falc": "« {option} » n'est pas la bonne réponse."
+    },
+    "year": {
+      "text": "Indice du Croupier : la découverte date de {hyear}.",
+      "falc": "Indice : c'est en {hyear}."
+    },
+    "order": {
+      "text": "Indice : « {first} » est la plus ancienne.",
+      "falc": "Indice : « {first} » est en premier."
+    }
+  },
+  "bluff": {
+    "intro": {
+      "text": "Je mise ma visière là-dessus :",
+      "falc": "Écoute bien :"
+    },
+    "true": {
+      "text": "« {title} » doit tout à cette découverte : {heritage}, en {hyear}.",
+      "falc": "« {title} » vient de cette découverte : {heritage}, en {hyear}."
+    },
+    "wrongYear": {
+      "text": "« {title} » doit tout à cette découverte : {heritage}, en {fakeYear}.",
+      "falc": "« {title} » vient de cette découverte : {heritage}, en {fakeYear}."
+    },
+    "wrongHeritage": {
+      "text": "« {title} » doit tout à cette découverte : {fakeHeritage}.",
+      "falc": "« {title} » vient de cette découverte : {fakeHeritage}."
+    },
+    "caught": {
+      "text": "Démasqué ! C'était un bluff. La vérité : {fact}",
+      "falc": "Bien vu, c'était faux. La vérité : {fact}"
+    },
+    "fooled": {
+      "text": "Je ne bluffais pas cette fois ! {fact}",
+      "falc": "C'était vrai ! {fact}"
+    },
+    "missedBluff": {
+      "text": "Je t'ai eu, c'était un bluff ! En vrai : {fact}",
+      "falc": "C'était faux. La vérité : {fact}"
+    },
+    "trusted": {
+      "text": "Exact, c'était vrai. {fact}",
+      "falc": "Oui, c'était vrai. {fact}"
+    }
+  },
+  "idle": [
+    {
+      "text": "Approche-toi d'une maison et appuie sur Espace devant sa porte.",
+      "falc": "Va devant une porte et appuie sur Espace."
+    },
+    {
+      "text": "Les cartes grises sont des souvenirs effacés : touche-les pour les restaurer.",
+      "falc": "Les cartes grises sont à réparer."
+    },
+    {
+      "text": "Trois jetons Pingu se cachent dans le musée… Le prompt de l'obscure IA qui t'a envoyé ici en parlait, au bas de la page.",
+      "falc": "Trois jetons Pingu sont cachés. Un indice est en bas de la page."
+    }
+  ],
+  "tagLabels": {
+    "climat": "le climat",
+    "energie": "l'énergie",
+    "nature": "la nature",
+    "ocean": "les océans",
+    "sante": "la santé",
+    "education": "l'éducation",
+    "accessibilite": "l'accessibilité",
+    "genetique": "la génétique",
+    "cooperation": "la coopération",
+    "numerique": "le numérique",
+    "espace": "l'espace",
+    "quotidien": "la vie quotidienne",
+    "humour": "les idées farfelues",
+    "hasard": "les heureux hasards",
+    "dechets": "les déchets",
+    "ville": "la ville"
+  }
+}

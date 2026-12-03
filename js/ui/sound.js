@@ -1,0 +1,42 @@
+// Sons de casino discrets, synthétisés (aucun fichier audio). Désactivés par défaut.
+let ctx = null;
+let enabled = () => false;
+
+export function initSound(isEnabled) {
+  enabled = isEnabled;
+}
+
+function audio() {
+  if (!enabled()) return null;
+  try {
+    ctx ??= new AudioContext();
+    if (ctx.state === 'suspended') ctx.resume();
+    return ctx;
+  } catch {
+    return null;
+  }
+}
+
+function blip(freq, duration = 0.05, type = 'square', gain = 0.04, delay = 0) {
+  const a = audio();
+  if (!a) return;
+  const t = a.currentTime + delay;
+  const osc = a.createOscillator();
+  const g = a.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, t);
+  g.gain.setValueAtTime(gain, t);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + duration);
+  osc.connect(g).connect(a.destination);
+  osc.start(t);
+  osc.stop(t + duration + 0.02);
+}
+
+export const sound = {
+  tick: () => blip(1400, 0.025, 'square', 0.02),
+  chip: () => { blip(880, 0.06, 'triangle'); blip(1320, 0.08, 'triangle', 0.04, 0.05); },
+  flip: () => blip(520, 0.08, 'sine', 0.05),
+  wrong: () => blip(180, 0.15, 'sawtooth', 0.03),
+  bump: () => blip(90, 0.1, 'square', 0.03),
+  jackpot: () => [523, 659, 784, 1046].forEach((f, i) => blip(f, 0.18, 'triangle', 0.05, i * 0.12)),
+};
