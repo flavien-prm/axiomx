@@ -6,7 +6,8 @@
 export function worldRect(el, worldEl) {
   const r = el.getBoundingClientRect();
   const w = worldEl.getBoundingClientRect();
-  return { x: r.left - w.left, y: r.top - w.top, w: r.width, h: r.height };
+  const z = w.width / (worldEl.offsetWidth || w.width) || 1; // zoom de la caméra (le monde est mis à l'échelle de l'écran)
+  return { x: (r.left - w.left) / z, y: (r.top - w.top) / z, w: r.width / z, h: r.height / z };
 }
 
 function applyHitbox(rect, spec) {

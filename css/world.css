@@ -1,29 +1,25 @@
 /* ==========================================================================
-   Le monde du jeu : village et salles. Tous les éléments sont du HTML habillé
-   de pixel art (images de fond, rendu net), positionnés en unités de tuiles.
+   Le monde du jeu (plein écran) : cour du musée, salles, HUD diégétique,
+   boîte de dialogue RPG, transitions. Tout est du HTML habillé de pixel art,
+   positionné en unités de tuiles (16 px affichés ×3).
+   Les couleurs du monde sont fixes (le mode contraste élevé ne repeint que l'interface).
    ========================================================================== */
 :root { --tile: 48px; }
 
-.game { max-width: 1200px; margin: 0 auto; padding: .75rem; }
+.game { position: fixed; inset: 0; overflow: hidden; background: #14110f; }
+.game[hidden] { display: none; }
 
 .viewport {
-  position: relative;
-  height: min(62vh, 600px);
-  min-height: 320px;
-  overflow: hidden;
-  border: 4px solid #0b0916;
-  border-radius: 14px;
-  background: #0b0916;
-  box-shadow: inset 0 0 0 2px var(--gold-dark);
-  touch-action: none;
-}
-.viewport:focus-visible { outline-offset: 4px; }
-
-.world {
   position: absolute;
-  left: 0; top: 0;
-  will-change: transform;
+  inset: 0;
+  overflow: hidden;
+  background: #14110f;
+  touch-action: none;
+  cursor: pointer;
 }
+.viewport:focus-visible { outline: 4px solid var(--focus); outline-offset: -4px; }
+
+.world { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
 
 .scene {
   position: relative;
@@ -31,7 +27,7 @@
   height: calc(var(--rows) * var(--tile));
   image-rendering: pixelated;
 }
-.scene *, .pingu { image-rendering: pixelated; }
+.scene * { image-rendering: pixelated; }
 
 /* Tout élément du monde est positionné en tuiles */
 .scene [style*="--x"] {
@@ -42,34 +38,93 @@
   height: calc(var(--h, 1) * var(--tile));
 }
 
-/* ---------- Pingu (planche fournie, animée via l'atlas JSON) */
+/* ---------- Tux (planche TuxMath, animée via l'atlas JSON) */
 .pingu {
   position: absolute;
   left: 0; top: 0;
   margin: 0;
   background-repeat: no-repeat;
   /* ancré par les pieds : le moteur écrit translate(x, y) translate(-50%, -100%) scaleX(--flip) */
-  filter: drop-shadow(0 2px 0 #0008) drop-shadow(0 0 1px #fff);
+  filter: drop-shadow(0 3px 0 rgb(20 17 15 / .35));
   pointer-events: none;
+  will-change: transform;
 }
+.pingu.is-idle { animation: breathe .8s steps(2) infinite; } /* respiration : 1-2 px */
+.tux-bubble {
+  position: absolute;
+  left: 0; top: 0;
+  z-index: 9000;
+  display: grid; place-items: center;
+  min-width: 26px; height: 26px;
+  padding: 0 4px;
+  font: .7rem/1 var(--font-pixel);
+  color: #14110f;
+  background: #fffaf0;
+  border: 3px solid #14110f;
+  box-shadow: 0 3px 0 rgb(20 17 15 / .4);
+  pointer-events: none;
+  animation: bob .5s ease-in-out infinite alternate;
+}
+.tux-bubble::after {
+  content: "";
+  position: absolute; left: 50%; bottom: -9px;
+  translate: -50% 0;
+  border: 6px solid transparent;
+  border-top-color: #14110f;
+}
+.tux-bubble[hidden] { display: none; }
+@keyframes bob { to { translate: 0 -5px; } }
+.dust {
+  position: absolute;
+  left: -8px; top: 0;
+  width: 16px; height: 8px;
+  background: #f4ecd8;
+  border: 2px solid rgb(20 17 15 / .25);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: puff .45s ease-out forwards;
+}
+@keyframes puff { to { scale: 2.2 1.6; opacity: 0; translate: 0 -6px; } }
 
-/* ---------- Village */
+/* ==========================================================================
+   La cour du musée
+   ========================================================================== */
 .scene--village { background: url("../assets/tiles/grass.png") 0 0 / var(--tile) var(--tile); }
 .scene--village::before {
   content: "";
   position: absolute; inset: 0;
   background: url("../assets/tiles/grass-tuft.png") 24px 72px / calc(var(--tile) * 3) calc(var(--tile) * 2);
-  opacity: .8;
+  opacity: .7;
   pointer-events: none;
 }
-.plaza { background: url("../assets/tiles/plaza.png") 0 0 / var(--tile) var(--tile); border-radius: 6px; }
-.path { background: url("../assets/tiles/path.png") 0 0 / var(--tile) var(--tile); }
-.path.is-ice { background: linear-gradient(135deg, #d9f4ff, #9fdcf7); box-shadow: inset 0 0 0 2px #fff8; }
-.pond { background: url("../assets/tiles/water.png") 0 0 / var(--tile) var(--tile); border: 3px solid #2b2433; border-radius: 40%; }
+.plaza {
+  background: url("../assets/tiles/plaza.png") 0 0 / var(--tile) var(--tile);
+  box-shadow: 0 0 0 3px #bfb294, 0 0 0 6px #8f8572;
+}
+.path { background: url("../assets/tiles/path.png") 0 0 / var(--tile) var(--tile); box-shadow: inset 0 0 0 2px #c4b088; }
+.path.is-ice { background: repeating-linear-gradient(135deg, #e9f7ff 0 12px, #bfe6f7 12px 24px); box-shadow: inset 0 0 0 3px #fff; }
+/* Bassin à la française : margelle de pierre, eau qui ondule, jet d'eau */
+.pond {
+  background: url("../assets/tiles/water.png") 0 0 / var(--tile) var(--tile);
+  border: 6px solid #e6dcc3;
+  outline: 3px solid #8f8572;
+  border-radius: 50%;
+  animation: ripple 3s steps(6) infinite;
+}
+@keyframes ripple { to { background-position: var(--tile) calc(var(--tile) / 2); } }
+.fountain-jet {
+  position: absolute; left: 50%; top: 50%;
+  width: 6px; height: 34px;
+  translate: -50% -100%;
+  background: linear-gradient(#fff 0 30%, #bfe6f7 30%);
+  border: 2px solid #3a778c;
+  animation: jet .6s steps(3) infinite alternate;
+}
+@keyframes jet { to { height: 42px; } }
 .carpet { background: url("../assets/tiles/carpet.png") 0 0 / var(--tile) var(--tile); }
 .cable {
   height: 4px !important;
-  background: repeating-linear-gradient(90deg, var(--neon) 0 8px, transparent 8px 14px);
+  background: repeating-linear-gradient(90deg, #d4af37 0 8px, transparent 8px 14px);
   opacity: .7;
   animation: cable 1.4s linear infinite;
 }
@@ -94,11 +149,13 @@
   padding: 0;
   border: 0;
   background: transparent;
-  border-radius: 6px;
+  box-shadow: none;
+  color: inherit;
 }
+.sign-button:hover, .work-button:hover, .npc-button:hover { background: transparent !important; }
 .sign-button { position: absolute; inset: 0; width: 100%; }
 
-/* Maisons : chaque <article> est habillé par son sprite */
+/* Pavillons : chaque <article> est habillé par son sprite */
 .house { background: center bottom / 100% 100% no-repeat; }
 .house--hub { background-image: url("../assets/tiles/house-hub.png"); }
 .house--terre { background-image: url("../assets/tiles/house-terre.png"); }
@@ -108,291 +165,297 @@
 .house--hasards { background-image: url("../assets/tiles/house-hasards.png"); }
 .house--ephemere { background-image: url("../assets/tiles/house-ephemere.png"); }
 .house--2046 { background-image: url("../assets/tiles/house-2046.png"); }
-.house--2046.is-locked { filter: grayscale(1) brightness(.75); }
-.house--2046:not(.is-locked) { filter: drop-shadow(0 0 14px var(--neon)); }
-.house--hub { filter: drop-shadow(0 0 10px #ff4fd855); }
+.house--2046.is-locked { filter: grayscale(1) brightness(.8); }
+.house--2046:not(.is-locked) { animation: glow-2046 2.4s steps(4) infinite alternate; }
+@keyframes glow-2046 { to { filter: brightness(1.12) saturate(1.2); } }
 
+/* Cartouche du nom : plaque de bois sombre à filet doré */
 .house-name {
   position: absolute;
-  left: 50%; top: -.4rem;
+  left: 50%; top: -.3rem;
   translate: -50% -100%;
   margin: 0;
-  padding: .15rem .5rem;
+  padding: .35rem .55rem .3rem;
   white-space: nowrap;
-  font: 700 .78rem/1.2 var(--font-pixel);
-  color: #fff;
-  background: #2b2433e6;
-  border: 2px solid var(--gold-dark);
-  border-radius: 6px;
+  font: .5rem/1.2 var(--font-pixel);
+  color: #f0d77a;
+  background: #2b2520;
+  border: 3px solid #14110f;
+  box-shadow: inset 0 0 0 2px #8c6d1f, 0 3px 0 #14110f;
   z-index: 2;
 }
-.house.is-locked .house-name { color: var(--muted); border-color: #555; }
-.house-name.panic-flyer {
-  background: var(--red);
-  border-color: #fff;
-  box-shadow: 0 0 10px var(--red);
-  z-index: 5000;
-}
-/* L'état (verrouillée, % restauré) est lu par les lecteurs d'écran ; à l'écran, le cadenas suffit. */
-.house-status {
-  position: absolute !important;
-  width: 1px; height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-}
+.house.is-locked .house-name { color: #b9ad97; box-shadow: inset 0 0 0 2px #5c5248, 0 3px 0 #14110f; }
+.house-name.panic-flyer { background: #8b1e24; color: #fff; z-index: 5000; }
+.house-status { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .house-banner {
-  position: absolute; left: 6%; right: 6%; top: 38%;
+  position: absolute; left: 10%; right: 10%; top: 40%;
   margin: 0;
-  padding: .1rem;
-  font: 700 .62rem/1.1 var(--font-pixel);
+  padding: .15rem;
+  font: .4rem/1.3 var(--font-pixel);
   text-align: center;
-  color: #2b2433;
-  background: #ffd166;
-  border: 2px solid #2b2433;
-  transform: rotate(-3deg);
+  color: #f4ecd8;
+  background: #8b1e24;
+  border: 2px solid #14110f;
 }
 .house--atelier::after { /* fumée de cheminée */
   content: "";
   position: absolute; left: 75%; top: -6%;
-  width: 18px; height: 18px;
-  border-radius: 50%;
-  background: #e9e4f5aa;
-  animation: smoke 2.4s ease-out infinite;
+  width: 14px; height: 14px;
+  background: #e8dfca;
+  border: 2px solid rgb(20 17 15 / .3);
+  animation: smoke 2.4s steps(8) infinite;
 }
-@keyframes smoke {
-  from { transform: translate(0, 0) scale(.6); opacity: .9; }
-  to { transform: translate(10px, -40px) scale(1.6); opacity: 0; }
+@keyframes smoke { from { translate: 0 0; scale: .6; opacity: .9; } to { translate: 10px -40px; scale: 1.6; opacity: 0; } }
+
+/* Portes à deux battants : elles s'ouvrent quand Tux entre */
+.house-door, .exit-door { overflow: hidden; perspective: 120px; background: #231a12; }
+.door-leaf {
+  position: absolute; top: 0; bottom: 0;
+  width: 50%;
+  background: #2e4a3c;
+  box-shadow: inset 0 0 0 2px #1d3027, inset 0 0 0 4px #3f6352;
+  transition: transform .32s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.padlock { position: absolute; left: 50%; top: 50%; width: 30px; translate: -50% -50%; }
-.house-door.is-near, .work-button.is-near, .npc-button.is-near, .exit-door.is-near,
-.sign-button.is-near, .panel-button.is-near, .furniture-button.is-near, .lever.is-near,
-.secret-door.is-near, .roulette-lever.is-near, .fetch-item.is-near, .secret-token.is-near {
-  outline: 3px dashed var(--focus);
-  outline-offset: 2px;
+.door-leaf--left { left: 0; transform-origin: left center; }
+.door-leaf--right { right: 0; transform-origin: right center; }
+.door-leaf::after { content: ""; position: absolute; top: 50%; width: 4px; height: 4px; background: #d4af37; }
+.door-leaf--left::after { right: 3px; }
+.door-leaf--right::after { left: 3px; }
+.house-door.is-opening, .exit-door.is-opening { background: #f6e3a1; }
+.is-opening .door-leaf--left { transform: rotateY(78deg); }
+.is-opening .door-leaf--right { transform: rotateY(-78deg); }
+.house.is-locked .door-leaf { background: #3a3530; box-shadow: inset 0 0 0 2px #24201c, inset 0 0 0 4px #4d463f; }
+.is-rattling { animation: rattle .3s steps(4); }
+@keyframes rattle { 25% { translate: -2px 0; } 75% { translate: 2px 0; } }
+.padlock { position: absolute; left: 50%; top: 52%; width: 24px; translate: -50% -50%; z-index: 1; }
+
+/* Élément interactif le plus proche : liseré doré qui clignote */
+:is(.house-door, .work-button, .npc-button, .exit-door, .sign-button, .panel-button, .furniture-button, .lever,
+  .secret-door, .roulette-lever, .fetch-item, .secret-token).is-near {
+  outline: 3px solid #f0d77a;
+  outline-offset: 3px;
+  animation: near .7s steps(2) infinite;
 }
+@keyframes near { 50% { outline-color: #8c6d1f; } }
 
 .secret-token {
   min-height: 0;
   padding: 0;
   border: 0;
+  box-shadow: none;
   background: url("../assets/tiles/token-pingu.png") center / contain no-repeat;
-  animation: glint 1.6s ease-in-out infinite;
+  animation: glint 1.6s steps(4) infinite;
 }
-@keyframes glint { 50% { filter: brightness(1.6) drop-shadow(0 0 6px #fff); } }
-
-/* ---------- Bulle d'interaction et dialogues */
-.interact-prompt {
-  position: absolute;
-  left: 50%; bottom: .75rem;
-  translate: -50% 0;
-  margin: 0;
-  padding: .3rem .8rem;
-  background: #000c;
-  border: 2px solid var(--gold);
-  border-radius: 999px;
-  font-size: .9rem;
-  pointer-events: none;
-  z-index: 10;
-}
-
-.dialogue {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
-  gap: .75rem;
-  margin-top: .6rem;
-  padding: .6rem .9rem;
-  background: #f7f3e8;
-  color: #1c1830;
-  border: 4px solid #2b2433;
-  border-radius: 12px;
-  box-shadow: inset 0 0 0 2px #c9bfa3;
-}
-:root[data-contrast="high"] .dialogue { background: #000; color: #fff; }
-.dialogue-portrait { width: 72px; height: 72px; object-fit: contain; image-rendering: pixelated; }
-.dialogue-speaker { margin: 0; font-weight: 800; color: #5a3fd1; }
-:root[data-contrast="high"] .dialogue-speaker { color: var(--gold); }
-.dialogue-text { margin: .1rem 0 0; font-size: 1.02rem; min-height: 1.5em; }
-.dialogue-advice { color: #fff; }
-.controls-help { font-size: .85rem; color: var(--muted); margin: .5rem 0 0; }
-
-.room-bar {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-  gap: .5rem 1rem;
-  margin-bottom: .5rem;
-}
-.room-bar[hidden] { display: none; }
-.room-bar-name { margin: 0; font-weight: 800; color: var(--gold); }
-.gauge--room meter { width: 220px; }
-
-/* ---------- Commandes tactiles */
-.touch-pad { display: none; }
-:root[data-touch="on"] .touch-pad {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: .5rem;
-}
-.dpad { display: grid; grid-template: repeat(3, 52px) / repeat(3, 52px); gap: 2px; }
-.dpad button { padding: 0; font-size: 1.2rem; touch-action: none; }
-.dpad-up { grid-area: 1 / 2; }
-.dpad-left { grid-area: 2 / 1; }
-.dpad-right { grid-area: 2 / 3; }
-.dpad-down { grid-area: 3 / 2; }
-.action-button {
-  width: 76px; height: 76px;
-  border-radius: 50%;
-  font-size: 1.6rem; font-weight: 800;
-  background: var(--red);
-  border-color: #fff;
-}
+.secret-token:hover { background-color: transparent !important; }
+@keyframes glint { 50% { filter: brightness(1.6); } }
 
 /* ==========================================================================
-   Salles (intérieurs)
+   Salles (intérieurs) : parquet, boiseries, tableaux (pack Modern Interiors)
    ========================================================================== */
-.scene--room {
-  background: var(--floor) 0 0 / var(--tile) var(--tile);
-  box-shadow: inset 0 0 0 6px #2b2433;
+.scene--room { background: var(--floor) 0 0 / calc(var(--tile) * 2) calc(var(--tile) * 2); }
+.scene--room::after { /* vignettage de la salle, net (aucun flou) */
+  content: "";
+  position: absolute; inset: 0;
+  box-shadow: inset 0 0 0 6px #14110f, inset 0 0 0 10px rgb(20 17 15 / .25);
+  pointer-events: none;
+  z-index: 8000;
 }
-.room--terre { --floor: url("../assets/tiles/floor-terre.png"); }
-.room--humains { --floor: url("../assets/tiles/floor-humains.png"); }
-.room--connexions { --floor: url("../assets/tiles/floor-connexions.png"); }
-.room--atelier { --floor: url("../assets/tiles/floor-atelier.png"); }
-.room--hasards { --floor: url("../assets/tiles/floor-hasards.png"); }
-.room--ephemere { --floor: url("../assets/tiles/floor-ephemere.png"); }
-.room--hub { --floor: url("../assets/tiles/floor-hub.png"); }
-.room--2046 { --floor: url("../assets/tiles/floor-2046.png"); }
+.room--terre, .room--atelier, .room--hasards { --floor: url("../assets/tiles/mi-floor-parquet.png"); }
+.room--humains, .room--ephemere { --floor: url("../assets/tiles/mi-floor-marble.png"); }
+.room--connexions { --floor: url("../assets/tiles/mi-floor-blue.png"); }
+.room--hub { --floor: url("../assets/tiles/floor-hub.png"); background-size: var(--tile) var(--tile); }
+.room--2046 { --floor: url("../assets/tiles/mi-floor-stone.png"); }
 
 .room-wall {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 0 1rem;
-  background: url("../assets/tiles/wall.png") 0 0 / var(--tile) var(--tile);
-  border-bottom: 6px solid #2b2433;
+  background: url("../assets/tiles/wall-boiserie.png") 0 0 / calc(var(--tile) * 2) 100% repeat-x;
+  z-index: 2;
 }
-/* Salle Terre : les murs reverdissent à chaque œuvre restaurée */
-.room--terre .room-wall { position: absolute; }
+/* Salle Terre : la boiserie reverdit à chaque œuvre restaurée */
 .room--terre .room-wall::before {
   content: "";
   position: absolute; inset: 0;
   background: url("../assets/tiles/vines.png") 0 0 / var(--tile) var(--tile);
-  opacity: var(--restore, 0);
+  opacity: calc(var(--restore, 0) * .8);
   transition: opacity 1.2s;
   pointer-events: none;
 }
-.room--terre .room-wall { filter: saturate(calc(.4 + var(--restore, 0))); }
-.room--humains .room-wall { background: #fbfbff; }
-.room--connexions .room-wall { background: linear-gradient(90deg, #2a2450, #3b3566); box-shadow: inset 0 -4px 0 var(--neon); }
-.room--atelier .room-wall { background: #8a5a3b; }
-.room--hasards .room-wall { background: radial-gradient(circle at 20% 40%, #ffe06655 2px, transparent 3px) 0 0 / 40px 40px, #2a1d4f; }
-.room--ephemere .room-wall { background: repeating-linear-gradient(90deg, #2ec4b6 0 48px, #ffd166 48px 96px); }
-.room--hub .room-wall { background: linear-gradient(180deg, #2f2a45, #1c1830); box-shadow: inset 0 -4px 0 var(--neon-pink); }
-.room--2046 .room-wall { background: #c9d3df; }
+.room--hub .room-wall { filter: sepia(.25) hue-rotate(-12deg); }
+.room--2046 .room-wall { filter: grayscale(.6) brightness(1.05); }
 
 .room-title {
+  position: absolute;
+  left: 50%; top: 8px;
+  translate: -50% 0;
   margin: 0;
-  padding: .3rem .7rem;
-  font: 700 1rem/1.2 var(--font-pixel);
-  color: #fff;
-  background: #2b2433e6;
-  border: 2px solid var(--gold-dark);
-  border-radius: 6px;
+  max-width: 62%;
+  padding: .45rem .8rem .4rem;
+  font: .55rem/1.4 var(--font-pixel);
+  color: #f0d77a;
+  text-align: center;
+  background: #2b2520;
+  border: 3px solid #14110f;
+  box-shadow: inset 0 0 0 2px #8c6d1f, 0 3px 0 #14110f;
   white-space: nowrap;
-  z-index: 1;
-}
-.room-panel {
-  position: relative;
-  flex: 1;
-  max-height: 80%;
   overflow: hidden;
-  padding: .35rem .7rem;
-  background: #f7f3e8;
-  color: #1c1830;
-  border: 3px solid #2b2433;
-  border-radius: 6px;
-  z-index: 1;
+  text-overflow: ellipsis;
+  z-index: 3;
 }
-.room-intro { margin: 0; font-size: .85rem; }
-.panel-button { position: absolute; inset: 0; width: 100%; }
+/* Cartel mural : petite plaque ; son texte s'affiche dans la boîte de dialogue */
+.room-panel {
+  position: absolute;
+  left: 50%; top: 58px;
+  width: 104px; height: 40px;
+  translate: -50% 0;
+  background: #f4ecd8;
+  border: 3px solid #14110f;
+  box-shadow: inset 0 0 0 2px #d4af37, 0 3px 0 rgb(20 17 15 / .5);
+  z-index: 3;
+}
+.panel-button { position: absolute; inset: 0; width: 100%; font: .45rem var(--font-pixel); color: #5e1217; }
+.panel-button:hover { background: #fffaf0 !important; }
 
+/* Tableaux et meubles */
+.prop { background: center / 100% 100% no-repeat; pointer-events: none; }
+.prop--wall { z-index: 3 !important; filter: drop-shadow(0 3px 0 rgb(20 17 15 / .35)); }
+.prop--floor { z-index: 1 !important; }
+.skylight { /* faisceau de lumière de la verrière */
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgb(255 244 200 / .2), rgb(255 244 200 / 0));
+  clip-path: polygon(25% 0, 75% 0, 100% 100%, 0 100%);
+}
+.pedestal-vase { background: #e6dcc3; border: 3px solid #14110f; box-shadow: inset -6px 0 0 #cfc2a0, inset 0 6px 0 #f4ecd8; }
+.pedestal-vase span {
+  position: absolute; left: 50%; bottom: 82%;
+  width: 45px; height: 48px;
+  translate: -50% 0;
+  background: center / contain no-repeat;
+}
+
+/* Registre des objectifs (pupitre) */
 .objectives {
   margin: 0;
-  padding: .4rem .5rem;
+  padding: .5rem .45rem;
   list-style: none;
   overflow: hidden;
-  font-size: .72rem;
-  color: #fff;
-  background: url("../assets/tiles/shelf.png") 0 0 / var(--tile) var(--tile);
-  border: 3px solid #2b2433;
-  border-radius: 6px;
+  font: 1rem/1.05 var(--font-ui);
+  color: #14110f;
+  background: #f4ecd8;
+  border: 3px solid #14110f;
+  box-shadow: inset 0 0 0 2px #d4af37, inset 0 0 0 4px #8c6d1f, 0 4px 0 rgb(20 17 15 / .5);
+  z-index: 300;
 }
-.objectives li {
-  margin-bottom: .3rem;
-  padding: .15rem .3rem;
-  background: #2b2433d9;
-  border-radius: 4px;
-}
-.objectives li.is-done { color: var(--ok); }
+.objectives li { margin-bottom: .35rem; padding-bottom: .2rem; border-bottom: 1px dashed #bfb294; color: #6b5d4c; }
+.objectives li.is-done { color: #2f7a45; }
 
-/* Cartes d'œuvres = vitrines */
+/* Œuvres : cadres dorés, cartel, cordon de velours */
 .work-card {
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 3px;
   margin: 0;
-  padding: .35rem .3rem 1.1rem;
-  background:
-    url("../assets/tiles/pedestal.png") center bottom / var(--tile) calc(var(--tile) * .6) no-repeat,
-    linear-gradient(180deg, #fff, #ece7f7) center top / 100% calc(100% - var(--tile) * .45) no-repeat;
-  border-radius: 8px;
-  color: #1c1830;
+  color: #14110f;
   text-align: center;
-  box-shadow: 0 4px 0 #2b243366;
 }
-.work-art { font-size: 2.1rem; line-height: 1.1; }
-.work-label { margin: .1rem 0 0; font-size: .66rem; line-height: 1.15; max-height: 3.5em; overflow: hidden; }
-.work-year { margin: 0; font: 700 .7rem var(--font-pixel); }
+.work-frame {
+  position: relative;
+  width: 100%;
+  height: 60%;
+  display: grid; place-items: center;
+  background: #f4ecd8;
+  border: 6px solid #d4af37;
+  outline: 3px solid #14110f;
+  box-shadow: inset 0 0 0 2px #8c6d1f, inset 0 0 0 5px #e6dcc3, 0 6px 0 rgb(20 17 15 / .45);
+}
+.work-art { font-size: 2.1rem; line-height: 1; }
+.work-label {
+  margin: 0;
+  max-width: 110%;
+  padding: 1px 5px;
+  font: 1rem/1 var(--font-ui);
+  color: #f0d77a;
+  background: #2b2520;
+  border: 2px solid #14110f;
+  max-height: 2.1em;
+  overflow: hidden;
+}
+.work-year { margin: 0; font: 1rem/1 var(--font-ui); color: #14110f; background: #e6dcc3; padding: 0 4px; border: 2px solid #14110f; }
 .work-button { position: absolute; inset: 0; width: 100%; }
-.work-card.is-erased { filter: grayscale(1) contrast(.85); }
-.work-card.is-erased .work-art { filter: blur(3px); opacity: .7; }
-.work-card.is-erased .work-label { letter-spacing: .05em; color: #555; }
-:root[data-motion="reduced"] .work-card.is-erased .work-art { filter: none; opacity: .35; }
-.work-card.is-restored { box-shadow: 0 0 0 3px var(--gold), 0 4px 0 #2b243366; }
-.work-card.is-restored.rarity--legendaire { box-shadow: 0 0 0 3px var(--neon-pink), 0 0 16px var(--neon-pink); }
+.work-card.is-erased .work-frame { filter: grayscale(1) contrast(.8); }
+.work-card.is-erased .work-art { filter: blur(3px); opacity: .6; }
+.work-card.is-erased .work-label { color: #b9ad97; letter-spacing: .05em; }
+:root[data-motion="reduced"] .work-card.is-erased .work-art { filter: none; opacity: .3; }
+/* Scintillement doré sur les œuvres pas encore restaurées */
+.work-card.is-erased .work-frame::after {
+  content: "✦";
+  position: absolute; right: -10px; top: -14px;
+  font: 1.1rem/1 var(--font-ui);
+  color: #f0d77a;
+  text-shadow: 0 2px 0 #14110f;
+  animation: sparkle 1.8s steps(3) infinite;
+}
+@keyframes sparkle { 0%, 60% { opacity: 0; scale: .5; } 80% { opacity: 1; scale: 1.2; } }
+.work-card.is-restored .work-frame { animation: none; }
+.work-card.rarity--legendaire.is-restored .work-frame { outline-color: #8b1e24; box-shadow: inset 0 0 0 2px #8c6d1f, inset 0 0 0 5px #e6dcc3, 0 0 0 6px #8b1e24, 0 9px 0 rgb(20 17 15 / .45); }
+.rope { position: absolute; left: -10%; right: -10%; bottom: -14px; height: 18px; pointer-events: none; transform-origin: 50% 0; }
+.rope::before, .rope::after { /* poteaux dorés */
+  content: "";
+  position: absolute; bottom: 0;
+  width: 6px; height: 18px;
+  background: #d4af37;
+  border: 2px solid #14110f;
+}
+.rope::before { left: 0; }
+.rope::after { right: 0; }
+.rope span {
+  position: absolute; left: 6px; right: 6px; top: 2px;
+  height: 9px;
+  border-bottom: 4px solid #8b1e24;
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+}
+.work-card:has(.is-near) .rope span, .npc:has(.is-near) .rope span { animation: sway .9s ease-in-out 2; }
+@keyframes sway { 30% { translate: 0 2px; scale: 1 1.4; } 70% { translate: 0 -1px; scale: 1 .8; } }
 
-/* PNJ */
+/* PNJ : bande de 6 images (respiration) */
 .npc { margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
+.npc-sprite {
+  width: var(--tile); height: calc(var(--tile) * 2);
+  background: 0 0 / calc(var(--tile) * 6) 100% no-repeat;
+  animation: npc-idle 1s steps(6) infinite;
+  filter: drop-shadow(0 3px 0 rgb(20 17 15 / .3));
+}
+@keyframes npc-idle { to { background-position: calc(var(--tile) * -6) 0; } }
 .npc img { width: var(--tile); height: calc(var(--tile) * 1.5); object-fit: contain; }
-.npc--croupier img { width: calc(var(--tile) * 1.5); height: calc(var(--tile) * 1.5); }
+.npc--croupier img { width: calc(var(--tile) * 1.5); height: calc(var(--tile) * 1.5); animation: breathe .9s steps(2) infinite; }
 .npc--cat img { width: var(--tile); height: var(--tile); }
 .npc-name {
   position: absolute; bottom: 100%;
-  padding: 0 .3rem;
-  font-size: .65rem; font-weight: 700;
+  padding: 1px 5px;
+  font: .95rem/1 var(--font-ui);
   white-space: nowrap;
-  color: #fff;
-  background: #2b2433cc;
-  border-radius: 4px;
+  color: #f0d77a;
+  background: #2b2520;
+  border: 2px solid #14110f;
 }
 .npc-button { position: absolute; inset: 0; width: 100%; }
 
-.exit-door {
-  font: 700 .75rem var(--font-pixel);
+/* Porte de sortie (bas de salle) et panneau « Sortie » vert */
+.exit-door { z-index: 5 !important; overflow: visible; }
+.exit-door .door-leaf { background: #6b4a33; box-shadow: inset 0 0 0 2px #3d2a1d, inset 0 0 0 4px #8a6446; }
+.exit-sign {
+  position: absolute; left: 50%; top: -20px;
+  translate: -50% 0;
+  padding: 3px 5px;
+  font: .4rem/1 var(--font-pixel);
   color: #fff;
-  background: #2b2433;
-  border: 3px solid var(--gold-dark);
-  border-bottom: 0;
+  background: #1f7a4a;
+  border: 2px solid #14110f;
+  white-space: nowrap;
 }
 
 /* Atelier : levier et réserve */
-.lever {
-  min-height: 0;
-  padding: 0;
-  background: #6b4a2e;
-  border: 3px solid #2b2433;
-  border-radius: 6px;
-}
+.lever { min-height: 0; padding: 0; background: #6b4a2e; border: 3px solid #14110f; box-shadow: none; }
 .lever::before {
   content: "";
   position: absolute; left: 44%; top: 10%;
@@ -406,34 +469,25 @@
   content: "";
   position: absolute; left: 35%; top: 2%;
   width: 30%; height: 28%;
-  background: var(--red);
+  background: #b3262e;
   border-radius: 50%;
   transform-origin: 50% 230%;
   transform: rotate(-35deg);
   transition: transform .4s;
 }
 .lever.is-on::before, .lever.is-on::after { transform: rotate(35deg); }
-.storeroom, .closet {
-  background: #3b2a1f;
-  border: 3px solid #2b2433;
-  border-radius: 6px;
-}
+.storeroom, .closet { background: #3b2a1f; border: 3px solid #14110f; }
 .closet { background: #1c1430; }
-.storeroom-label {
-  position: absolute; top: -1.3rem; left: 0;
-  margin: 0;
-  font-size: .7rem; font-weight: 700;
-}
+.storeroom-label { position: absolute; top: -1.4rem; left: 0; margin: 0; padding: 0 4px; font: 1rem var(--font-ui); color: #f0d77a; background: #2b2520; }
 .storeroom-gate {
   position: absolute; inset: 0;
   background: repeating-linear-gradient(90deg, #8a5a3b 0 10px, #6b4a2e 10px 12px);
-  border-radius: 4px;
   transition: transform .6s;
   transform-origin: top;
 }
 .storeroom.is-open .storeroom-gate { transform: scaleY(.08); }
 .storeroom-shelf { position: absolute; inset: 20% 0 0; margin: 0; padding: 0; list-style: none; display: flex; justify-content: center; }
-.fetch-item { min-height: 0; font-size: 1.8rem; padding: .1rem .4rem; background: #f7f3e8; }
+.fetch-item { min-height: 0; font-size: 1.8rem; padding: .1rem .4rem; background: #f4ecd8; color: #14110f; }
 
 .code-door {
   display: grid;
@@ -441,128 +495,297 @@
   align-content: center;
   gap: .2rem .3rem;
   padding: .3rem;
-  background: linear-gradient(180deg, #54409a, #3b2a6b);
-  border: 3px solid #2b2433;
-  border-radius: 6px;
-  font-size: .7rem;
+  background: #3b2a6b;
+  border: 3px solid #14110f;
+  box-shadow: inset 0 0 0 2px #d4af37;
 }
-.code-door label { grid-column: 1 / -1; color: #fff; font-weight: 700; }
-.code-door input { min-height: 32px; width: 100%; padding: .1rem .3rem; }
-.code-door button { min-height: 32px; padding: .1rem .4rem; }
+.code-door label { grid-column: 1 / -1; color: #f0d77a; font: 1rem var(--font-ui); }
+.code-door input { min-height: 32px; width: 100%; padding: .1rem .3rem; font-size: 1.1rem; }
+.code-door button { min-height: 32px; padding: .1rem .4rem; font-size: 1rem; }
 .code-door.is-open { visibility: hidden; }
 .secret-token--closet { position: absolute; left: 35%; top: 20%; width: 40px; height: 40px; }
 
-/* Hub */
+/* Hub : table de roulette en acajou, tapis vert */
 .roulette-table {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: .4rem;
-  background: radial-gradient(ellipse at center, #2a8a65 0%, var(--felt) 55%, var(--felt-dark) 100%);
-  border: 6px solid #6b3b1f;
-  border-radius: 40%;
-  box-shadow: 0 0 0 3px var(--gold-dark), 0 10px 0 #0006;
+  background: #1f5a3f;
+  border: 8px solid #5b2f1c;
+  outline: 3px solid #14110f;
+  box-shadow: inset 0 0 0 3px #d4af37, inset 0 0 0 10px #1a4c35, 0 8px 0 rgb(20 17 15 / .5);
+  border-radius: 46% / 40%;
 }
-.roulette-lever { min-height: 40px; padding: .2rem .8rem; font-size: .85rem; z-index: 2; }
-.furniture {
-  background: url("../assets/tiles/shelf.png") 0 0 / var(--tile) var(--tile);
-  border: 3px solid #2b2433;
-  border-radius: 6px;
-}
-.furniture.mirror { background: linear-gradient(135deg, #bfeaff, #6aa9d8 60%, #e9f8ff); }
-.furniture.terminal { background: linear-gradient(180deg, #2f2a45, #1c1830); box-shadow: inset 0 0 0 3px var(--neon); }
-.furniture.recap { background: linear-gradient(180deg, #ffd166, #e0b448); }
+.roulette-lever { min-height: 40px; padding: .2rem .8rem; font-size: 1.15rem; z-index: 2; }
+.furniture { background: #6b4a33; border: 3px solid #14110f; box-shadow: inset 0 0 0 2px #8c6d1f; }
+.furniture.shelf { background: url("../assets/tiles/mi-bookshelf.png") center / 100% 100% no-repeat; border: 0; box-shadow: none; }
+.furniture.mirror { background: url("../assets/tiles/mi-mirror-gold.png") center / auto 100% no-repeat; border: 0; box-shadow: none; }
+.furniture.terminal { background: #1c1830; box-shadow: inset 0 0 0 3px #4ff0ff; }
+.furniture.recap { background: #f0d77a; }
 .furniture-button {
-  position: absolute; inset: auto 0 -1.5rem;
-  font: 700 .72rem var(--font-pixel);
-  color: #fff;
-  background: #2b2433e6;
-  border: 2px solid var(--gold-dark);
-  min-height: 0;
-  padding: .1rem;
-  height: 100%;
-  inset: 0;
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
   display: flex; align-items: flex-end; justify-content: center;
-  background-clip: padding-box;
-  background: linear-gradient(180deg, transparent 60%, #2b2433e6 60%);
+  font: 1rem var(--font-ui);
+  color: #f0d77a;
 }
+.furniture-button::after { content: ""; }
+.furniture-button { text-shadow: 0 2px 0 #14110f, 2px 0 0 #14110f, -2px 0 0 #14110f, 0 -2px 0 #14110f; }
 .room-board {
   margin: 0;
-  padding: .4rem;
+  padding: .45rem;
   list-style: none;
-  font-size: .68rem;
-  color: #1c1830;
-  background: #f7f3e8;
-  border: 4px solid #6b3b1f;
-  border-radius: 6px;
+  font: 1rem/1.05 var(--font-ui);
+  color: #14110f;
+  background: #f4ecd8;
+  border: 4px solid #5b2f1c;
+  outline: 3px solid #14110f;
+  box-shadow: inset 0 0 0 2px #d4af37;
   overflow: hidden;
 }
-.room-board li { padding: .05rem 0; border-bottom: 1px dashed #c9bfa3; }
-.room-board li.is-done { color: #1d7a45; font-weight: 700; }
+.room-board li { padding: .08rem 0; border-bottom: 1px dashed #bfb294; }
+.room-board li.is-done { color: #2f7a45; }
 .secret-door {
   min-height: 0;
   padding: 0;
   font-size: 1.4rem;
-  color: var(--gold);
-  background: linear-gradient(180deg, #3b2a6b, #1c1430);
-  border: 3px solid var(--gold);
-  border-radius: 40% 40% 4px 4px;
-  animation: glint 1.6s ease-in-out infinite;
+  color: #f0d77a;
+  background: #3b2a6b;
+  border: 3px solid #d4af37;
+  border-radius: 40% 40% 0 0;
+  animation: glint 1.6s steps(4) infinite;
 }
 .secret-door[hidden] { display: none; }
-.hub-timeline { flex: 1; min-width: 0; align-self: stretch; display: flex; align-items: center; }
+.hub-timeline { position: absolute; left: 3%; right: 3%; top: 54px; bottom: 6px; display: flex; align-items: center; }
 
 /* Salle 2046 */
 .final-gallery {
   display: flex; flex-wrap: wrap; gap: .35rem;
   align-content: flex-start;
-  margin: 0; padding: .4rem;
+  margin: 0; padding: .45rem;
   list-style: none;
-  background: #e6ecf5;
-  border: 3px solid #2b2433;
-  border-radius: 8px;
+  background: #f4ecd8;
+  border: 3px solid #14110f;
+  box-shadow: inset 0 0 0 2px #d4af37;
 }
 .final-work {
   display: grid; place-items: center;
   width: 2.3rem; height: 2.3rem;
   font-size: 1.4rem;
   background: #fff;
-  border: 2px solid #2b2433;
-  border-radius: 6px;
+  border: 3px solid #d4af37;
+  outline: 2px solid #14110f;
   filter: grayscale(1) opacity(.5);
   transition: filter .6s var(--delay, 0ms);
 }
-.room--2046.is-filled .final-work { filter: none; box-shadow: 0 0 8px var(--neon); }
+.room--2046.is-filled .final-work { filter: none; }
 .room--2046 { filter: saturate(.3); transition: filter 2s; }
 .room--2046.is-filled { filter: none; }
 .npc--pingu2046 { justify-content: flex-end; }
-.pingu-2046-sprite { background-repeat: no-repeat; filter: drop-shadow(0 0 10px var(--neon)); }
+.pingu-2046-sprite { background-repeat: no-repeat; animation: breathe .8s steps(2) infinite; }
 
-/* ---------- Pingu Panic */
+/* ==========================================================================
+   HUD diégétique : plaque de salle, mini-carte, bulle « Espace », dialogue
+   ========================================================================== */
+.room-plaque {
+  position: absolute; z-index: 40;
+  top: max(10px, env(safe-area-inset-top));
+  left: 50%; translate: -50% 0;
+  display: flex; align-items: center; gap: 12px;
+  padding: 6px 12px;
+  color: #e8dfca;
+  background: #2b2520;
+  border: 3px solid #14110f;
+  box-shadow: inset 0 0 0 2px #d4af37, inset 0 0 0 4px #8c6d1f, 0 4px 0 #14110f;
+}
+.room-plaque[hidden] { display: none; }
+.room-plaque-name { margin: 0; font: 1.35rem/1 var(--font-ui); color: #f0d77a; white-space: nowrap; }
+.gauge--room { grid-template-columns: auto auto; }
+.gauge--room meter { width: 130px; }
+
+.minimap {
+  position: absolute; z-index: 40;
+  top: max(10px, env(safe-area-inset-top));
+  right: max(10px, env(safe-area-inset-right));
+  --mm: 6px;
+  padding: 6px 8px 4px;
+  color: #e8dfca;
+  background: #2b2520;
+  border: 3px solid #14110f;
+  box-shadow: inset 0 0 0 2px #d4af37, inset 0 0 0 4px #8c6d1f, 0 4px 0 #14110f;
+}
+.minimap-title { margin: 0 0 4px; font: .45rem var(--font-pixel); color: #d4af37; }
+.minimap-plan {
+  position: relative;
+  width: calc(var(--cols) * var(--mm));
+  height: calc(var(--rows) * var(--mm));
+  background: #6f9e4f;
+  border: 2px solid #14110f;
+}
+.minimap-plaza, .minimap-room, .minimap-dot { position: absolute; }
+.minimap-plaza { left: calc(var(--x) * var(--mm)); top: calc(var(--y) * var(--mm)); width: calc(var(--w) * var(--mm)); height: calc(var(--h) * var(--mm)); background: #ddd3bb; }
+.minimap-list { margin: 0; padding: 0; list-style: none; }
+.minimap-room {
+  left: calc(var(--x) * var(--mm)); top: calc(var(--y) * var(--mm));
+  width: calc(var(--w) * var(--mm)); height: calc(var(--h) * var(--mm));
+  background: #6b6259;
+  border: 2px solid #14110f;
+}
+.minimap-room.is-open { background: var(--c); }
+.minimap-room.is-done { box-shadow: inset 0 0 0 2px #f0d77a; }
+.minimap-room.is-here { animation: here .6s steps(2) infinite; }
+@keyframes here { 50% { background: #fff; } }
+.minimap-dot {
+  left: calc(var(--px, 14) * var(--mm) - 3px); top: calc(var(--py, 14) * var(--mm) - 3px);
+  width: 6px; height: 6px;
+  background: #fff;
+  border: 1px solid #14110f;
+  animation: here .5s steps(2) infinite;
+}
+.minimap-dot[hidden] { display: none; }
+.minimap-counter { margin: 3px 0 0; font: 1.1rem/1 var(--font-ui); text-align: right; color: #f0d77a; }
+
+.interact-prompt {
+  position: absolute; z-index: 30;
+  left: 50%; bottom: 16px;
+  translate: -50% 0;
+  margin: 0;
+  padding: 6px 12px;
+  font: 1.25rem/1 var(--font-ui);
+  color: #f0d77a;
+  background: #2b2520;
+  border: 3px solid #14110f;
+  box-shadow: inset 0 0 0 2px #8c6d1f;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.game:has(.dialogue:not([hidden])) .interact-prompt { display: none; }
+
+/* Boîte de dialogue RPG : déploiement, machine à écrire, ▼ clignotant */
+.dialogue {
+  position: absolute; z-index: 50;
+  left: 50%; bottom: max(14px, env(safe-area-inset-bottom));
+  width: min(860px, calc(100% - 24px));
+  translate: -50% 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: 14px;
+  padding: 14px 18px 16px;
+  color: #14110f;
+  background: #f1e8d2;
+  border: 4px solid #14110f;
+  box-shadow: inset 0 0 0 3px #d4af37, inset 0 0 0 6px #8c6d1f, 0 6px 0 rgb(20 17 15 / .6);
+  transform-origin: 50% 100%;
+  cursor: pointer;
+}
+.dialogue[hidden] { display: none; }
+.dialogue.is-open { animation: unfold-box .22s cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes unfold-box { from { transform: scaleY(.05); } }
+.dialogue-portrait-frame {
+  width: 76px; height: 76px;
+  display: grid; place-items: center;
+  background: #e4d8bb;
+  border: 3px solid #14110f;
+  box-shadow: inset 0 0 0 2px #d4af37;
+}
+.dialogue-portrait { width: 64px; height: 64px; object-fit: contain; image-rendering: pixelated; }
+.dialogue-portrait.is-strip { width: 32px; object-fit: cover; object-position: 0 0; }
+.dialogue-speaker { margin: 2px 0 8px; font: .58rem/1.3 var(--font-pixel); color: #8b1e24; }
+.dialogue-text { margin: 0; min-height: 2.4em; font: 1.6rem/1.1 var(--font-ui); }
+.dialogue-next {
+  position: absolute; right: 12px; bottom: 6px;
+  min-height: 0; padding: 0 4px;
+  font: .75rem var(--font-pixel);
+  color: #8b1e24;
+  background: none; border: 0; box-shadow: none;
+  visibility: hidden;
+}
+.dialogue-next:hover { background: none !important; }
+.dialogue.is-ready .dialogue-next { visibility: visible; animation: blink .6s steps(2) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+:root[data-contrast="high"] .dialogue { background: #000; color: #fff; border-color: #ffe600; }
+:root[data-contrast="high"] .dialogue-speaker { color: #ffe600; }
+
+/* Transition iris (fermeture en cercle centrée sur Tux) */
+.iris { position: fixed; inset: 0; z-index: 90; pointer-events: none; display: none; }
+.iris.is-active {
+  display: block;
+  background: radial-gradient(circle at var(--iris-x, 50%) var(--iris-y, 50%), transparent var(--iris-r, 200vmax), #14110f calc(var(--iris-r, 200vmax) + 1px));
+}
+.iris.is-fade { background: #14110f; animation: fade .12s steps(3); }
+@keyframes fade { from { opacity: 0; } }
+
+/* Poussière dans les faisceaux des verrières (salles seulement) */
+.ambient { position: absolute; inset: 0; pointer-events: none; z-index: 5; overflow: hidden; display: none; }
+.game:is([data-scene="room"], [data-scene="hub"], [data-scene="final"]) .ambient { display: block; }
+.mote {
+  position: absolute; left: var(--x); bottom: -8px;
+  width: 3px; height: 3px;
+  background: #fff4c8;
+  opacity: .55;
+  animation: mote var(--d) linear calc(var(--i) * -.9s) infinite;
+}
+@keyframes mote { to { translate: 40px -110vh; } }
+:root[data-motion="reduced"] .ambient { display: none !important; }
+
+/* ---------- Commandes tactiles (posées sur le jeu) */
+.touch-pad { display: none; }
+:root[data-touch="on"] .touch-pad {
+  position: absolute; z-index: 45;
+  left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom));
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  pointer-events: none;
+}
+:root[data-touch="on"] .touch-pad > * { pointer-events: auto; }
+.dpad { display: grid; grid-template: repeat(3, 50px) / repeat(3, 50px); gap: 2px; }
+.dpad button { padding: 0; font-size: 1.1rem; touch-action: none; opacity: .92; }
+.dpad-up { grid-area: 1 / 2; }
+.dpad-left { grid-area: 2 / 1; }
+.dpad-right { grid-area: 2 / 3; }
+.dpad-down { grid-area: 3 / 2; }
+.action-button { width: 72px; height: 72px; font: 1.1rem var(--font-pixel); background: #8b1e24; color: #fff; }
+:root[data-touch="on"] .dialogue { bottom: 172px; }
+:root[data-touch="on"] .interact-prompt { bottom: 172px; }
+
+/* ---------- Tux Panic */
 .panic-hud {
-  position: absolute; top: .5rem; left: .5rem; right: .5rem;
+  position: absolute; top: 74px; left: 50%; translate: -50% 0;
   display: flex; gap: 1rem; align-items: center;
   padding: .3rem .8rem;
-  background: #000c;
-  border: 2px solid var(--gold);
-  border-radius: 10px;
-  z-index: 20;
+  font: 1.3rem var(--font-ui);
+  color: #f0d77a;
+  background: #2b2520;
+  border: 3px solid #14110f;
+  box-shadow: inset 0 0 0 2px #d4af37;
+  z-index: 60;
 }
 .panic-hud p { margin: 0; }
-.panic-hud button { margin-left: auto; min-height: 36px; padding: .1rem .7rem; }
+.panic-hud button { min-height: 36px; padding: .1rem .7rem; }
 .panic-token {
   position: absolute;
   width: 30px; height: 30px;
   background: url("../assets/tiles/token-memory.png") center / contain no-repeat;
-  animation: glint 1s ease-in-out infinite;
+  animation: glint 1s steps(4) infinite;
   z-index: 3000;
 }
 .panic-stars { position: absolute; left: 0; top: 0; z-index: 6000; background-repeat: no-repeat; }
 
 @media (max-width: 720px) {
-  .viewport { height: 52vh; }
-  .dialogue { grid-template-columns: auto 1fr; }
-  .dialogue-advice { grid-column: 1 / -1; }
-  .dialogue-portrait { width: 48px; height: 48px; }
+  .minimap { --mm: 3.6px; padding: 4px 5px 3px; }
+  .minimap-title { display: none; }
+  .minimap-counter { font-size: .95rem; }
+  .room-plaque { top: auto; bottom: 14px; translate: -50% 0; padding: 4px 8px; gap: 6px; }
+  .game:has(.dialogue:not([hidden])) .room-plaque { display: none; }
+  .room-plaque-name { font-size: 1.05rem; }
+  .gauge--room meter { width: 70px; }
+  .dialogue { gap: 8px; padding: 10px 12px 14px; grid-template-columns: auto 1fr; }
+  .dialogue-portrait-frame { width: 52px; height: 52px; }
+  .dialogue-portrait { width: 44px; height: 44px; }
+  .dialogue-text { font-size: 1.3rem; }
+  .interact-prompt { font-size: 1.05rem; bottom: 60px; }
 }

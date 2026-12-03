@@ -1,7 +1,7 @@
-// « Pingu Panic » : mini-jeu facultatif de 30 secondes, débloqué par les trois jetons Pingu.
+// « Tux Panic » : mini-jeu facultatif de 30 secondes, débloqué par les trois jetons Tux.
 // Il se joue dans le village : les éléments HTML de la page sont détournés une seconde fois.
 //   - les titres <h2> des maisons s'envolent et deviennent des obstacles mobiles ;
-//   - les chemins (<div class="path">) deviennent des plaques de glace où Pingu file plus vite ;
+//   - les chemins (<div class="path">) deviennent des plaques de glace où Tux file plus vite ;
 //   - maisons, arbres et haies restent des murs ; des <span> jetons de mémoire apparaissent à ramasser.
 import { h } from '../ui/dom.js';
 import { worldRect, overlaps } from '../game/collisions.js';
@@ -18,11 +18,11 @@ export function createPinguPanic({ engine, state, atlas, imageUrl, dialog, viewp
 
   function intro() {
     content.replaceChildren(
-      h('h2', { id: 'panic-title' }, 'Pingu Panic !'),
-      h('p', {}, 'Le prompt de l\'obscure IA a semé la pagaille : les enseignes des maisons s\'envolent ! Pendant 30 secondes, fais rouler Pingu pour ramasser un maximum de jetons de mémoire.'),
+      h('h2', { id: 'panic-title' }, 'Tux Panic !'),
+      h('p', {}, 'Le prompt de l\'obscure IA a semé la pagaille : les enseignes des maisons s\'envolent ! Pendant 30 secondes, fais rouler Tux pour ramasser un maximum de jetons de mémoire.'),
       h('ul', {},
-        h('li', {}, 'Évite les enseignes volantes (−1 point et Pingu est sonné).'),
-        h('li', {}, 'Les chemins sont gelés : Pingu y glisse plus vite.'),
+        h('li', {}, 'Évite les enseignes volantes (−1 point et Tux est sonné).'),
+        h('li', {}, 'Les chemins sont gelés : Tux y glisse plus vite.'),
         h('li', {}, 'Facultatif : ce mini-jeu ne bloque jamais la visite.')),
       h('p', {}, `Meilleur score : ${state.data.panicBest}`),
       h('div', { class: 'modal-actions' },
@@ -55,7 +55,7 @@ export function createPinguPanic({ engine, state, atlas, imageUrl, dialog, viewp
     engine.moveAnim = 'roll';
     for (let i = 0; i < TOKENS; i += 1) spawnToken();
     engine.addEventListener('tick', onTick);
-    announce('Pingu Panic commence : 30 secondes.');
+    announce('Tux Panic commence : 30 secondes.');
     viewport.focus();
   }
 
@@ -111,7 +111,7 @@ export function createPinguPanic({ engine, state, atlas, imageUrl, dialog, viewp
     }
     run.stun -= dt;
 
-    // Plaques de glace : Pingu glisse plus vite sur les chemins
+    // Plaques de glace : Tux glisse plus vite sur les chemins
     engine.speedFactor = run.ice.some((r) => overlaps(body, r)) ? 2.1 : 1.4;
 
     // Jetons de mémoire
@@ -159,9 +159,9 @@ export function createPinguPanic({ engine, state, atlas, imageUrl, dialog, viewp
     }
     engine.playOnce('accordion', { duration: 2000 });
     content.replaceChildren(
-      h('h2', { id: 'panic-title' }, 'Fin de Pingu Panic !'),
+      h('h2', { id: 'panic-title' }, 'Fin de Tux Panic !'),
       h('p', { class: 'panic-score' }, `${score} jeton(s) de mémoire ramassé(s).`),
-      h('p', {}, best ? 'Nouveau record ! Pingu fait la fête.' : `Record à battre : ${state.data.panicBest}.`),
+      h('p', {}, best ? 'Nouveau record ! Tux fait la fête.' : `Record à battre : ${state.data.panicBest}.`),
       h('p', { class: 'muted' }, 'Ces jetons de jeu ne comptent pas dans ta progression : le musée récompense l\'apprentissage.'),
       h('div', { class: 'modal-actions' },
         h('button', { type: 'button', class: 'button-casino', autofocus: true, onclick: () => { dialog.close(); start(); } }, 'Rejouer'),

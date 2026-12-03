@@ -36,15 +36,17 @@ export function buildRoom({ content, state, roomId, handlers }) {
   });
 
   const exhibition = roomId === 'ephemere' ? currentExhibition(content, state) : null;
+  // Mur à boiseries : cartouche doré du titre, cartel mural (lu dans la boîte de dialogue), tableaux accrochés
   el.append(h('div', { class: 'room-wall', 'data-solid': true, style: tilePos(0, 0, ROOM_SIZE.cols, 2.4) },
     h('h2', { class: 'room-title' }, exhibition ? `${room.name} · ${exhibition.banner}` : room.name),
     h('div', { class: 'room-panel', 'data-solid': true },
-      h('p', { class: 'room-intro' }, state.prefs.falc ? room.falc : room.description),
+      h('p', { class: 'room-intro visually-hidden' }, state.prefs.falc ? room.falc : room.description),
       h('button', {
-        type: 'button', class: 'panel-button', 'data-interact': true, 'data-prompt': 'Lire le panneau',
-        'aria-label': `Lire le panneau de la salle : ${room.theme}`,
+        type: 'button', class: 'panel-button', 'data-interact': true, 'data-prompt': 'Lire le cartel de la salle', 'data-bubble': '?',
+        'aria-label': `Lire le cartel de la salle : ${room.theme}`,
         onclick: (e) => handlers.onPanel(room, e.currentTarget),
-      }))));
+      }, h('span', { 'aria-hidden': 'true' }, 'Cartel')))));
+  el.append(...museumDecor(roomId, room));
 
   // Rayonnage d'objectifs
   el.append(h('ul', {
@@ -63,16 +65,69 @@ export function buildRoom({ content, state, roomId, handlers }) {
   if (room.special === 'lever') el.append(...leverStoreroom(state, handlers));
   if (room.special === 'codeDoor') el.append(...codeDoor(state, handlers));
 
-  el.append(h('button', {
-    type: 'button', class: 'exit-door', 'data-interact': true, 'data-prompt': 'Sortir dans le village',
-    'aria-label': 'Sortir de la salle et revenir au village', style: tilePos(8.25, 11.2, 1.5, 0.8),
-    onclick: () => handlers.onExit(roomId),
-  }, 'Sortie'));
+  el.append(exitDoor((btn) => handlers.onExit(roomId, btn)));
 
   return {
     id: roomId, el, width: ROOM_SIZE.cols * TILE, height: ROOM_SIZE.rows * TILE,
     spawn: { x: 9 * TILE, y: 10.9 * TILE },
   };
+}
+
+/** Porte de sortie à deux battants (s'ouvre avant la transition). */
+export function exitDoor(onExit, label = 'Sortir de la salle et revenir au village') {
+  return h('button', {
+    type: 'button', class: 'exit-door', 'data-interact': true, 'data-prompt': 'Sortir dans le village', 'data-bubble': '▼',
+    'aria-label': label, style: tilePos(8.25, 11.15, 1.5, 0.85),
+    onclick: (e) => onExit(e.currentTarget),
+  }, h('span', { class: 'door-leaf door-leaf--left', 'aria-hidden': 'true' }), h('span', { class: 'door-leaf door-leaf--right', 'aria-hidden': 'true' }),
+  h('span', { class: 'exit-sign' }, 'Sortie'));
+}
+
+// ---------------------------------------------------------------- décor du musée (pack Modern Interiors, LimeZu)
+// Taille d'origine des images (px) : affichées ×3 comme le reste du pixel art.
+const PROPS = {
+  'mi-painting-sunset': [28, 13], 'mi-painting-sea': [28, 13], 'mi-painting-forest': [21, 13], 'mi-worldmap': [34, 22],
+  'mi-portrait-3': [16, 15], 'mi-portrait-4': [13, 11], 'mi-portrait-5': [13, 11], 'mi-portrait-6': [13, 11],
+  'mi-mirror-gold': [12, 16], 'mi-bench-velvet': [33, 26], 'mi-rug-royal': [60, 40], 'mi-plant-palm': [23, 31],
+  'mi-plant-tree': [18, 31], 'mi-globe': [13, 21], 'mi-bookshelf': [32, 38], 'mi-curtains': [40, 29],
+  'mi-vase-1': [15, 16], 'mi-vase-2': [15, 16], 'mi-vase-3': [15, 16], 'mi-vase-4': [15, 16], 'mi-vase-5': [15, 16], 'mi-vase-6': [15, 16],
+};
+const WALL_ART = {
+  terre: ['mi-painting-forest', 'mi-portrait-4', 'mi-portrait-5', 'mi-painting-sea'],
+  humains: ['mi-portrait-5', 'mi-painting-sunset', 'mi-mirror-gold', 'mi-portrait-6'],
+  connexions: ['mi-worldmap', 'mi-portrait-3', 'mi-portrait-4', 'mi-painting-sea'],
+  atelier: ['mi-painting-sunset', 'mi-portrait-6', 'mi-portrait-3', 'mi-painting-forest'],
+  hasards: ['mi-painting-sea', 'mi-mirror-gold', 'mi-portrait-5', 'mi-painting-sunset'],
+  ephemere: ['mi-painting-forest', 'mi-portrait-4', 'mi-portrait-6', 'mi-worldmap'],
+};
+const FLOOR_PROP = { connexions: 'mi-globe', atelier: 'mi-plant-tree', humains: 'mi-plant-palm', terre: 'mi-plant-tree', ephemere: 'mi-plant-palm' };
+
+/** Un meuble ou un tableau : décor HTML (aria-hidden), solide ou non, positionné en tuiles. */
+export function prop(name, x, y, { solid = false, hitbox = null, cls = '' } = {}) {
+  const [pw, ph] = PROPS[name];
+  return h('div', {
+    class: `prop ${cls}`, 'aria-hidden': 'true', 'data-solid': solid || null, 'data-hitbox': hitbox,
+    style: { ...tilePos(x, y, pw / 16, ph / 16), 'background-image': `url("assets/tiles/${name}.png")`, 'z-index': Math.round((y + ph / 16) * TILE) },
+  });
+}
+
+function museumDecor(roomId, room) {
+  const out = [];
+  const art = WALL_ART[roomId] ?? [];
+  [1, 3.4, 12.9, 15.2].forEach((x, i) => {
+    const name = art[i];
+    if (!name) return;
+    const [pw, ph] = PROPS[name];
+    out.push(prop(name, x + (2 - pw / 16) / 2, 1.15 - ph / 32, { cls: 'prop--wall' }));
+  });
+  out.push(h('div', { class: 'skylight', 'aria-hidden': 'true', style: tilePos(5, 2.4, 8, 9) }));
+  out.push(prop('mi-rug-royal', 6.6, 9.45, { cls: 'prop--floor' }));
+  out.push(prop('mi-bench-velvet', 0.6, 9.6, { solid: true, hitbox: '0.35 0 0 0' }));
+  out.push(h('div', { class: 'pedestal-vase', 'aria-hidden': 'true', 'data-solid': true, 'data-hitbox': '0.45 0 0 0',
+    style: { ...tilePos(16.95, 2.7, 0.95, 1.6), 'z-index': Math.round(4.3 * TILE) } },
+  h('span', { style: { 'background-image': `url("assets/tiles/mi-vase-${(room.name.length % 6) + 1}.png")` } })));
+  if (!room.special && FLOOR_PROP[roomId]) out.push(prop(FLOOR_PROP[roomId], 16.7, 9.4, { solid: true, hitbox: '0.6 0.1 0 0.1' }));
+  return out;
 }
 
 function workCard(work, state, x, y, handlers) {
@@ -87,26 +142,30 @@ function workCard(work, state, x, y, handlers) {
     'data-hitbox': '0.45 0.05 0 0.05',
     style: { ...tilePos(x, y, 2, 2.6), 'z-index': Math.round((y + 2.6) * TILE) },
   },
-  h('div', { class: 'work-art', role: 'img', 'aria-label': restored ? work.alt : 'Image effacée' }, work.icon),
+  h('div', { class: 'work-frame' },
+    h('div', { class: 'work-art', role: 'img', 'aria-label': restored ? work.alt : 'Image effacée' }, work.icon)),
   h('h3', { class: 'work-label', 'aria-hidden': restored ? null : 'true' }, restored ? work.title : maskTitle(work.title)),
+  h('span', { class: 'rope', 'aria-hidden': 'true' }, h('span')),
   h('p', { class: 'work-year', 'aria-hidden': restored ? null : 'true' }, restored ? String(work.year) : `20${String(work.year).slice(2, 3)}_`),
   h('button', {
     type: 'button', class: 'work-button', 'data-interact': true,
     'data-prompt': restored ? `Relire : ${work.title}` : 'Restaurer ce souvenir',
+    'data-bubble': restored ? '👁' : '?',
     'aria-label': label,
     onclick: (e) => handlers.onWork(work, e.currentTarget),
   }));
 }
 
 function npcFigure(npc, handlers) {
+  // Sprite animé (6 images de respiration, regard vers le visiteur) : personnages du pack Modern Interiors
   return h('figure', {
-    class: 'npc', 'data-npc': npc.id, 'data-solid': true, 'data-hitbox': '0.5 0.1 0 0.1',
-    style: { ...tilePos(npc.x, npc.y, 1, 1.5), 'z-index': Math.round((npc.y + 1.5) * TILE) },
+    class: 'npc', 'data-npc': npc.id, 'data-solid': true, 'data-hitbox': '0.62 0.12 0 0.12',
+    style: { ...tilePos(npc.x, npc.y - 0.5, 1, 2), 'z-index': Math.round((npc.y + 1.5) * TILE) },
   },
-  h('img', { src: `assets/tiles/${npc.sprite}.png`, alt: '' }),
+  h('span', { class: 'npc-sprite', style: { 'background-image': `url("assets/tiles/${npc.sprite}.png")` } }),
   h('figcaption', { class: 'npc-name' }, npc.name.split(',')[0]),
   h('button', {
-    type: 'button', class: 'npc-button', 'data-interact': true, 'data-prompt': `Parler à ${npc.name.split(',')[0]}`,
+    type: 'button', class: 'npc-button', 'data-interact': true, 'data-prompt': `Parler à ${npc.name.split(',')[0]}`, 'data-bubble': '…',
     'aria-label': `Parler à ${npc.name}`,
     onclick: (e) => handlers.onNpc(npc, e.currentTarget),
   }));
@@ -138,7 +197,7 @@ function codeDoor(state, handlers) {
   const closet = h('div', { class: `closet${open ? ' is-open' : ''}`, style: tilePos(14.2, 9.2, 3.4, 2) },
     open && !found ? h('button', {
       type: 'button', class: 'secret-token secret-token--closet', 'data-interact': true, 'data-pingu-token': 'hasards',
-      'data-prompt': 'Ramasser le jeton Pingu', 'aria-label': 'Jeton Pingu caché dans le placard',
+      'data-prompt': 'Ramasser le jeton Tux', 'aria-label': 'Jeton Tux caché dans le placard',
       onclick: (e) => handlers.onSecret('hasards', e.currentTarget),
     }) : null);
   const form = h('form', {

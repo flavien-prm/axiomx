@@ -565,4 +565,7 @@ if __name__ == "__main__":
     houses()
     interiors()
     npcs()
+    # Habillage « musée parisien » de ChronoMuseum : remplace l'extérieur, ajoute boiserie et meubles d'intérieur.
+    import museum_art
+    museum_art.main()
     print("pixel art généré dans", OUT)

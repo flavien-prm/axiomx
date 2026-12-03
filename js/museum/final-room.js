@@ -2,7 +2,7 @@
 // Grise à l'entrée, elle se remplit des œuvres restaurées, qui reprennent leurs couleurs une à une.
 import { h, tilePos } from '../ui/dom.js';
 import { TILE } from '../game/village.js';
-import { ROOM_SIZE } from '../game/rooms.js';
+import { ROOM_SIZE, exitDoor } from '../game/rooms.js';
 import { renderTimeline } from './timeline.js';
 import { paintFrame } from '../game/sprite.js';
 
@@ -50,9 +50,9 @@ export function buildFinalRoom({ content, state, atlas, imageUrl, handlers }) {
   el.append(h('figure', {
     class: 'npc npc--pingu2046', 'data-solid': true, 'data-hitbox': '0.6 0.1 0 0.1',
     style: { ...tilePos(8.3, 6, 1.5, 2.2), 'z-index': Math.round(8.2 * TILE) },
-  }, pingu, h('figcaption', { class: 'npc-name' }, 'Pingu de 2046'), h('button', {
-    type: 'button', class: 'npc-button', 'data-interact': true, 'data-prompt': 'Écouter le Pingu de 2046',
-    'aria-label': 'Écouter le message du Pingu de 2046', onclick: (e) => handlers.onPingu2046(e.currentTarget),
+  }, pingu, h('figcaption', { class: 'npc-name' }, 'Tux de 2046'), h('button', {
+    type: 'button', class: 'npc-button', 'data-interact': true, 'data-prompt': 'Écouter le Tux de 2046',
+    'aria-label': 'Écouter le message du Tux de 2046', onclick: (e) => handlers.onPingu2046(e.currentTarget),
   })));
 
   el.append(h('div', { class: 'furniture terminal', 'data-solid': true, style: tilePos(2, 8.4, 2.4, 1.6) },
@@ -66,12 +66,9 @@ export function buildFinalRoom({ content, state, atlas, imageUrl, handlers }) {
       onclick: (e) => handlers.onRecap(e.currentTarget),
     }, 'Récapitulatif')));
 
-  el.append(h('button', {
-    type: 'button', class: 'exit-door', 'data-interact': true, 'data-prompt': 'Sortir dans le village',
-    'aria-label': 'Sortir de la salle 2046', style: tilePos(8.25, 11.2, 1.5, 0.8), onclick: () => handlers.onExit('2046'),
-  }, 'Sortie'));
+  el.append(exitDoor((btn) => handlers.onExit('2046', btn), 'Sortir de la salle 2046'));
 
-  // La salle se colore après l'entrée de Pingu
+  // La salle se colore après l'entrée de Tux
   requestAnimationFrame(() => setTimeout(() => el.classList.add('is-filled'), 300));
 
   return { id: '2046', el, width: ROOM_SIZE.cols * TILE, height: ROOM_SIZE.rows * TILE, spawn: { x: 9 * TILE, y: 10.9 * TILE } };

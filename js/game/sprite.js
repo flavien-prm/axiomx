@@ -1,4 +1,4 @@
-// Animation de Pingu à partir de l'atlas JSON de la planche fournie (assets/pingu-atlas.json).
+// Animation de Tux à partir de l'atlas JSON de la planche fournie (assets/tux-atlas.json).
 // Le sprite est un simple élément HTML dont on déplace l'image de fond : pas de canvas.
 
 export class SpriteAnimator {
@@ -35,7 +35,7 @@ export class SpriteAnimator {
     const anim = this.atlas.animations[this.anim];
     if (!anim || anim.frames.length < 2) return;
     this.elapsed += dt;
-    // En mode « animations réduites », on ralentit les cycles sans les supprimer (Pingu reste lisible).
+    // En mode « animations réduites », on ralentit les cycles sans les supprimer (Tux reste lisible).
     const step = 1 / (anim.fps * (reduced ? 0.5 : 1));
     if (this.elapsed < step) return;
     this.elapsed %= step;

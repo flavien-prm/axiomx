@@ -38,5 +38,7 @@ export const sound = {
   flip: () => blip(520, 0.08, 'sine', 0.05),
   wrong: () => blip(180, 0.15, 'sawtooth', 0.03),
   bump: () => blip(90, 0.1, 'square', 0.03),
+  blip: () => blip(660, 0.02, 'square', 0.012),
+  door: () => { blip(220, 0.12, 'triangle', 0.04); blip(330, 0.1, 'triangle', 0.03, 0.1); },
   jackpot: () => [523, 659, 784, 1046].forEach((f, i) => blip(f, 0.18, 'triangle', 0.05, i * 0.12)),
 };

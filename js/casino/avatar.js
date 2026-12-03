@@ -1,4 +1,4 @@
-// Cadres d'avatar thématisés autour du portrait de Pingu (image de la planche fournie, non modifiée).
+// Cadres d'avatar thématisés autour du portrait de Tux (image de la planche fournie, non modifiée).
 import { h } from '../ui/dom.js';
 import { paintFrame } from '../game/sprite.js';
 
@@ -8,7 +8,7 @@ export function createAvatar({ content, state, atlas, imageUrl, dialog }) {
   function portrait(frameId, size = 1) {
     const frame = h('span', { class: `avatar-frame frame--${frameId}` });
     const sprite = h('span', { class: 'avatar-sprite', 'aria-hidden': 'true' });
-    paintFrame(sprite, atlas, imageUrl, 'front', 0, size);
+    paintFrame(sprite, atlas, imageUrl, 'portrait', 0, size);
     frame.append(sprite);
     return frame;
   }
@@ -16,7 +16,7 @@ export function createAvatar({ content, state, atlas, imageUrl, dialog }) {
   function renderHud() {
     for (const slot of document.querySelectorAll('[data-avatar]')) {
       const f = content.rewards.frames.find((x) => x.id === state.data.frame);
-      slot.replaceChildren(portrait(state.data.frame, 0.62));
+      slot.replaceChildren(portrait(state.data.frame, 0.2));
       slot.title = `Cadre : ${f?.name ?? ''}`;
     }
   }
@@ -37,7 +37,7 @@ export function createAvatar({ content, state, atlas, imageUrl, dialog }) {
             renderList();
           },
         },
-        portrait(f.id, 0.62),
+        portrait(f.id, 0.3),
         h('span', { class: 'frame-name' }, f.name),
         h('span', { class: 'frame-how' }, owned ? (selected ? 'Porté' : 'Débloqué') : `🔒 ${how}`),
         h('span', { class: 'visually-hidden' }, f.alt)));

@@ -2,72 +2,87 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Le Casino du Futur – Musée des réussites de l'Humanité</title>
-  <meta name="description" content="Nuit de l'Info 2026 : un musée des réussites de l'Humanité (2026 → 2046) à explorer avec Pingu, une roulette de progression guidée par un Croupier-IA, et une visite libre accessible à toutes et tous.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ChronoMuseum – Musée des réussites de l'Humanité</title>
+  <meta name="description" content="ChronoMuseum, Nuit de l'Info 2026 : un musée des réussites de l'Humanité (2026 → 2046) à explorer avec Tux, une roulette de progression guidée par un Croupier-IA, et une visite libre accessible à toutes et tous.">
+  <meta name="theme-color" content="#14110f">
   <!-- Guide IA : laisser vide pour le moteur local. Mettre l'URL d'un proxy serveur (jamais de clé ici) pour brancher une API. -->
   <meta name="guide-endpoint" content="">
   <link rel="icon" href="assets/tiles/token-memory.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Press+Start+2P&family=VT323&display=swap">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/world.css">
   <link rel="stylesheet" href="css/casino.css">
   <script type="module" src="js/main.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Aller au contenu</a>
+  <a class="skip-link" href="#viewport">Aller au jeu</a>
   <a class="skip-link" href="#free-tour" data-action="free-tour">Aller à la visite libre (sans jeu)</a>
 
-  <header class="hud" id="hud">
-    <div class="hud-title">
-      <img class="hud-logo" src="assets/tiles/token-memory.png" alt="" width="32" height="32">
-      <h1>Le Casino du Futur <span class="hud-subtitle">Musée des réussites de l'Humanité · 2026 → 2046</span></h1>
-    </div>
-
-    <div class="hud-stats">
-      <button class="avatar-button" type="button" data-action="avatar" aria-label="Choisir le cadre d'avatar de Pingu">
-        <span class="avatar" data-avatar></span>
-      </button>
-      <p class="chip-count" title="Jetons de mémoire : gagnés en restaurant des œuvres, sans aucune valeur réelle">
-        <img src="assets/tiles/token-memory.png" alt="" width="24" height="24">
-        <span><strong data-tokens>0</strong> <span class="label-long">jetons de mémoire</span></span>
-      </p>
-      <div class="gauge gauge--memory">
-        <label for="memory-meter">Mémoire du musée</label>
-        <meter id="memory-meter" min="0" max="100" value="0" data-memory-meter></meter>
-        <span class="gauge-value" data-memory-value>0 %</span>
-      </div>
-    </div>
-
-    <nav class="hud-actions" aria-label="Actions du musée">
-      <button type="button" data-action="toggle-mode" aria-pressed="false">Visite libre</button>
-      <button type="button" data-action="album">Album</button>
-      <button type="button" data-action="timeline">Frise</button>
-      <button type="button" data-action="settings">Accessibilité</button>
-      <button type="button" data-action="reset" class="button-quiet">Recommencer</button>
-    </nav>
-  </header>
-
   <main id="main">
-    <!-- Le jeu : le village et ses salles sont de vrais éléments HTML (article, ul, p, button, form…) -->
-    <section id="game" class="game" aria-labelledby="game-title">
-      <h2 id="game-title" class="visually-hidden">Le village du musée, avec Pingu</h2>
+    <h1 class="visually-hidden">ChronoMuseum – Musée des réussites de l'Humanité, 2026 → 2046</h1>
 
-      <div class="room-bar" data-room-bar hidden>
-        <p class="room-bar-name" data-room-name></p>
+    <!-- Le jeu occupe tout l'écran. Le village et ses salles sont de vrais éléments HTML (article, ul, p, button, form…) -->
+    <section id="game" class="game" aria-labelledby="game-title">
+      <h2 id="game-title" class="visually-hidden">Le musée, avec Tux</h2>
+
+      <div class="viewport" id="viewport" tabindex="0" aria-describedby="controls-help" aria-label="Zone de jeu : Tux dans le musée. Flèches pour se déplacer, Espace pour interagir.">
+        <div class="world" id="world"></div>
+        <div class="ambient" aria-hidden="true"></div>
+      </div>
+
+      <!-- HUD diégétique : plaques dorées posées sur le jeu -->
+      <div class="hud hud--left">
+        <button type="button" class="menu-toggle" data-action="menu" aria-haspopup="dialog" aria-controls="menu-dialog" aria-label="Ouvrir le menu du musée">
+          <span class="menu-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+        <div class="plaque plaque--stats">
+          <p class="plaque-title" aria-hidden="true">ChronoMuseum</p>
+          <div class="stats-row">
+            <button class="avatar-button" type="button" data-action="avatar" aria-label="Choisir le cadre d'avatar de Tux">
+              <span class="avatar" data-avatar></span>
+            </button>
+            <p class="chip-count" title="Jetons de mémoire : gagnés en restaurant des œuvres, sans aucune valeur réelle">
+              <img src="assets/tiles/token-memory.png" alt="" width="24" height="24">
+              <strong data-tokens>0</strong><span class="visually-hidden"> jetons de mémoire</span>
+            </p>
+            <div class="gauge gauge--memory">
+              <label for="memory-meter">Mémoire</label>
+              <meter id="memory-meter" min="0" max="100" value="0" data-memory-meter></meter>
+              <span class="gauge-value" data-memory-value>0 %</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="room-plaque" data-room-bar hidden>
+        <p class="room-plaque-name" data-room-name></p>
         <div class="gauge gauge--room">
-          <label for="room-meter">Découverte de la salle <span class="gauge-rule">(salle terminée à 80 %)</span></label>
+          <label for="room-meter" class="visually-hidden">Découverte de la salle (salle terminée à 80 %)</label>
           <div class="gauge-track">
             <meter id="room-meter" min="0" max="100" low="79" optimum="100" value="0" data-room-meter></meter>
-            <span class="gauge-mark" aria-hidden="true">80 %</span>
+            <span class="gauge-mark" aria-hidden="true"></span>
           </div>
           <span class="gauge-value" data-room-value>0 %</span>
         </div>
       </div>
 
-      <div class="viewport" id="viewport" tabindex="0" aria-describedby="controls-help" aria-label="Zone de jeu : Pingu dans le musée. Utilise les flèches pour te déplacer.">
-        <div class="world" id="world"></div>
-        <p class="interact-prompt" data-interact-prompt aria-hidden="true" hidden></p>
-      </div>
+      <nav class="minimap" aria-label="Plan du musée" data-minimap></nav>
+
+      <p class="interact-prompt" data-interact-prompt aria-hidden="true" hidden></p>
+
+      <!-- Boîte de dialogue RPG : texte tapé à la machine (aria-hidden), texte complet annoncé par la zone aria-live -->
+      <section class="dialogue" data-dialogue-box aria-label="Dialogues" hidden>
+        <div class="dialogue-portrait-frame"><img class="dialogue-portrait" data-speaker-img src="assets/tiles/croupier.png" alt="" width="72" height="72"></div>
+        <div class="dialogue-body">
+          <p class="dialogue-speaker" data-speaker>Le Croupier-guide du futur</p>
+          <p class="dialogue-text" data-dialogue-typed aria-hidden="true"></p>
+          <p class="visually-hidden" data-dialogue aria-live="polite"></p>
+        </div>
+        <button type="button" class="dialogue-next" data-dialogue-next aria-label="Suite du dialogue">▼</button>
+      </section>
 
       <div class="touch-pad" data-touch-pad aria-label="Commandes tactiles">
         <div class="dpad">
@@ -79,29 +94,24 @@
         <button type="button" class="action-button" data-touch-action aria-label="Interagir">A</button>
       </div>
 
-      <section class="dialogue" aria-label="Dialogues">
-        <img class="dialogue-portrait" data-speaker-img src="assets/tiles/croupier.png" alt="" width="72" height="72">
-        <div class="dialogue-body">
-          <p class="dialogue-speaker" data-speaker>Le Croupier-guide du futur</p>
-          <p class="dialogue-text" data-dialogue aria-live="polite"></p>
-        </div>
-        <button type="button" class="dialogue-advice" data-action="advice">Conseil du Croupier</button>
-      </section>
-
-      <p id="controls-help" class="controls-help">
-        Déplacer Pingu : flèches, ZQSD ou WASD (Maj pour glisser). Interagir : Espace ou Entrée près d'une porte, d'une carte ou d'un personnage.
-        Chaque élément interactif est aussi un bouton atteignable avec Tab.
+      <p id="controls-help" class="visually-hidden">
+        Déplacer Tux : flèches, ZQSD ou WASD (Maj pour courir), ou cliquer sur le sol. Interagir : Espace ou Entrée près d'une porte, d'une œuvre ou d'un personnage, ou cliquer dessus.
+        Chaque élément interactif est aussi un bouton atteignable avec Tab. Menu : bouton en haut à gauche, ou touche M.
       </p>
+
+      <div class="iris" data-iris aria-hidden="true"></div>
     </section>
 
-    <!-- Visite libre : tout le musée sans jouer -->
+    <!-- Visite libre : tout le musée sans jouer (catalogue plein écran) -->
     <section id="free-tour" class="free-tour" aria-labelledby="free-tour-title" hidden tabindex="-1">
-      <h2 id="free-tour-title">Visite libre</h2>
-      <p class="free-tour-intro">Parcours toutes les salles et lis tous les cartels, sans déplacer Pingu. Les œuvres non restaurées en jeu sont aussi consultables ici.</p>
-      <div class="free-tour-toolbar">
-        <button type="button" data-action="surprise" class="button-casino">🎲 Visite surprise</button>
-        <button type="button" data-action="toggle-mode">Revenir au jeu</button>
-      </div>
+      <header class="free-tour-head">
+        <h2 id="free-tour-title">Visite libre · le catalogue du musée</h2>
+        <div class="free-tour-toolbar">
+          <button type="button" data-action="surprise" class="button-casino">🎲 Visite surprise</button>
+          <button type="button" data-action="toggle-mode">Revenir au jeu</button>
+        </div>
+      </header>
+      <p class="free-tour-intro">Toutes les salles et tous les cartels, sans déplacer Tux. Les œuvres non restaurées en jeu sont aussi consultables ici.</p>
       <div class="free-tour-layout">
         <nav class="free-tour-nav" aria-label="Salles et œuvres du musée" data-free-nav></nav>
         <article class="free-tour-view" data-free-view aria-live="polite" tabindex="-1"></article>
@@ -109,36 +119,55 @@
     </section>
   </main>
 
-  <footer class="site-footer">
-    <p>
-      Nuit de l'Info 2026 · Sujet national « Votre musée des réussites de l'Humanité » · Défis CGI et KPS.
-      Aucun argent réel : les jetons de mémoire récompensent l'apprentissage.
-    </p>
-    <p class="footer-prompt">
-      <span>Journal de bord : « …un</span>
-      <button type="button" class="footer-token" data-pingu-token="footer" aria-label="Mot souligné du prompt : obscure">obscure</button>
-      <span>prompt d'IA m'a projeté en 2046. Trois jetons Pingu y sont restés cachés… »</span>
-    </p>
-    <p class="credits">
-      Pingu : planche de sprites « ripped by teh_supar_hackr » (The Spriters Resource), créditée comme demandé.
-      Décors, maisons et personnages : pixel art original de l'équipe (CC0). <a href="404.html?demo">Une case perdue ?</a>
-    </p>
-  </footer>
+  <!-- ===== Menu ☰ (tiroir à gauche) ===== -->
+  <dialog class="menu-drawer" id="menu-dialog" aria-labelledby="menu-title">
+    <div class="menu-head">
+      <h2 id="menu-title">ChronoMuseum</h2>
+      <p class="menu-sub">Musée des réussites de l'Humanité · 2026 → 2046</p>
+    </div>
+    <ul class="menu-list">
+      <li><button type="button" data-close autofocus><span aria-hidden="true">▶</span> Reprendre la visite</button></li>
+      <li><button type="button" data-action="toggle-mode" aria-pressed="false"><span aria-hidden="true">▶</span> <span data-mode-label>Visite libre (sans jeu)</span></button></li>
+      <li><button type="button" data-action="album"><span aria-hidden="true">▶</span> Album de cartes</button></li>
+      <li><button type="button" data-action="timeline"><span aria-hidden="true">▶</span> Frise 2026 → 2046</button></li>
+      <li><button type="button" data-action="avatar"><span aria-hidden="true">▶</span> Cadres d'avatar</button></li>
+      <li><button type="button" data-action="advice"><span aria-hidden="true">▶</span> Conseil du Croupier</button></li>
+      <li><button type="button" data-action="settings"><span aria-hidden="true">▶</span> Accessibilité et confort</button></li>
+      <li><button type="button" data-action="help"><span aria-hidden="true">▶</span> Commandes</button></li>
+      <li><button type="button" data-action="reset" class="menu-danger"><span aria-hidden="true">▶</span> Recommencer la visite</button></li>
+    </ul>
+    <section class="menu-about" aria-labelledby="about-title">
+      <h3 id="about-title">À propos</h3>
+      <p>Nuit de l'Info 2026 · Sujet national « Votre musée des réussites de l'Humanité » · Défis CGI et KPS. Aucun argent réel : les jetons de mémoire récompensent l'apprentissage.</p>
+      <p class="footer-prompt">
+        <span>Journal de bord : « …un</span>
+        <button type="button" class="footer-token" data-pingu-token="footer" aria-label="Mot souligné du journal de bord : obscure">obscure</button>
+        <span>prompt d'IA m'a projeté en 2046. Trois jetons Tux y sont restés cachés… »</span>
+      </p>
+      <p class="credits">
+        Tux : sprites de TuxMath « ripped by sonicfan32 » (TuxMath © Tux4Kids ; Tux créé par Larry Ewing avec The GIMP).
+        Intérieurs : pack « Modern Interiors » de LimeZu (version gratuite, usage non commercial).
+        Extérieurs, jetons, Croupier : pixel art original de l'équipe (CC0). <a href="404.html?demo">Une case perdue ?</a>
+      </p>
+    </section>
+  </dialog>
 
   <!-- ===== Fenêtres modales (élément dialog natif : focus piégé, Échap pour fermer) ===== -->
   <dialog class="modal modal--intro" id="intro-dialog" aria-labelledby="intro-title">
+    <p class="intro-logo" aria-hidden="true">ChronoMuseum</p>
     <div class="intro-sprite" data-sprite="front" aria-hidden="true"></div>
     <h2 id="intro-title">Je reviens de 2046…</h2>
     <p class="intro-text">« J'ai vu le musée des réussites de l'Humanité… mais mes souvenirs s'effacent. Aide-moi à le reconstruire. »</p>
-    <p class="intro-text intro-falc">Pingu revient du futur. Il oublie le musée. Aide-le à s'en souvenir.</p>
+    <p class="intro-text intro-falc">Tux revient du futur. Il oublie le musée. Aide-le à s'en souvenir.</p>
     <div class="modal-actions">
-      <button type="button" class="button-casino" data-intro="play" autofocus>Jouer avec Pingu</button>
+      <button type="button" class="button-casino" data-intro="play" autofocus>Jouer avec Tux</button>
       <button type="button" data-intro="free">Visite libre (sans jeu)</button>
       <button type="button" class="button-quiet" data-intro="skip">Passer</button>
     </div>
   </dialog>
 
   <dialog class="modal modal--work" id="work-dialog" aria-labelledby="work-title">
+    <div class="item-rays" aria-hidden="true"></div>
     <div class="modal-content" data-work-content></div>
     <div class="modal-actions">
       <button type="button" data-close>Fermer</button>
@@ -164,6 +193,19 @@
     <div class="modal-actions"><button type="button" data-close>Fermer</button></div>
   </dialog>
 
+  <dialog class="modal" id="help-dialog" aria-labelledby="help-title">
+    <h2 id="help-title">Commandes</h2>
+    <dl class="help-list">
+      <dt>Se déplacer</dt><dd>Flèches, ZQSD ou WASD · Maj pour courir · ou cliquer sur le sol</dd>
+      <dt>Interagir</dt><dd>Espace ou Entrée près d'une porte, d'une œuvre, d'un personnage · ou cliquer dessus (Tux s'y rend tout seul)</dd>
+      <dt>Dialogues</dt><dd>Espace, Entrée ou clic sur ▼ pour lire la suite</dd>
+      <dt>Menu</dt><dd>Bouton ☰ en haut à gauche, ou touche M · Échap pour fermer une fenêtre</dd>
+      <dt>Sans souris ni jeu</dt><dd>Tab parcourt tous les éléments interactifs · « Visite libre » dans le menu</dd>
+      <dt>Tactile</dt><dd>Croix directionnelle et bouton A (activables dans Accessibilité)</dd>
+    </dl>
+    <div class="modal-actions"><button type="button" data-close>Fermer</button></div>
+  </dialog>
+
   <dialog class="modal" id="settings-dialog" aria-labelledby="settings-title">
     <h2 id="settings-title">Accessibilité et confort</h2>
     <form class="settings-form" data-settings method="dialog">
@@ -179,8 +221,8 @@
       </fieldset>
       <fieldset>
         <legend>Affichage</legend>
-        <label><input type="checkbox" name="contrast"> Contraste élevé</label>
-        <label><input type="checkbox" name="reduceMotion"> Réduire les animations (roulette, cartes, flou)</label>
+        <label><input type="checkbox" name="contrast"> Contraste élevé (et police très lisible)</label>
+        <label><input type="checkbox" name="reduceMotion"> Réduire les animations (roulette, cartes, transitions, texte instantané)</label>
         <label><input type="checkbox" name="touch"> Afficher les commandes tactiles</label>
       </fieldset>
       <fieldset>

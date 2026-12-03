@@ -18,7 +18,9 @@ export function buildVillage({ content, state, onDoor, onSign, onSecret }) {
   // Sol : herbe, place pavée, chemins, étang (décor non solide sauf l'étang)
   el.append(h('div', { class: 'plaza', style: tilePos(v.plaza.x, v.plaza.y, v.plaza.w, v.plaza.h), 'aria-hidden': 'true' }));
   for (const p of v.paths) el.append(h('div', { class: 'path', style: tilePos(p.x, p.y, p.w, p.h), 'aria-hidden': 'true' }));
-  el.append(h('div', { class: 'pond', 'data-solid': true, style: tilePos(v.pond.x, v.pond.y, v.pond.w, v.pond.h), 'aria-hidden': 'true' }));
+  // Bassin à la française, posé sur la pelouse (jamais sur une allée), avec son jet d'eau
+  el.append(h('div', { class: 'pond', 'data-solid': true, 'data-hitbox': '0.1 0.05 0.05 0.05', style: tilePos(v.pond.x, v.pond.y, v.pond.w, v.pond.h), 'aria-hidden': 'true' },
+    h('span', { class: 'fountain-jet' })));
   el.append(h('div', { class: 'carpet', style: tilePos(13.25, 12.7, 1.5, 2), 'aria-hidden': 'true' }));
   for (const c of v.cables) el.append(h('div', { class: 'cable', style: tilePos(c.x, c.y, c.w, 0.1), 'aria-hidden': 'true' }));
 
@@ -67,7 +69,7 @@ export function buildVillage({ content, state, onDoor, onSign, onSecret }) {
     h('p', { class: 'visually-hidden' }, s.text)));
   }
 
-  // Jeton Pingu caché derrière les sapins (easter egg)
+  // Jeton Tux caché derrière les sapins (easter egg)
   if (!state.data.pinguTokens.includes('village')) {
     const t = v.secretToken;
     el.append(h('button', {
@@ -124,10 +126,14 @@ function houseArticle(house, content, state, onDoor) {
     'data-room': house.room,
     'aria-disabled': unlocked ? null : 'true',
     'data-prompt': unlocked ? `Entrer : ${name}` : `${name} (verrouillée)`,
+    'data-bubble': unlocked ? '▲' : '🔒',
     'aria-label': unlocked ? `Entrer dans ${name}` : `Porte verrouillée : ${name}`,
     style: tilePos(house.door.x, house.door.y, house.door.w, house.door.h),
     onclick: (e) => onDoor(house.room, e.currentTarget),
-  }, unlocked ? null : h('img', { class: 'padlock', src: 'assets/tiles/padlock.png', alt: '' })));
+  },
+  h('span', { class: 'door-leaf door-leaf--left', 'aria-hidden': 'true' }),
+  h('span', { class: 'door-leaf door-leaf--right', 'aria-hidden': 'true' }),
+  unlocked ? null : h('img', { class: 'padlock', src: 'assets/tiles/padlock.png', alt: '' })));
 }
 
 /** L'exposition éphémère change à chaque visite : on alterne, en privilégiant une expo non terminée. */

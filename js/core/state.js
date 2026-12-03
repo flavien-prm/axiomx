@@ -51,6 +51,22 @@ export class MuseumState extends EventTarget {
     this.dispatchEvent(new CustomEvent('change', { detail: { reason: 'reset' } }));
   }
 
+  /** Mode test (?unlock=true) : toutes les salles ouvertes, toutes les œuvres restaurées, jetons Tux trouvés. */
+  unlockAll() {
+    const d = this.data;
+    d.introSeen = true;
+    d.unlocked = this.content.rooms.map((r) => r.id);
+    d.spins = Math.max(d.spins, d.unlocked.length);
+    for (const w of this.content.works) d.restored[w.id] ??= { at: Date.now(), attempts: 1 };
+    d.pinguTokens = ['village', 'footer', 'hasards'];
+    d.switches = { ...d.switches, 'atelier-store': true, 'hasards-closet': true };
+    d.announcedDone = this.content.rooms.map((r) => r.id);
+    d.jackpots = this.content.rooms.map((r) => r.id);
+    d.tokens = Math.max(d.tokens, 120);
+    this.checkFrames();
+    this.commit('unlock');
+  }
+
   emit(type, detail) {
     this.dispatchEvent(new CustomEvent(type, { detail }));
   }

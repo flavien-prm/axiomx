@@ -1,7 +1,7 @@
 // Intérieur du Casino du Futur (le hub) : roulette, Croupier, frise, album, cadres, porte secrète.
 import { h, tilePos } from '../ui/dom.js';
 import { TILE } from '../game/village.js';
-import { ROOM_SIZE } from '../game/rooms.js';
+import { ROOM_SIZE, exitDoor } from '../game/rooms.js';
 import { renderTimeline } from '../museum/timeline.js';
 
 export function buildHub({ content, state, wheel, handlers }) {
@@ -54,19 +54,15 @@ export function buildHub({ content, state, wheel, handlers }) {
         `${state.isRoomDone(r.id) ? '✔' : open ? '◐' : '🔒'} ${r.name.replace(/^(Salle|Atelier des|Galerie des|Exposition) /, '')} ${open ? `${Math.round(p.ratio * 100)} %` : ''}`);
     })));
 
-  // Porte secrète : apparaît quand les trois jetons Pingu sont réunis
+  // Porte secrète : apparaît quand les trois jetons Tux sont réunis
   const secretOpen = state.data.pinguTokens.length >= 3;
   el.append(h('button', {
     type: 'button', class: 'secret-door', hidden: !secretOpen, 'data-interact': true, 'data-solid': true,
-    'data-prompt': 'Porte secrète : Pingu Panic', 'aria-label': 'Porte secrète : jouer à Pingu Panic',
+    'data-prompt': 'Porte secrète : Tux Panic', 'aria-label': 'Porte secrète : jouer à Tux Panic',
     style: tilePos(16.6, 2.5, 1.1, 1.6), onclick: (e) => handlers.onSecretDoor(e.currentTarget),
   }, '★'));
 
-  el.append(h('button', {
-    type: 'button', class: 'exit-door', 'data-interact': true, 'data-prompt': 'Sortir dans le village',
-    'aria-label': 'Sortir du casino et revenir au village', style: tilePos(8.25, 11.2, 1.5, 0.8),
-    onclick: () => handlers.onExit('hub'),
-  }, 'Sortie'));
+  el.append(exitDoor((btn) => handlers.onExit('hub', btn), 'Sortir du casino et revenir au village'));
 
   return {
     id: 'hub', el, width: ROOM_SIZE.cols * TILE, height: ROOM_SIZE.rows * TILE,

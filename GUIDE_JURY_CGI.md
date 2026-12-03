@@ -1,20 +1,22 @@
 # Guide pour le jury CGI – « All in sur l'expérience utilisateur »
 
-Projet : **Le Casino du Futur – Musée des réussites de l'Humanité (2026 → 2046)**, Nuit de l'Info 2026.
+Projet : **ChronoMuseum – Musée des réussites de l'Humanité (2026 → 2046)**, Nuit de l'Info 2026.
 
 ## 1. Où se trouve la fonctionnalité et comment l'utiliser
 
-La fonctionnalité **est** la page principale : le Casino du Futur est l'entrée du musée, au centre du village.
+La fonctionnalité **est** la page principale : le Casino du Futur, rotonde à coupole de verre, est l'entrée du musée, au centre de la cour.
 
 1. Ouvrir le site : <https://flavien-prm.github.io/axiomx/> (ou en local, voir §5).
-2. Écran d'intro : « Jouer avec Pingu », « Visite libre (sans jeu) » ou « Passer ».
-3. Déplacer Pingu (flèches, ZQSD ou WASD ; pavé tactile sur mobile) jusqu'au grand bâtiment au néon, puis **Espace** devant la porte. Chaque interaction est aussi un bouton atteignable avec Tab ou cliquable.
-4. Dans le hub : approcher la table et **lancer la roulette**. Elle s'arrête sur une salle, dont la porte s'ouvre dans le village.
+2. Écran d'intro : « Jouer avec Tux », « Visite libre (sans jeu) » ou « Passer ».
+3. Déplacer Tux (flèches, ZQSD ou WASD, clic sur la destination ; pavé tactile sur mobile) jusqu'à la rotonde au tapis rouge, puis **Espace** devant la porte (un clic sur le bâtiment y mène directement). Chaque interaction est aussi un bouton atteignable avec Tab ou cliquable.
+4. Dans le hub : approcher la table et **lancer la roulette**. Elle s'arrête sur une salle, dont la porte s'ouvre dans la cour.
 5. Dans une salle : chaque carte grise est un **souvenir effacé**. Résoudre son énigme la retourne : l'œuvre reprend ses couleurs et son cartel complet s'affiche.
 6. À 80 % de la salle (jauge avec repère 80 % en haut du jeu), revenir au hub : la roulette peut tourner à nouveau.
 7. Toutes les salles terminées : le dôme **2046** s'illumine. On y écrit sa propre réussite pour 2046.
 
-Le Croupier-guide parle dans la boîte de dialogue sous le jeu. Le bouton « Conseil du Croupier » donne à tout moment la prochaine étape.
+Le Croupier-guide parle dans la boîte de dialogue en bas du jeu (Espace ou clic pour avancer). « Conseil du Croupier », dans le menu ☰ en haut à gauche, donne à tout moment la prochaine étape.
+
+**Tester vite** : ouvrir le site avec `?unlock=true` débloque tout le musée à 100 %.
 
 ## 2. Mécanique casino retenue et valeur ajoutée
 
@@ -41,7 +43,7 @@ Aucun argent réel, aucun pari, aucune mise : on ne perd jamais rien, il n'y a n
 
 ## 3. Comment l'IA intervient (modèle, API ou algorithme)
 
-Le **Croupier-guide du futur** (`js/guide/`) accompagne Pingu du début à la fin. Par défaut, c'est un **moteur local** à base de règles pondérées et de modèles de phrases : il ne fait aucun appel réseau et ne contient aucune clé d'API.
+Le **Croupier-guide du futur** (`js/guide/`) accompagne Tux du début à la fin. Par défaut, c'est un **moteur local** à base de règles pondérées et de modèles de phrases : il ne fait aucun appel réseau et ne contient aucune clé d'API.
 
 ### Entrée : le profil du visiteur (`profile.js`)
 
@@ -85,16 +87,16 @@ La salle au meilleur score gagne. Le **facteur dominant** choisit l'explication 
 
 ## 4. Références casino supplémentaires (bonus)
 
-1. **Page 404 thématisée** (`404.html`) : « Mauvaise case ! La bille est tombée hors du musée », Pingu en croupier derrière une table de roulette, bouton de retour au hub. Démo : lien « Une case perdue ? » en pied de page, ou n'importe quelle adresse inexistante du site.
+1. **Page 404 thématisée** (`404.html`) : « Mauvaise case ! La bille est tombée hors du musée », Tux en croupier derrière une table de roulette, bouton de retour au hub. Démo : lien « Une case perdue ? » dans le menu ☰ (« À propos »), ou n'importe quelle adresse inexistante du site.
 2. **Mode aléatoire** : bouton « 🎲 Visite surprise » en Visite libre, qui ouvre une œuvre au hasard.
-3. **Avatars thématisés** : 11 cadres originaux autour du portrait de Pingu (jeton de casino, carte à jouer, roulette, un par salle, 2046), débloqués par paliers de jetons gagnés ou par salle terminée. Bouton avatar en haut à gauche, ou miroir « Cadres » dans le hub.
+3. **Avatars thématisés** : 11 cadres originaux autour du portrait de Tux (jeton de casino, carte à jouer, roulette, un par salle, 2046), débloqués par paliers de jetons gagnés ou par salle terminée. Menu ☰ « Cadres d'avatar », ou miroir « Cadres » dans le hub.
 4. **« Vrai ou bluff ? »** : énigme de certaines œuvres, et défi bonus au comptoir du Croupier dans le hub (+1 jeton, une fois par œuvre).
-5. **Jackpot de salle** : quand une salle atteint 100 %, bandeau sobre, pluie de jetons (supprimée si animations réduites), son, Pingu joue de l'accordéon, +5 jetons.
-6. **Sons de casino discrets** : cliquetis de la bille, jetons, retournement de carte, jackpot. Synthétisés en Web Audio, **désactivés par défaut** (case dans Accessibilité).
-7. **Easter egg des jetons Pingu** : trois jetons cachés (village, interface, salle) ouvrent une **porte secrète** dans le hub.
-8. **Mini-jeu « Pingu Panic »** derrière la porte secrète : 30 s, score, chronomètre, meilleur score sauvegardé.
+5. **Jackpot de salle** : quand une salle atteint 100 %, bandeau sobre, pluie de jetons (supprimée si animations réduites), son, Tux joue de l'accordéon, +5 jetons.
+6. **Sons de casino discrets** : cliquetis de la bille, jetons, retournement de carte, jackpot. Synthétisés en Web Audio, **désactivés par défaut** (menu ☰, « Accessibilité et confort »).
+7. **Easter egg des jetons Tux** : trois jetons cachés (cour, menu, salle) ouvrent une **porte secrète** dans le hub.
+8. **Mini-jeu « Tux Panic »** derrière la porte secrète : 30 s, score, chronomètre, meilleur score sauvegardé.
 9. **Carte à cartel à trous** et **album TCG** avec raretés : vocabulaire des jeux de cartes.
-10. **Tapis vert futuriste** (sol du hub), table de roulette, **jetons dans l'interface** (compteur, favicon), Croupier à visière et nœud papillon, enseigne-roulette néon sur la façade du casino.
+10. **Tapis vert futuriste** (sol du hub), table de roulette, **jetons dans l'interface** (compteur, favicon), Croupier à visière et nœud papillon, rosace-roulette au fronton de la rotonde, rayons dorés « objet obtenu » quand une œuvre est restaurée.
 
 ## 5. Lancer le projet, ou le lien du site
 
@@ -107,4 +109,4 @@ python -m http.server 8046
 
 puis ouvrir <http://localhost:8046>. Aucune installation ni configuration : HTML, CSS et JavaScript natifs.
 
-Pour tester rapidement : « Recommencer » remet la visite à zéro (les préférences d'accessibilité sont gardées).
+Pour tester rapidement : `?unlock=true` débloque tout ; « Recommencer la visite » (menu ☰) remet la visite à zéro (les préférences d'accessibilité sont gardées).

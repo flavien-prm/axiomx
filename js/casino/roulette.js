@@ -56,7 +56,11 @@ export class RouletteWheel {
 
     this.disc.style.transition = `transform ${duration}ms cubic-bezier(0.12, 0.7, 0.12, 1)`;
     this.disc.style.transform = `rotate(${this.rotation}deg)`;
-    if (!reduced) this.tickWhileSpinning(duration);
+    if (!reduced) {
+      this.tickWhileSpinning(duration);
+      this.el.classList.add('is-spinning');
+      setTimeout(() => this.el.classList.remove('is-spinning'), duration - 500);
+    }
 
     return new Promise((resolve) => {
       setTimeout(() => {

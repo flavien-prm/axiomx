@@ -68,6 +68,8 @@ export function createWorkDialog({ dialog, content, state, guide, onRestored, on
   function showCartel(work, { justRestored = false } = {}) {
     const card = flipCard(work, !justRestored);
     body.replaceChildren(card, cartel(work));
+    // « Objet obtenu » façon Zelda : fond assombri, rayons qui tournent, la carte s'élève
+    dialog.classList.toggle('is-item-get', justRestored);
     if (justRestored) {
       // La carte se retourne (instantané si les animations sont réduites, voir CSS)
       setTimeout(() => card.classList.add('is-flipped'), 60);
@@ -79,6 +81,7 @@ export function createWorkDialog({ dialog, content, state, guide, onRestored, on
   }
 
   function showPuzzle(work) {
+    dialog.classList.remove('is-item-get');
     body.replaceChildren(
       flipCard(work, false),
       h('h2', { id: 'work-title', class: 'cartel-title' }, 'Souvenir effacé, à restaurer'),

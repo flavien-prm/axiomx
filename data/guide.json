@@ -125,8 +125,8 @@
       "falc": "Les cartes grises sont à réparer."
     },
     {
-      "text": "Trois jetons Pingu se cachent dans le musée… Le prompt de l'obscure IA qui t'a envoyé ici en parlait, au bas de la page.",
-      "falc": "Trois jetons Pingu sont cachés. Un indice est en bas de la page."
+      "text": "Trois jetons Tux se cachent dans le musée… Le prompt de l'obscure IA qui t'a envoyé ici en parlait, dans le journal de bord du menu ☰.",
+      "falc": "Trois jetons Tux sont cachés. Un indice est dans le menu."
     }
   ],
   "tagLabels": {
