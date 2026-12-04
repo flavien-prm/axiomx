@@ -8,7 +8,11 @@
   <meta name="theme-color" content="#14110f">
   <!-- Guide IA : laisser vide pour le moteur local. Mettre l'URL d'un proxy serveur (jamais de clé ici) pour brancher une API. -->
   <meta name="guide-endpoint" content="">
-  <link rel="icon" href="assets/tiles/token-memory.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/logo/logo-192.png">
+  <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
+  <meta property="og:title" content="ChronoMuseum">
+  <meta property="og:image" content="assets/logo/logo-512.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Press+Start+2P&family=VT323&display=swap">
@@ -161,6 +165,7 @@
 
   <!-- ===== Fenêtres modales (élément dialog natif : focus piégé, Échap pour fermer) ===== -->
   <dialog class="modal modal--intro" id="intro-dialog" aria-labelledby="intro-title">
+    <img class="intro-emblem" src="assets/logo/logo-192.png" alt="" width="96" height="96">
     <p class="intro-logo" aria-hidden="true">ChronoMuseum</p>
     <div class="intro-sprite" data-sprite="front" aria-hidden="true"></div>
     <h2 id="intro-title">Je reviens de 2046…</h2>
