@@ -69,9 +69,11 @@
         </div>
       </div>
 
-      <!-- Colonne de droite : plan du musée puis registre des galeries, toujours à l'écran, dans toutes les salles -->
+      <!-- En haut à droite : musique (couper / remettre) et registre des galeries (une flèche, déployé au survol) -->
       <div class="hud hud--right">
-        <nav class="minimap" aria-label="Plan du musée" data-minimap></nav>
+        <button type="button" class="music-toggle" data-music-toggle aria-pressed="true" aria-label="Musique d'ambiance : activée" title="Musique (activée)">
+          <span class="music-icon" aria-hidden="true"></span>
+        </button>
         <section class="register" aria-label="Registre des galeries" data-register></section>
       </div>
 
@@ -238,6 +240,7 @@
       </fieldset>
       <fieldset>
         <legend>Son</legend>
+        <label><input type="checkbox" name="music"> Musique d'ambiance (en boucle)</label>
         <label><input type="checkbox" name="sound"> Sons de casino discrets (désactivés par défaut)</label>
       </fieldset>
     </form>

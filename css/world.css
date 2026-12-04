@@ -25,8 +25,10 @@
   /* Ombres pixel (aucun flou) : deux paliers de transparence, lumière venant du haut à gauche */
   --shade: rgb(16 10 6 / .42);
   --shade-soft: rgb(16 10 6 / .22);
-  /* Ombre portée « silhouette » (aucun flou, décalée vers le bas-droite) */
-  --cast: drop-shadow(5px 4px 0 rgb(16 10 6 / .34));
+  /* Ombre portée : silhouette noircie couchée au sol, lumière venant de l'avant-gauche */
+  --cast-skew: -48deg;
+  --cast-len: .5;
+  --cast-alpha: .38;
 }
 
 /* Éclairage de la salle : lumière au centre, coins et bas de la carte assombris (calque dans le monde) */
@@ -38,10 +40,22 @@
   background:
     radial-gradient(ellipse 75% 70% at 50% 38%, transparent 55%, rgb(12 8 5 / .16) 75%, rgb(12 8 5 / .34) 100%);
 }
-/* Silhouettes projetées au sol pour les décors, les personnages et Tux */
-.prop-img, .npc-sprite { filter: var(--cast); }
-.tux-sprite { filter: drop-shadow(4px 3px 0 rgb(16 10 6 / .3)); }
-.prop--flat .prop-img { filter: none; }
+/* Vraies ombres portées : chaque décor, PNJ et Tux projette sa propre silhouette au sol.
+   Copie de l'image noircie (brightness 0), aplatie et inclinée depuis les pieds → l'ombre part
+   vers l'arrière-droite et passe naturellement sur ce qui est derrière (z-index plus faible).
+   Calques statiques (sauf Tux, repeint seulement quand son image change) : pas de coût par image. */
+.cast {
+  position: absolute; left: 0; bottom: 0;
+  width: 100%; height: 100%;
+  background-position: center bottom;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  filter: brightness(0);
+  opacity: var(--cast-alpha);
+  transform-origin: 50% 100%;
+  transform: skewX(var(--cast-skew)) scaleY(var(--cast-len));
+  pointer-events: none;
+}
 
 .game { position: fixed; inset: 0; overflow: hidden; background: #14110f; }
 .game[hidden] { display: none; }
@@ -55,7 +69,7 @@
   touch-action: none;
   cursor: default;
 }
-.viewport:focus-visible { outline: 4px solid var(--focus); outline-offset: -4px; }
+.viewport:focus, .viewport:focus-visible { outline: none; }
 /* Firefox : la caméra et Tux sont des calques à part → le décor n'est plus repeint à chaque image */
 .world { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
 /* Plafond à caissons au-dessus du mur du fond : la marge laissée par la caméra (sous le HUD)
@@ -85,7 +99,7 @@
   -webkit-user-select: none;
   user-select: none;
 }
-.scene img, .scene .prop, .scene .npc-sprite, .tux-sprite { image-rendering: pixelated; }
+.scene img, .scene .prop, .scene .npc-sprite, .scene .cast, .tux-sprite, .tux-cast { image-rendering: pixelated; }
 
 /* Tout élément du monde est positionné en tuiles */
 .at {
@@ -140,34 +154,40 @@
   border-radius: 50%;
 }
 
-/* ---------- Ombres portées des décors : cœur au pied + ombre longue vers le bas-droite (lumière du haut à gauche) */
+/* ---------- Occlusion au contact du sol (sous l'objet, là où la lumière ne passe pas) */
 .prop-shadow {
-  position: absolute; left: 4%; right: -10%; bottom: -6px;
-  height: 14px;
+  position: absolute; left: 6%; right: 6%; bottom: -5px;
+  height: 11px;
   background: var(--shade-soft);
   border-radius: 50%;
   pointer-events: none;
 }
 .prop-shadow::before {
   content: "";
-  position: absolute; inset: 3px 14%;
+  position: absolute; inset: 2px 12%;
   background: var(--shade);
   border-radius: 50%;
 }
-.prop-shadow--tall { height: 18px; right: -30%; }
-.prop-shadow--tall::after { /* ombre longue des objets hauts (colonnes, éoliennes, fusées…) */
+/* Tables d'exposition (dessinées en CSS, sans image) : plateau projeté vers l'arrière-droite */
+.prop-shadow--table { left: 0; right: 0; bottom: -6px; height: 14px; }
+.prop-shadow--table::after {
   content: "";
-  position: absolute; left: 30%; bottom: 6px;
-  width: 55%; height: 26px;
-  background: var(--shade-soft);
-  transform-origin: 0 100%;
-  transform: skewX(-50deg);
+  position: absolute; left: 4%; bottom: 7px;
+  width: 92%; height: 34px;
+  background: rgb(16 10 6 / var(--cast-alpha));
+  transform-origin: 50% 100%;
+  transform: skewX(var(--cast-skew));
 }
-.prop-shadow--table { left: 2%; right: -6%; bottom: -8px; height: 16px; }
-.tux-sprite {
+.tux-sprite, .tux-cast {
   position: absolute; left: 0; bottom: 0;
   background-repeat: no-repeat;
   transform: translateX(-50%);
+}
+.tux-cast {
+  filter: brightness(0);
+  opacity: var(--cast-alpha);
+  transform-origin: 50% 100%;
+  transform: translateX(-50%) skewX(var(--cast-skew)) scaleY(var(--cast-len));
 }
 .tux-bubble {
   position: absolute;
@@ -210,6 +230,7 @@
 .station, .station .station-button { pointer-events: auto; }
 /* Décors animés : planches de 2 images côte à côte */
 .prop--slot-machine .prop-img, .prop--arcade .prop-img { background-size: 200% 100%; background-position: 0 100%; animation: frames2 .9s steps(1) infinite; }
+.prop--slot-machine .cast, .prop--arcade .cast { background-size: 200% 100%; background-position: 0 100%; }
 .prop--slot-machine.is-late .prop-img { animation-delay: -.45s; }
 .prop--arcade .prop-img { animation-duration: .5s; }
 @keyframes frames2 { 50% { background-position: 100% 100%; } }
@@ -522,9 +543,11 @@
 .npc:nth-of-type(2n) .npc-sprite { animation-delay: -.7s; }
 @keyframes breathe-npc { 50% { translate: 0 -2px; } }
 .npc--croupier img { animation: breathe-npc 1.6s steps(2) infinite; }
+.npc-sprite.cast { animation: none; filter: brightness(0); }
 .npc[data-dir="left"] .npc-sprite { background-position: 50% 33.333%; }
 .npc[data-dir="right"] .npc-sprite { background-position: 50% 66.667%; }
 .npc[data-dir="up"] .npc-sprite { background-position: 50% 100%; }
+.npc--croupier .cast { background-size: contain; background-position: center; }
 .npc-name {
   position: absolute; left: 50%; bottom: calc(100% + 6px);
   translate: -50% 0;
@@ -888,98 +911,6 @@
 .gauge--room { grid-template-columns: auto auto; }
 .gauge--room meter { width: 130px; }
 
-/* ---------- Plan du musée : enfilade des salles au-dessus du hall en damier */
-.minimap {
-  position: absolute; z-index: 40;
-  top: max(10px, env(safe-area-inset-top));
-  right: max(10px, env(safe-area-inset-right));
-  width: 176px;
-  padding: 7px 8px 8px;
-  color: #e8dfca;
-  background: var(--tex-wood-dark), #2b2520;
-  image-rendering: pixelated;
-  border: 3px solid #14110f;
-  box-shadow: inset 0 0 0 2px #d4af37, inset 0 0 0 4px #8c6d1f, 0 4px 0 #14110f;
-}
-.mm-head { margin: 0 0 6px; font: .45rem/1 var(--font-pixel); letter-spacing: 1px; text-align: center; color: #f0d77a; }
-.mm-plan {
-  padding: 4px;
-  background: #14110f;
-  box-shadow: inset 0 0 0 1px #5c5248;
-}
-.mm-wings {
-  display: flex; gap: 3px;
-  margin: 0; padding: 0 0 3px; list-style: none;
-  border-bottom: 3px solid #6b4a2e;
-}
-.mm-room {
-  position: relative;
-  flex: 1 1 0;
-  display: grid; place-items: center;
-  height: 22px;
-  font: .95rem/1 var(--font-ui);
-  color: #14110f;
-  background: var(--c);
-  box-shadow: inset 0 -3px 0 rgb(0 0 0 / .28), inset 0 2px 0 rgb(255 255 255 / .25);
-}
-.mm-room.is-final { flex-grow: 1.4; }
-.mm-room.is-secret { flex: 0 0 14px; }
-.mm-room.is-locked {
-  color: #8f8572;
-  background: repeating-linear-gradient(135deg, #3a332d 0 3px, #2b2520 3px 6px);
-  box-shadow: inset 0 0 0 1px #5c5248;
-}
-.mm-room.is-secret.is-locked { color: #8c6d1f; background: #0d0b0a; }
-.mm-room.is-done .mm-mark { color: #fffaf0; text-shadow: 1px 1px 0 #14110f; }
-/* porte : petite ouverture sous chaque salle vers le hall */
-.mm-room::after {
-  content: "";
-  position: absolute; left: 50%; bottom: -6px;
-  width: 6px; height: 3px; margin-left: -3px;
-  background: #c9b994;
-}
-.mm-room.is-locked::after { background: #6b4a2e; }
-.mm-room.is-here { outline: 2px solid #fffaf0; outline-offset: 1px; z-index: 1; animation: mm-blink .7s steps(2) infinite; }
-@keyframes mm-blink { 50% { outline-color: #f0d77a; } }
-.mm-hall {
-  position: relative;
-  height: 62px;
-  margin-top: 3px;
-  background:
-    repeating-conic-gradient(#e8dcc0 0 25%, #c9b994 0 50%) 0 0 / 8px 8px;
-  box-shadow: inset 0 0 0 1px #8c6d1f;
-}
-.mm-hall.is-here { box-shadow: inset 0 0 0 2px #fffaf0; }
-.mm-carpet { position: absolute; left: 45%; width: 10%; top: 62%; bottom: 0; background: #8b1e24; }
-.mm-table {
-  position: absolute; left: 36%; top: 18%;
-  width: 28%; height: 40%;
-  background: #1f5a3f;
-  border: 2px solid #5b2f1c;
-  border-radius: 40%;
-}
-.mm-tux {
-  position: absolute; left: 50%; top: 90%;
-  width: 7px; height: 7px;
-  margin: -4px 0 0 -4px;
-  background: #14110f;
-  border: 2px solid #fffaf0;
-  animation: mm-blink-dot .6s steps(2) infinite;
-}
-@keyframes mm-blink-dot { 50% { border-color: #f0d77a; } }
-.mm-tux[hidden] { display: none; }
-.mm-where {
-  display: flex; align-items: baseline; justify-content: space-between; gap: 6px;
-  margin: 7px 0 3px;
-  font: 1.15rem/1 var(--font-ui);
-  color: #fffaf0;
-}
-.mm-where-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.mm-where-name::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 5px; background: var(--here); box-shadow: 0 0 0 1px #14110f; }
-.mm-where-detail { color: #f0d77a; }
-.mm-bar { display: block; height: 6px; background: #14110f; box-shadow: inset 0 0 0 1px #5c5248; }
-.mm-bar-fill { display: block; height: 100%; width: 0; background: var(--here); box-shadow: inset 0 -2px 0 rgb(0 0 0 / .3); transition: width .4s steps(6); }
-.mm-counter { margin: 4px 0 0; font: 1rem/1 var(--font-ui); text-align: right; color: #c9b994; }
 
 .interact-prompt {
   position: absolute; z-index: 30;
@@ -1001,11 +932,42 @@
 .hud--right {
   top: max(10px, env(safe-area-inset-top));
   right: max(10px, env(safe-area-inset-right));
-  display: flex; flex-direction: column; align-items: flex-end; gap: 6px;
-  width: 176px;
+  display: flex; flex-direction: row; align-items: flex-start; justify-content: flex-end; gap: 6px;
 }
-.hud--right .minimap { position: static; }
 .register { position: relative; }
+/* Bouton musique : note de musique en pixels, barrée quand la musique est coupée */
+.music-toggle {
+  position: relative;
+  display: grid; place-items: center;
+  width: 40px; height: 30px; min-height: 0;
+  padding: 0;
+  background: var(--tex-wood-dark), #2b2520;
+  border: 3px solid #14110f;
+  box-shadow: inset 0 0 0 2px #d4af37, 0 3px 0 #14110f;
+}
+.music-toggle:hover:not(:disabled) { background: var(--tex-wood), #5c3d24; }
+.music-icon {
+  position: relative;
+  width: 14px; height: 16px;
+  /* tête de note, hampe et crochet dessinés par fonds superposés (pixels nets) */
+  background:
+    linear-gradient(#f0d77a 0 0) 0 10px / 7px 6px no-repeat,
+    linear-gradient(#f0d77a 0 0) 5px 0 / 2px 12px no-repeat,
+    linear-gradient(#f0d77a 0 0) 7px 0 / 5px 2px no-repeat,
+    linear-gradient(#f0d77a 0 0) 10px 2px / 2px 3px no-repeat;
+  filter: drop-shadow(1px 1px 0 #14110f);
+}
+.music-toggle:not(.is-off) .music-icon { animation: music-bob .8s steps(2) infinite; }
+@keyframes music-bob { 50% { translate: 0 -2px; } }
+.music-toggle.is-off .music-icon { opacity: .45; }
+.music-toggle.is-off::after {
+  content: "";
+  position: absolute; left: 8px; right: 8px; top: 50%;
+  height: 3px; margin-top: -1px;
+  background: #e0705a;
+  rotate: -35deg;
+  box-shadow: 0 0 0 1px #14110f;
+}
 .register-toggle {
   display: grid; place-items: center;
   width: 40px; height: 30px; min-height: 0;
@@ -1169,13 +1131,7 @@
 .door-plaque.panic-flyer { z-index: 5000; background: #8b1e24; }
 
 @media (max-width: 720px) {
-  .minimap { width: 132px; padding: 4px 5px 5px; }
-  .mm-head, .mm-counter { display: none; }
-  .mm-hall { height: 40px; }
-  .mm-room { height: 16px; font-size: .8rem; }
-  .mm-where { font-size: .95rem; margin-top: 5px; }
   .room-plaque { top: auto; bottom: 14px; left: 50%; translate: -50% 0; padding: 4px 8px; gap: 6px; }
-  .hud--right { width: 132px; }
   .register-row { font-size: 1rem; grid-template-columns: 18px 1fr auto; }
   .register-icon { width: 17px; height: 17px; font-size: .8rem; }
   .room-plaque-name { font-size: 1.05rem; }

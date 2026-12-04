@@ -106,7 +106,9 @@ export class LocalGuideProvider {
     else if (profile.readCount >= 2 && profile.avgReadMs > 20000) level = 'complet';
     else if (profile.readCount >= 3 && profile.avgReadMs < 6000) level = 'essentiel';
 
-    const body = falc ? work.falc : work.why;
+    // Récit enrichi (plusieurs paragraphes) quand il existe ; rythme rapide : seulement le premier paragraphe
+    const story = !falc && work.story?.length ? (level === 'essentiel' ? work.story.slice(0, 1) : work.story) : null;
+    const body = falc ? work.falc : story ? story.join(' ') : work.why;
     const details = level === 'complet' || level === 'standard' ? work.details : null;
 
     let link = null;
@@ -121,7 +123,7 @@ export class LocalGuideProvider {
         other: w.title, year: w.year, room: this.content.roomName(w.room), tag: this.tagLabel(shared[0]),
       }, falc);
     }
-    return { level, body, details, link, context: this.contextualize(work, profile) };
+    return { level, body, story, details, link, context: this.contextualize(work, profile) };
   }
 
   contextualize(work, profile) {

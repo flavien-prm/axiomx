@@ -52,7 +52,9 @@ export function createWorkDialog({ dialog, content, state, guide, onClose }) {
       work.subtitle ? h('p', { class: 'cartel-subtitle' }, work.subtitle) : null,
       h('p', { class: 'cartel-year' }, String(work.year)),
       h('p', { class: 'cartel-inventors' }, h('strong', {}, work.real ? 'Inventeurs : ' : 'Créateurs (2046) : '), work.inventors),
-      h('p', { class: 'cartel-body' }, card.body),
+      card.story
+        ? h('div', { class: 'cartel-story' }, card.story.map((p) => h('p', { class: 'cartel-body' }, p)))
+        : h('p', { class: 'cartel-body' }, card.body),
       details,
       h('p', { class: 'cartel-heritage' }, h('strong', {}, 'Héritage réel : '), `${work.heritage.label}, ${work.heritage.year}.`),
       h('p', { class: 'cartel-fact' }, work.heritage.fact),

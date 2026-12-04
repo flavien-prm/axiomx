@@ -139,6 +139,9 @@
 .cartel-title { margin: .2rem 0; font: 700 1.6rem/1.15 var(--font-text) !important; color: var(--ink) !important; }
 .cartel-year { margin: 0 0 .6rem; font: 1rem var(--font-pixel); color: var(--velvet); }
 .cartel-body { font-size: 1.15rem; }
+.cartel-story { margin: .4rem 0 .8rem; }
+.cartel-story .cartel-body { margin: 0 0 .75rem; line-height: 1.5; text-align: start; }
+.cartel-story .cartel-body:first-child::first-letter { float: left; margin: .12rem .35rem 0 0; font: 700 2.6rem/.8 var(--font-text); color: var(--velvet); }
 .cartel-heritage {
   margin-bottom: .2rem;
   padding: .45rem .7rem;

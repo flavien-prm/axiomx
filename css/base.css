@@ -88,6 +88,8 @@ h1, h2, h3 { line-height: 1.25; }
   outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
+/* Titres et zones focalisés par le script (ouverture d'un tableau, d'une fenêtre) : pas de cadre jaune */
+[tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: none; }
 
 .visually-hidden {
   position: absolute !important;

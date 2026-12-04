@@ -199,7 +199,8 @@ export function buildCasino({ content, state, handlers }) {
   for (const n of room.npcs) {
     el.append(at('figure', n.x - 0.75, n.y - 1.5, 1.5, 1.5, {
       class: 'npc npc--croupier', 'data-solid': true, 'data-hitbox': '0.45 0.1 0 0.1', style: { 'z-index': Math.round(n.y * TILE) },
-    }, h('span', { class: 'npc-shadow', 'aria-hidden': 'true' }), h('img', { src: n.img, alt: '' }),
+    }, h('span', { class: 'cast', 'aria-hidden': 'true', style: { 'background-image': `url("${n.img}")` } }),
+    h('span', { class: 'npc-shadow', 'aria-hidden': 'true' }), h('img', { src: n.img, alt: '' }),
     h('figcaption', { class: 'npc-name' }, n.name), h('button', {
       type: 'button', class: 'npc-button', 'data-interact': true, 'data-prompt': `Parler au ${n.name}`, 'data-bubble': '…',
       'aria-label': `Parler au ${n.name}, ${n.role}`, onclick: (e) => handlers.onCroupier(n, e.currentTarget),

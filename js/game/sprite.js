@@ -2,8 +2,9 @@
 // Le sprite est un simple élément HTML dont on déplace l'image de fond : pas de canvas.
 
 export class SpriteAnimator {
-  constructor(el, atlas, { scale = 1.4, imageUrl } = {}) {
+  constructor(el, atlas, { scale = 1.4, imageUrl, mirrors = [] } = {}) {
     this.el = el;
+    this.els = [el, ...mirrors]; // copies qui suivent la même image (ombre portée de Tux)
     this.atlas = atlas;
     this.scale = scale;
     this.anim = null;
@@ -11,8 +12,10 @@ export class SpriteAnimator {
     this.elapsed = 0;
     this.flip = false;
     this.onEnd = null;
-    el.style.backgroundImage = `url("${imageUrl}")`;
-    el.style.backgroundSize = `${atlas.size.w * scale}px ${atlas.size.h * scale}px`;
+    for (const e of this.els) {
+      e.style.backgroundImage = `url("${imageUrl}")`;
+      e.style.backgroundSize = `${atlas.size.w * scale}px ${atlas.size.h * scale}px`;
+    }
   }
 
   play(name, { restart = false, onEnd = null } = {}) {
@@ -57,9 +60,14 @@ export class SpriteAnimator {
   render() {
     const f = this.frame;
     const s = this.scale;
-    this.el.style.width = `${Math.round(f.w * s)}px`;
-    this.el.style.height = `${Math.round(f.h * s)}px`;
-    this.el.style.backgroundPosition = `${-Math.round(f.x * s)}px ${-Math.round(f.y * s)}px`;
+    const width = `${Math.round(f.w * s)}px`;
+    const height = `${Math.round(f.h * s)}px`;
+    const pos = `${-Math.round(f.x * s)}px ${-Math.round(f.y * s)}px`;
+    for (const e of this.els) {
+      e.style.width = width;
+      e.style.height = height;
+      e.style.backgroundPosition = pos;
+    }
   }
 }
 

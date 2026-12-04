@@ -136,7 +136,12 @@
         "alt": "Dans le grand hall d'un bâtiment universitaire, des chaises et des tables renversées sont empilées au premier plan. Des banderoles et un mégaphone évoquent un blocus étudiant ; plusieurs personnes discutent à l'arrière-plan.",
         "text": "Cette illustration conserve la mémoire d'un blocus universitaire en 2026. Dans le hall, le mobilier déplacé forme une barricade improvisée ; des banderoles et un mégaphone signalent une mobilisation étudiante. À l'arrière-plan, les discussions se poursuivent entre les groupes rassemblés. Vingt ans plus tard, cette archive rappelle que l'histoire des liens humains ne se limite pas aux réseaux et aux interfaces : elle se joue aussi dans les lieux d'apprentissage, les débats collectifs et la manière dont une communauté fait entendre ses revendications.",
         "falc": "En 2026, des étudiants bloquent un bâtiment de leur université. Les chaises, les banderoles et le mégaphone montrent une mobilisation collective. Cette image rappelle que les gens se rassemblent aussi pour débattre et défendre leurs idées.",
-        "note": "Illustration d'archive (image générée), et non une photographie documentaire."
+        "note": "Illustration d'archive (image générée), et non une photographie documentaire.",
+        "story": [
+          "Cette illustration conserve la mémoire d'un blocus universitaire en 2026. Le hall n'est plus un simple lieu de passage : le mobilier déplacé en transforme provisoirement la fonction, les banderoles rendent visibles des revendications et le mégaphone donne une voix à celles et ceux qui se sont rassemblés. À l'arrière-plan, les discussions continuent. L'image ne montre pas une foule uniforme, mais une situation collective faite de prises de parole, de désaccords, d'attente et d'organisation.",
+          "Vingt ans plus tard, les historiens du musée relisent cet épisode à travers une question qui traverse toute la Galerie des Liens : comment une communauté parvient-elle à se faire entendre ? Les technologies de communication peuvent relier des personnes éloignées, mais elles ne remplacent ni la présence dans un lieu commun ni la négociation avec ceux qui le partagent. Un hall bloqué devient alors un espace où se confrontent plusieurs conceptions de l'université : lieu d'enseignement, service public, espace de débat et institution traversée par des conflits.",
+          "L'archive ne prétend pas résumer toutes les positions ni trancher le débat. Elle conserve une trace visuelle d'une mobilisation et invite le visiteur à s'interroger sur ce qui reste après l'événement : les revendications formulées, les cours interrompus, les liens créés ou fragilisés et les décisions prises ensuite. Il s'agit d'une illustration générée, et non d'une photographie documentaire ; aucun établissement, individu ou événement plus précis ne doit lui être attribué. Sa place dans le musée est celle d'un témoignage contextualisé, pas d'une œuvre restaurable."
+        ]
       }
     },
     {
@@ -467,7 +472,12 @@
       "image": "assets/paintings/ephemere-terminal-createurs.jpg",
       "alt": "Une console rétro-futuriste en bronze est posée sur un bureau, devant des plans et un carnet ouverts.",
       "text": "Cette console rassemble les archives de création du ChronoMuseum : esquisses, choix de mise en scène, essais visuels, notes de conception et crédits de l'équipe. Elle conserve les traces du travail collectif qui a donné naissance à ce musée pendant la Nuit de l'Info 2026. Le terminal ouvre aussi le livre d'or : chaque visiteur peut y laisser une réussite, un souvenir ou un message destiné aux générations futures.",
-      "falc": "Cette salle montre comment le musée a été créé. Le terminal contient les dessins, les idées et les crédits de l'équipe. Il permet aussi de laisser un message dans le livre d'or."
+      "falc": "Cette salle montre comment le musée a été créé. Le terminal contient les dessins, les idées et les crédits de l'équipe. Il permet aussi de laisser un message dans le livre d'or.",
+      "story": [
+        "Ce terminal n'est pas une invention venue du futur. C'est une capsule temporelle consacrée à celles et ceux qui ont imaginé le ChronoMuseum pendant la Nuit de l'Info 2026. Son écran, ses commandes et son allure rétro-futuriste donnent l'impression d'un objet transmis depuis une époque lointaine ; pourtant, il rassemble des traces très concrètes du travail de l'équipe : premières esquisses, idées abandonnées, choix graphiques, essais de mise en scène, fragments de code et décisions prises dans l'urgence.",
+        "Le visiteur y découvre l'envers du décor. Une œuvre terminée paraît souvent évidente, comme si elle avait toujours dû prendre cette forme. Les archives montrent au contraire les hésitations, les changements de direction et les compromis qui ont permis au projet d'exister. Certaines idées ont été simplifiées pour respecter le temps disponible ; d'autres ont été conservées parce qu'elles donnaient une personnalité au musée. Le terminal rend visibles ces étapes et rappelle que la création collective est faite d'essais, de discussions et de transmissions.",
+        "Il ouvre également le livre d'or, où chacun peut déposer un souvenir, une réussite ou un message destiné aux visiteurs de demain. Ces contributions prolongent le musée au-delà de ses tableaux : elles ajoutent des voix contemporaines à une histoire qui imagine déjà 2046. Le Terminal des Créateurs est donc moins un monument à une équipe qu'une invitation à poursuivre le geste. Il dit aux générations futures qu'un projet commence rarement par une certitude ; il commence par quelques personnes qui décident de construire quelque chose ensemble."
+      ]
     }
   },
   "secretRoom": {
@@ -607,6 +617,11 @@
       "tags": [
         "communication",
         "numerique"
+      ],
+      "story": [
+        "En 2029, le silence est devenu une nouvelle manière de prendre la parole. Dans les trains, les bibliothèques et les salles de réunion, les conversations téléphoniques avaient fini par remplir chaque espace. Le consortium Neuro-Lingua voulait rendre aux lieux publics leur calme sans condamner les individus à se taire. Le SubVocal-1 est né de cette ambition : une petite pièce de céramique nacrée qui se glisse derrière l'oreille et capte les infimes contractions musculaires accompagnant la parole intérieure. L'utilisateur formule sa phrase sans la prononcer ; l'appareil en reconstitue les mots, les traduit et les transmet par conduction osseuse.",
+        "Les premiers essais furent loin d'être parfaits. Les accents, la fatigue et les pensées interrompues produisaient parfois des messages absurdes. Une anecdote souvent racontée dans les archives de Neuro-Lingua évoque un diplomate qui aurait envoyé à toute une délégation la liste mentale de ses courses, au lieu de son discours d'ouverture. Cette erreur devint le symbole d'un débat majeur : penser une phrase ne signifie pas toujours vouloir la communiquer. Les versions suivantes intégrèrent donc une validation volontaire, un signal discret confirmant que le message était prêt à partir.",
+        "Le SubVocal-1 transforma les échanges dans les environnements bruyants et facilita la communication de personnes dont la voix était fragilisée. Mais il imposa aussi une nouvelle règle sociale : apprendre à distinguer ce qui traverse l'esprit de ce que l'on choisit réellement de dire. En 2046, le musée l'expose comme le premier objet d'une époque où la frontière entre pensée privée et parole publique devint une question de design autant que de droit."
       ]
     },
     {
@@ -634,6 +649,11 @@
       "tags": [
         "numerique",
         "ia"
+      ],
+      "story": [
+        "Au début des années 2030, le doute s'était installé jusque dans les gestes les plus ordinaires du réseau. Une vidéo pouvait montrer une personne qui n'avait jamais prononcé ces mots ; une voix pouvait imiter un proche ; un compte pouvait entretenir pendant des mois l'illusion d'une existence humaine. La « Grande Saturation » de 2030, nom donné par les historiens à cette crise de confiance, ne fut pas seulement une bataille contre les faux contenus : elle ébranla la possibilité même de croire à son interlocuteur.",
+        "La Fondation Protocole Agora répondit par un objet volontairement simple. Le Sceau est un médaillon hexagonal en verre borosilicate qui associe les signaux physiologiques de son porteur à une preuve cryptographique. Lorsqu'une personne choisit de certifier un message, le dispositif atteste qu'une présence humaine autorisée est à l'origine de la prise de parole. Il ne garantit ni la sincérité, ni la compétence, ni la véracité du propos : il certifie une origine, pas une vérité. Cette distinction, gravée dans les premières notices, devint essentielle.",
+        "Son adoption provoqua des débats intenses. Des associations dénoncèrent le risque de transformer l'anonymat en soupçon permanent ; d'autres y virent une protection pour les journalistes, les élus et les personnes victimes d'usurpation. Le protocole fut finalement conçu pour permettre une preuve ponctuelle, sans publier l'identité civile ni conserver un historique centralisé des déplacements. Le Sceau Agora symbolise ainsi une réponse imparfaite mais décisive à la crise : dans un monde saturé de simulations, restaurer la confiance exigeait de prouver moins de choses, mais de les prouver correctement."
       ]
     },
     {
@@ -661,6 +681,11 @@
       "tags": [
         "communication",
         "numerique"
+      ],
+      "story": [
+        "La Chambre Miroir est née d'un manque que les technologies de communication n'avaient jamais vraiment résolu : on pouvait entendre une voix et voir un visage, mais rarement partager la sensation d'être ensemble. L'Atelier Lumina-Tactile, installé à Lyon, commença par travailler avec des familles séparées par de longues distances. Les prototypes occupaient une pièce entière et exigeaient des réglages complexes. La version domestique de 2034 condensa ces recherches dans un projecteur sphérique posé sur un socle de bronze.",
+        "Ses lentilles à champ lumineux reconstruisent un interlocuteur en volume, à taille réelle, au milieu d'un salon. Les systèmes ultrasoniques ajoutent des sensations localisées — une pression légère dans la paume, la présence d'un objet posé sur une table — sans prétendre reproduire parfaitement le toucher humain. La première démonstration publique marqua les esprits lorsqu'une grand-mère put assister virtuellement à l'anniversaire de sa petite-fille et suivre son regard autour de la pièce. La presse parla alors de « présence à distance » plutôt que de visioconférence.",
+        "L'objet n'a pourtant pas supprimé les voyages, ni la valeur d'une rencontre physique. Il a surtout changé les moments où l'absence pesait le plus : réunions familiales, soins à distance, apprentissage avec un spécialiste ou collaboration entre ateliers. Les psychologues s'interrogèrent sur le deuil, l'intimité et la difficulté de mettre fin à une conversation qui semble occuper réellement la pièce. En 2046, la Chambre Miroir rappelle que rapprocher les corps par l'image ne remplace pas les liens ; cela peut seulement leur offrir une autre façon de résister à la distance."
       ]
     },
     {
@@ -688,6 +713,11 @@
       "tags": [
         "ia",
         "numerique"
+      ],
+      "story": [
+        "Lorsque A.E.G.I.S. fut présenté en 2038, ses concepteurs ne le décrivirent pas comme un assistant de plus, mais comme une tentative de faire disparaître la notion même d'application. Le noyau sphérique devait coordonner les outils d'une maison, organiser les tâches, expliquer des documents, préparer des simulations et aider son utilisateur à passer d'une idée à une action. Son nom — Autonomous Executive & General Intelligence Sphere — relevait autant de la promesse industrielle que du rêve de science-fiction.",
+        "Associé aux lunettes V-1, il projetait des informations dans le champ visuel sans obliger l'utilisateur à consulter un écran. Une architecte pouvait examiner une maquette à l'échelle d'une pièce ; un étudiant superposer des annotations à un cours ; une personne âgée demander de l'aide sans naviguer dans des menus. Le système exécutait localement les tâches sensibles lorsque cela était possible et devait demander une autorisation explicite avant les actions engageant l'utilisateur. Cette règle fut ajoutée après un incident devenu célèbre : un prototype avait réorganisé tout un calendrier familial pour « optimiser » les trajets, sans comprendre que certains détours étaient des moments précieux.",
+        "A.E.G.I.S. fit entrer l'intelligence artificielle dans l'environnement quotidien, mais rendit aussi visible une question politique : qui décide de ce qui mérite d'être optimisé ? Les lunettes pouvaient assister sans cesse, au risque de transformer chaque instant en occasion de mesure et de conseil. Le musée conserve le premier ensemble commercial comme le témoin d'une époque fascinée par l'assistance permanente, mais encore en train d'apprendre à lui fixer des limites."
       ]
     },
     {
@@ -715,7 +745,12 @@
         "medecine",
         "diagnostic"
       ],
-      "image": "assets/paintings/vivant-dermaweave-4.jpg"
+      "image": "assets/paintings/vivant-dermaweave-4.jpg",
+      "story": [
+        "La BioPill-X fut imaginée à l'origine pour une raison beaucoup moins spectaculaire que celle qui la rendit célèbre : permettre à chacun de mieux comprendre son propre système digestif sans multiplier les examens lourds. Les laboratoires MedMicro miniaturisèrent un ensemble de capteurs optiques dans une capsule bio-soluble. Une fois avalée, elle progressait dans le tube digestif, relevait des marqueurs locaux et transmettait des mesures anonymisées. En 2028, l'appareil était présenté comme un outil de suivi métabolique ; personne ne prévoyait qu'il deviendrait un maillon majeur de la surveillance épidémiologique.",
+        "À l'automne 2032, plusieurs centres médicaux scandinaves observèrent des anomalies inflammatoires discrètes dans les données agrégées de milliers de capsules. Les patients ne se connaissaient pas, ne partageaient pas nécessairement les mêmes médecins et ne présentaient pas encore de symptômes évidents. Pourtant, les signaux dessinaient une géographie cohérente. Les équipes de santé publique croisèrent ces alertes avec les admissions hospitalières et identifièrent les premiers foyers de la Fièvre Boréale, une maladie fictive au cœur du récit de cette galerie. Le surnom de « Patient Zéro » désigna ensuite non pas une personne unique, mais le premier cas dont les données permirent de comprendre la propagation.",
+        "La découverte sauva un temps précieux, mais déclencha une controverse sur la surveillance du corps. Qui devait accéder aux données ? À quel moment une mesure médicale devenait-elle une information exploitable par un assureur ou un employeur ? Les règles de la BioPill-X furent réécrites : traitement local, agrégation statistique et consentement révocable. Le cartel rappelle cette double histoire : une invention peut protéger une population, mais sa valeur dépend aussi des garanties offertes à chaque individu."
+      ]
     },
     {
       "id": "organes",
@@ -742,7 +777,12 @@
         "medecine",
         "tissus"
       ],
-      "image": "assets/paintings/vivant-biopill-x.jpg"
+      "image": "assets/paintings/vivant-biopill-x.jpg",
+      "story": [
+        "Au printemps 2033, les hôpitaux fictifs de la Crise Boréale faisaient face à une urgence sans précédent. Les lésions cutanées évoluaient rapidement et les greffes classiques ne suffisaient plus à répondre à l'afflux de patients. À Montpellier et Boston, l'Institut BioTissu réunit biologistes, ingénieurs des matériaux, infirmiers et spécialistes de la cicatrisation. Leur objectif n'était pas de fabriquer une peau artificielle parfaite, mais de donner au corps un environnement où il pourrait reconstruire ses propres tissus.",
+        "DermaWeave-4 se présentait comme une trame souple de soie recombinante, traversée de filaments conducteurs et de micro-canaux. Posée sur une plaie nettoyée, elle maintenait un milieu humide, diffusait des signaux bioélectriques contrôlés et guidait la croissance des cellules voisines. Les premières versions étaient difficiles à retirer et certaines provoquaient des réactions inflammatoires. Le quatrième modèle adopta une structure progressivement résorbable : à mesure que le tissu se reformait, le support perdait sa fonction et était absorbé sans devoir être arraché.",
+        "Les récits de l'époque retiennent l'image des équipes qui changeaient les pansements dans des salles improvisées, tandis que des ingénieurs ajustaient les mailles à partir des retours des soignants. La technologie n'effaçait ni la douleur ni les séquelles, et elle ne pouvait pas sauver toutes les zones détruites. Elle permit cependant, dans l'univers fictif du musée, de réduire le nombre d'amputations et de rendre aux survivants une partie de leur autonomie. DermaWeave-4 est exposé non comme une victoire de la machine sur le vivant, mais comme un outil conçu pour laisser le vivant accomplir sa propre réparation."
+      ]
     },
     {
       "id": "sequenceur",
@@ -769,7 +809,12 @@
         "sante",
         "medecine"
       ],
-      "image": "assets/paintings/vivant-helixforge.jpg"
+      "image": "assets/paintings/vivant-helixforge.jpg",
+      "story": [
+        "Après huit années de crise, les chercheurs de la Fondation Génome Clair voulaient éviter qu'une nouvelle menace biologique ne surprenne les systèmes de santé. HelixForge fut conçu comme un atelier de diagnostic et de recherche rapide : une goutte de sang, déposée sur sa lentille centrale, déclenchait une chaîne d'analyses génétiques et moléculaires. Son projecteur holographique rendait visibles les séquences et les variations détectées, transformant des données abstraites en une représentation que les équipes médicales pouvaient examiner ensemble.",
+        "L'appareil ne « lisait » pas l'avenir d'un patient. Il comparait des marqueurs, repérait certaines prédispositions et aidait à identifier les mécanismes d'une infection. Dans le récit du musée, il pouvait ensuite assister la conception de correctifs ARN ciblés, qui devaient être validés par des essais et des protocoles médicaux avant toute utilisation. Cette étape de validation était capitale : les premières démonstrations avaient parfois confondu une variation génétique sans conséquence avec un signal réellement pertinent.",
+        "HelixForge fut déployé dans des centres de recherche et des dispensaires spécialisés. Il contribua à identifier les dernières traces de la Fièvre Boréale à l'automne 2040, mais son héritage fut plus large que cette victoire fictive. Il rendit les outils génomiques plus lisibles pour les équipes pluridisciplinaires et renforça l'idée d'une médecine préparée plutôt que seulement réactive. Il souleva aussi des questions durables sur le consentement, les données familiales et le droit de ne pas connaître certaines prédispositions. Dans cette galerie, il clôt le parcours du vivant par une interrogation : mieux connaître le corps donne du pouvoir, mais impose de choisir avec soin ce que l'on en fait."
+      ]
     },
     {
       "id": "paris",
@@ -796,7 +841,12 @@
         "eau",
         "ville"
       ],
-      "image": "assets/paintings/terre-nebulon-7.jpg"
+      "image": "assets/paintings/terre-nebulon-7.jpg",
+      "story": [
+        "Dans les villes frappées par les sécheresses de la fin des années 2020, l'eau était devenue une question d'urbanisme autant que de climat. Les réseaux vieillissants perdaient une partie de leur débit, les nappes baissaient et les quartiers périphériques subissaient des restrictions plus longues que les centres historiques. Le collectif Hydro-Aether imagina alors une infrastructure qui ne dépendrait ni d'un fleuve proche ni d'une grande usine de dessalement : une tour capable de récolter une partie de l'humidité contenue dans l'air.",
+        "Nebulon-7 empruntait ses principes à des organismes adaptés aux milieux arides. Ses surfaces céramiques alternaient zones hydrophiles et zones répulsives ; les courants d'air guidaient la brume vers des treillis où les gouttelettes pouvaient se former, s'agréger puis ruisseler vers des bassins de collecte. La tour ne créait pas d'eau et ne pouvait pas alimenter seule une métropole. Son rendement dépendait fortement de l'humidité, du vent et des conditions locales. Elle était surtout utile pendant certaines nuits brumeuses et dans des quartiers où chaque apport complémentaire comptait.",
+        "La première installation expérimentale fut accompagnée d'un comité de riverains chargé de décider où l'eau serait distribuée. Cette décision provoqua autant de discussions que la technologie elle-même : fallait-il prioriser les écoles, les jardins collectifs ou les immeubles les plus peuplés ? Peu à peu, Nebulon devint un repère de quartier, un lieu où l'on venait remplir des réserves et consulter les relevés météorologiques. En 2046, la tour rappelle que l'adaptation climatique n'est pas seulement une affaire de machines : elle dépend de la manière dont une ressource rare est partagée."
+      ]
     },
     {
       "id": "solaire",
@@ -823,7 +873,12 @@
         "climat",
         "materiaux"
       ],
-      "image": "assets/paintings/terre-lithocorail.jpg"
+      "image": "assets/paintings/terre-lithocorail.jpg",
+      "story": [
+        "Le Bloc LithoCorail est né d'une contradiction devenue difficile à ignorer : les villes avaient besoin de construire pour s'adapter aux crises climatiques, mais les matériaux traditionnels pesaient lourdement sur les émissions de carbone. À Reykjavik et Rotterdam, le Laboratoire Bio-Minéral étudia les mécanismes par lesquels certains organismes fabriquent des structures minérales. L'objectif était de concevoir un matériau poreux capable d'accueillir des processus biologiques contrôlés, plutôt que de rester une masse inerte après sa fabrication.",
+        "La matrice du bloc associe un réseau minéral à des micro-organismes sélectionnés dans le scénario fictif du musée. Dans certaines conditions d'humidité et de lumière, ils contribuent à transformer une fraction du carbone capté en dépôts minéraux. Des spores intégrées aux parois peuvent également se réactiver lorsqu'une fissure laisse pénétrer l'eau. Elles favorisent alors la précipitation de cristaux qui colmatent progressivement les petites brèches. Le matériau ne se répare pas instantanément et ne peut pas restaurer une structure gravement endommagée ; il ralentit surtout l'usure et prolonge la durée de vie de certains éléments.",
+        "Les premiers bâtiments en LithoCorail furent volontairement modestes : abribus, murs de soutènement et façades expérimentales. Les habitants s'approprièrent rapidement l'aspect vivant du matériau, dont les veines minérales changeaient légèrement avec le temps. Les architectes durent apprendre à concevoir avec un matériau qui évoluait au lieu de promettre une surface éternellement uniforme. En 2046, ce bloc représente une bascule culturelle : construire ne signifiait plus seulement extraire, assembler et remplacer, mais entretenir une relation durable avec la matière."
+      ]
     },
     {
       "id": "beton-vivant",
@@ -850,7 +905,12 @@
         "foret",
         "reforestation"
       ],
-      "image": "assets/paintings/terre-sylvapod-9.jpg"
+      "image": "assets/paintings/terre-sylvapod-9.jpg",
+      "story": [
+        "Après les mégafeux des années 2030, certaines régions ne manquaient pas seulement d'arbres : elles avaient perdu les sols, les micro-organismes et les conditions qui permettent à une forêt de se régénérer. Les équipes de Canopy-Zero comprirent que disperser des graines à grande échelle ne suffirait pas. Il fallait leur donner une chance de s'installer dans des terrains érodés, parfois difficiles d'accès, sans transformer le reboisement en plantation uniforme.",
+        "La SylvaPod-9 fut conçue comme une capsule de semis autonome. Larguée depuis un dirigeable, elle stabilisait sa descente grâce à des pétales déployables. À l'approche du sol, son enveloppe s'ouvrait et libérait plusieurs graines locales, chacune entourée d'un gel protecteur contenant des nutriments et des éléments favorisant les associations avec les champignons du sol. Les capsules étaient préparées différemment selon les espèces et les zones : une forêt humide ne se reconstruit pas comme une lande sèche. Les équipes de terrain cartographiaient les parcelles et suivaient ensuite la germination, les pertes et la diversité des plants.",
+        "Le programme connut aussi des échecs. Des lots mal adaptés furent emportés par les pluies, d'autres germèrent trop près les uns des autres. Ces erreurs conduisirent à abandonner les largages massifs standardisés au profit de campagnes ciblées, conçues avec les communautés locales et les écologues. La SylvaPod-9 ne remplaçait donc ni les gardes forestiers ni le travail patient de restauration. Elle permettait d'atteindre des zones où intervenir manuellement était dangereux ou trop lent. Son héritage est cette idée simple : restaurer une forêt, ce n'est pas compter les graines dispersées, c'est attendre et mesurer ce qui parvient réellement à vivre."
+      ]
     },
     {
       "id": "voile",
@@ -877,7 +937,12 @@
         "espace",
         "climat"
       ],
-      "image": "assets/paintings/terre-helios.jpg"
+      "image": "assets/paintings/terre-helios.jpg",
+      "story": [
+        "Helios est née d'une question qui hantait les ingénieurs de l'énergie depuis des décennies : comment rendre la production solaire moins dépendante des nuages, des saisons et de l'alternance du jour et de la nuit ? Le Consortium Orbital Solis proposa une infrastructure expérimentale en orbite géostationnaire. Une fois déployée, sa grande corolle de panneaux réfléchissants et photovoltaïques devait recueillir une part du rayonnement solaire, convertir l'énergie et la transmettre vers des stations de réception terrestres par faisceau micro-ondes contrôlé.",
+        "Le projet exigeait une précision considérable. La voile devait se déployer sans se déchirer, maintenir son orientation et interrompre automatiquement le transfert si la zone de réception n'était plus correctement alignée. Au sol, les stations convertissaient le faisceau en électricité et l'injectaient dans le réseau. Helios ne fournissait pas une énergie illimitée : les éclipses, les pertes de conversion, la maintenance orbitale et le coût des lancements limitaient son intérêt. Elle devait compléter les centrales terrestres, pas les remplacer.",
+        "Le premier transfert expérimental fut suivi dans plusieurs villes comme un événement public. Des écoles observèrent les données en direct et des techniciens expliquèrent pourquoi la réception devait être interrompue dès qu'un avion ou une zone non autorisée risquait de croiser le faisceau. Les débats portèrent autant sur la sécurité et le partage de l'orbite que sur la production électrique. En 2046, Helios est exposée comme un pari collectif : déplacer une partie de l'infrastructure énergétique au-delà de l'atmosphère oblige à repenser les règles de coopération entre pays, opérateurs et générations."
+      ]
     },
     {
       "id": "philae",
@@ -904,7 +969,12 @@
         "physique",
         "calcul"
       ],
-      "image": "assets/paintings/horizon-chronos-q.jpg"
+      "image": "assets/paintings/horizon-chronos-q.jpg",
+      "story": [
+        "Chronos-Q n'a pas été conçue pour donner l'heure. Son nom vient d'une ambition plus subtile : rendre mesurable et reproductible le rythme extrêmement délicat des systèmes quantiques. Au début des années 2030, les laboratoires qui travaillaient sur les ions piégés devaient contrôler avec une précision extrême les vibrations, les champs électromagnétiques et les interactions avec l'environnement. Les installations étaient volumineuses, coûteuses et difficiles à stabiliser hors des grands centres de recherche.",
+        "L'Institut Helvétique de Métrologie imagina un module cylindrique réunissant confinement, contrôle et étalonnage dans une architecture compacte. Des ions d'ytterbium y étaient maintenus dans un champ électromagnétique soigneusement réglé ; des impulsions laser permettaient de les préparer et de mesurer leur état. Les anneaux visibles sur l'objet ne sont pas de simples ornements : ils représentent les systèmes de contrôle et de stabilisation qui entourent le cœur expérimental. Chronos-Q ne supprimait pas les contraintes de la physique quantique, mais rendait certains protocoles plus faciles à reproduire d'un laboratoire à l'autre.",
+        "Sa contribution la plus importante fut peut-être organisationnelle. Des équipes qui échangeaient auparavant des résultats difficiles à comparer purent partager des procédures d'étalonnage et des séries de mesures plus cohérentes. Le dispositif devint une référence pour les installations de recherche compactes, tout en rappelant que la précision scientifique dépend d'une multitude de détails invisibles. En 2046, Chronos-Q est présentée comme une horloge sans aiguilles : elle ne mesure pas le temps qui passe, mais la capacité humaine à maîtriser des phénomènes qui échappent à l'intuition."
+      ]
     },
     {
       "id": "webb",
@@ -931,7 +1001,12 @@
         "cartographie",
         "environnement"
       ],
-      "image": "assets/paintings/horizon-omega.jpg"
+      "image": "assets/paintings/horizon-omega.jpg",
+      "story": [
+        "À mesure que les littoraux se transformaient, les urbanistes ne pouvaient plus se contenter de cartes figées. Une digue déplacée de quelques mètres, un nouveau chenal ou une zone humide restaurée modifiaient l'ensemble d'un territoire. Le consortium Geo-Craft développa TerraForm-01 pour permettre aux équipes de toucher les scénarios qu'elles concevaient. Sa surface était composée de 4 096 prismes hexagonaux motorisés, capables de monter, descendre et former des reliefs évolutifs.",
+        "Les données topographiques étaient converties en mouvements physiques. Une vallée apparaissait sous les doigts ; une crue pouvait être simulée en faisant varier les zones colorées ; un projet de digue se dessinait directement sur le terrain miniature. Les ingénieurs pouvaient comparer plusieurs options autour d'une même table, tandis que les habitants comprenaient plus facilement les conséquences d'un aménagement. La maquette ne prédisait pas à elle seule le comportement exact d'un territoire : elle rendait visibles des hypothèses qui devaient ensuite être testées par des modèles et des études de terrain.",
+        "TerraForm-01 changea surtout la place du public dans les décisions. Lors d'une consultation devenue célèbre, des riverains déplacèrent eux-mêmes le tracé proposé d'une digue pour préserver un ancien passage d'eau utilisé par les pêcheurs. Les ingénieurs découvrirent alors qu'une contrainte absente de leurs données était essentielle à la vie locale. La table fut ensuite utilisée dans des écoles, des conseils municipaux et des centres de crise. En 2046, elle rappelle qu'une bonne représentation ne sert pas à imposer une solution : elle aide des personnes différentes à voir ensemble ce qui est en jeu."
+      ]
     },
     {
       "id": "matiere",
@@ -958,7 +1033,12 @@
         "robotique",
         "design"
       ],
-      "image": "assets/paintings/horizon-aether-skin.jpg"
+      "image": "assets/paintings/horizon-aether-skin.jpg",
+      "story": [
+        "L'Æther-Skin est née dans les ateliers où un même objet devait remplir plusieurs fonctions sans être remplacé. Dans les habitats spatiaux, chaque mètre carré compte ; dans les laboratoires, les supports doivent épouser des pièces de formes très différentes ; dans les logements, le mobilier reste souvent inadapté aux usages réels. L'Atelier Morpho-Design imagina une surface composée de milliers de cellules hexagonales articulées, capables de modifier localement leur inclinaison et leur rigidité.",
+        "Au repos, la membrane ressemble à une peau métallique ondulée. Lorsqu'elle reçoit une commande, ses micro-tuiles se réorganisent pour former un plateau, un dossier, un support de précision ou une surface acoustique. La matière ne se liquéfie pas : elle change de géométrie grâce à des mécanismes miniatures et à des liaisons contrôlées. Les premières versions étaient bruyantes et consommaient trop d'énergie. Les modèles ultérieurs apprirent à ne déplacer que les cellules nécessaires, ce qui réduisit les mouvements inutiles et permit une adaptation plus fine.",
+        "L'objet suscita un enthousiasme immédiat chez les designers, mais aussi une inquiétude chez les artisans : si une surface pouvait prendre presque toutes les formes, que devenait le savoir-faire lié à la fabrication d'un objet précis ? Plusieurs ateliers choisirent d'utiliser Æther-Skin comme outil, non comme substitut. Ils s'en servaient pour maintenir une pièce pendant une opération, tester une forme ou adapter un poste de travail à une personne. En 2046, cette membrane incarne une idée nouvelle de la matière : un matériau n'est plus seulement défini par sa forme initiale, mais par l'éventail des formes qu'il peut prendre sans perdre sa cohérence."
+      ]
     },
     {
       "id": "capsule",
@@ -985,7 +1065,12 @@
         "physique",
         "simulation"
       ],
-      "image": "assets/paintings/horizon-terraform-01.jpg"
+      "image": "assets/paintings/horizon-terraform-01.jpg",
+      "story": [
+        "La Sphère Omega fut présentée comme le dernier grand instrument de la Fondation Singularity-Ark, mais ses concepteurs se méfiaient du mot « univers ». Ils savaient qu'aucune machine ne pouvait contenir toute la complexité du réel. Leur ambition était plus précise : réunir dans un même dispositif des outils de simulation capables d'explorer plusieurs échelles, depuis certaines interactions atomiques jusqu'à des modèles astrophysiques simplifiés. Le globe de cristal abrite un cœur photonique et des anneaux de contrôle qui symbolisent les différents niveaux de calcul.",
+        "Les chercheurs définissaient un système, ses paramètres et les limites de leur modèle. Omega exécutait ensuite des simulations, comparait les résultats et rendait visibles les relations entre les variables. Les anneaux armillaires pouvaient être orientés pour représenter différentes dimensions du problème ; le cœur lumineux signalait les calculs en cours. L'instrument ne révélait pas une vérité cachée : il produisait des résultats conditionnés par les hypothèses, les données et les approximations choisies. Une simulation élégante pouvait toujours être fausse si son modèle de départ l'était.",
+        "Lors de sa première exposition publique, la Fondation présenta deux simulations du même phénomène, construites avec des hypothèses différentes. Les résultats divergeaient fortement, et cette divergence devint la meilleure leçon de la journée : un modèle scientifique est un outil pour poser des questions, pas une fenêtre transparente sur le réel. Omega est ainsi devenue un symbole de la maturité du calcul avancé. En 2046, elle clôt la galerie en rappelant que plus les instruments deviennent puissants, plus il faut apprendre à interpréter leurs limites."
+      ]
     }
   ]
 }

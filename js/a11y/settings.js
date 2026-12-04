@@ -23,6 +23,7 @@ export function initSettings(state, dialog) {
     form.contrast.checked = Boolean(p.contrast);
     form.reduceMotion.checked = reducedMotion(p);
     form.sound.checked = Boolean(p.sound);
+    form.music.checked = p.music !== false; // musique active par défaut
     form.touch.checked = p.touch ?? coarseQuery.matches;
     form.textScale.value = String(p.textScale ?? 1);
   };

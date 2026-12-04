@@ -6,7 +6,7 @@ import { MuseumState } from './core/state.js';
 import { createGuide } from './guide/guide.js';
 import { GameEngine } from './game/engine.js';
 import { Input } from './game/input.js';
-import { TILE, faceToward } from './game/kit.js';
+import { faceToward } from './game/kit.js';
 import { buildHall, doorSpawn } from './game/hall.js';
 import { buildWorld, buildPavilion, buildCasino } from './game/worlds.js';
 import { createRegister } from './ui/register.js';
@@ -26,8 +26,8 @@ import { announce } from './a11y/announcer.js';
 import { initSound, sound } from './ui/sound.js';
 import { createDialogue } from './ui/dialogue.js';
 import { irisTransition } from './ui/transition.js';
-import { createMinimap } from './ui/minimap.js';
 import { playDoorIntro } from './ui/door-intro.js';
+import { createMusic } from './ui/music.js';
 import { h, $, $$ } from './ui/dom.js';
 
 const PORTRAIT_SHEET = 'assets/tux-spritesheet.png'; // grands portraits (planche TuxMath)
@@ -60,6 +60,26 @@ async function boot() {
 
   const settings = initSettings(state, $('#settings-dialog'));
   initSound(() => state.prefs.sound);
+  // Musique d'ambiance en boucle (active par défaut, coupable depuis le HUD ou les réglages)
+  const music = createMusic({ isOn: () => state.prefs.music !== false });
+  const musicBtn = $('[data-music-toggle]');
+  const paintMusicBtn = () => {
+    const on = state.prefs.music !== false;
+    musicBtn.setAttribute('aria-pressed', String(on));
+    musicBtn.setAttribute('aria-label', `Musique d'ambiance : ${on ? 'activée' : 'coupée'}`);
+    musicBtn.title = on ? 'Couper la musique' : 'Remettre la musique';
+    musicBtn.classList.toggle('is-off', !on);
+  };
+  musicBtn.addEventListener('click', () => {
+    state.setPref('music', state.prefs.music === false);
+    $('#viewport').focus();
+  });
+  state.addEventListener('change', (e) => {
+    if (e.detail?.reason !== 'prefs') return;
+    paintMusicBtn();
+    music.sync();
+  });
+  paintMusicBtn();
   const guide = createGuide(state);
   const isReduced = () => reducedMotion(state.prefs);
   const FINAL = content.finalRoom.id;
@@ -95,16 +115,7 @@ async function boot() {
   setInterval(pauseCheck, 100);
   engine.addEventListener('move', () => dialogue.onPlayerMove());
 
-  const minimap = createMinimap({ el: $('[data-minimap]'), content, state });
   const register = createRegister({ el: $('[data-register]'), content, state });
-  let lastDot = '';
-  engine.addEventListener('tick', () => {
-    if (sceneId !== 'hall') return;
-    const key = `${Math.round(engine.feet.x / 8)},${Math.round(engine.feet.y / 8)}`; // n'écrit le style que si le point bouge
-    if (key === lastDot) return;
-    lastDot = key;
-    minimap.moveDot(engine.feet.x, engine.feet.y, TILE);
-  });
 
   const wheel = new RouletteWheel(content, state, guide);
 
@@ -282,8 +293,10 @@ async function boot() {
         h('figcaption', { class: 'work-art-caption' }, archive.origin)),
       h('div', { class: 'cartel' },
         h('p', { class: 'cartel-subtitle' }, archive.subtitle),
-        h('p', { class: 'cartel-body' }, state.prefs.falc ? archive.falc : archive.text),
-        archive.note ? h('p', { class: 'cartel-fact' }, archive.note) : null,
+        state.prefs.falc || !archive.story?.length
+          ? h('p', { class: 'cartel-body' }, state.prefs.falc ? archive.falc : archive.text)
+          : h('div', { class: 'cartel-story' }, archive.story.map((p) => h('p', { class: 'cartel-body' }, p))),
+        archive.note && !archive.story?.length ? h('p', { class: 'cartel-fact' }, archive.note) : null,
         h('p', { class: 'cartel-fact' }, 'Archive contextuelle : elle ne compte pas parmi les souvenirs à restaurer.'))));
   }
 
@@ -481,8 +494,10 @@ async function boot() {
   function showInfo(title, ...nodes) {
     const dialog = $('#work-dialog');
     dialog.classList.remove('is-item-get');
-    dialog.querySelector('[data-work-content]').replaceChildren(h('h2', { id: 'work-title' }, title), ...nodes);
+    const heading = h('h2', { id: 'work-title', tabindex: '-1' }, title);
+    dialog.querySelector('[data-work-content]').replaceChildren(heading, ...nodes);
     if (!dialog.open) dialog.showModal();
+    heading.focus(); // focus sur le titre (lu par les lecteurs d'écran), sans cadre jaune sur la croix
   }
 
   // ------------------------------------------------------------ progression
@@ -509,7 +524,7 @@ async function boot() {
     const mem = Math.round(state.memoryRatio() * 100);
     $('[data-memory-meter]').value = mem;
     $('[data-memory-value]').textContent = `${mem} %`;
-    // La progression de la galerie est affichée dans le plan du musée (à droite) : rien ne masque le mur du fond
+    // La progression de la galerie est affichée sur le cartel du mur et dans le registre (à droite)
     const room = content.roomsById[sceneId];
     $('[data-room-bar]').hidden = true;
     if (room) {
@@ -519,7 +534,6 @@ async function boot() {
       $('[data-room-meter]').value = pct;
       $('[data-room-value]').textContent = p.done >= p.goal ? `${p.done}/${p.goal} · restaurée !` : `${p.done}/${p.goal} souvenirs`;
     }
-    minimap.render(sceneId);
     register.render(sceneId);
   }
 

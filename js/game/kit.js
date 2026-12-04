@@ -28,19 +28,20 @@ const SRC = (name) => (name.startsWith('mi-') || ['crate', 'flowers', 'tree', 'p
 
 /**
  * Meuble ou décor en pixel art, ancré en haut à gauche ; z-index = bas de l'objet (profondeur).
- * L'image est un enfant (.prop-img) pour que l'ombre portée (.prop-shadow) passe dessous.
+ * L'image est un enfant (.prop-img) ; dessous : l'occlusion au sol (.prop-shadow) et la silhouette projetée (.cast).
  */
 export function prop(name, x, y, { solid = false, hitbox = null, cls = '', flat = false, shadow = !flat } = {}) {
   const [pw, ph] = SIZES[name];
   const w = pw / 16;
   const hh = ph / 16;
-  const tall = hh >= 2;
+  const img = { 'background-image': `url("${SRC(name)}")` };
   return at('div', x, y, w, hh, {
     class: `prop prop--${name} ${flat ? 'prop--flat' : ''} ${cls}`, 'aria-hidden': 'true', 'data-solid': solid || null, 'data-hitbox': hitbox,
     style: { 'z-index': flat ? 1 : Math.round((y + hh) * TILE) },
   },
-  shadow ? h('span', { class: `prop-shadow${tall ? ' prop-shadow--tall' : ''}` }) : null,
-  h('span', { class: 'prop-img', style: { 'background-image': `url("${SRC(name)}")` } }));
+  shadow ? h('span', { class: 'cast', style: img }) : null,
+  shadow ? h('span', { class: 'prop-shadow' }) : null,
+  h('span', { class: 'prop-img', style: img }));
 }
 
 /**
@@ -110,6 +111,7 @@ export function npc(data, onTalk) {
     'data-dir': data.facing ?? 'down',
     style: { 'z-index': Math.round(data.y * TILE) },
   },
+  h('span', { class: 'npc-sprite cast', 'aria-hidden': 'true', style: { 'background-image': `url("assets/npc/${data.sprite}.png")` } }),
   h('span', { class: 'npc-shadow', 'aria-hidden': 'true' }),
   h('span', { class: 'npc-sprite', 'aria-hidden': 'true', style: { 'background-image': `url("assets/npc/${data.sprite}.png")` } }),
   h('figcaption', { class: 'npc-name' }, data.name, data.real ? h('small', {}, data.role) : null),

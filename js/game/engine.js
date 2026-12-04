@@ -42,10 +42,12 @@ export class GameEngine extends EventTarget {
     this.pingu.setAttribute('aria-label', 'Tux, la mascotte');
     const shadow = document.createElement('span');
     shadow.className = 'tux-shadow';
+    const cast = document.createElement('span');
+    cast.className = 'tux-cast';
     const body = document.createElement('span');
     body.className = 'tux-sprite';
-    this.pingu.append(shadow, body);
-    this.sprite = new SpriteAnimator(body, atlas, { scale: SCALE, imageUrl });
+    this.pingu.append(cast, shadow, body);
+    this.sprite = new SpriteAnimator(body, atlas, { scale: SCALE, imageUrl, mirrors: [cast] });
     this.play('idle');
     this.bubble = document.createElement('span');
     this.bubble.className = 'tux-bubble';
