@@ -25,6 +25,7 @@ function freshState(prefs) {
     finalSeen: false,
     secretFound: false, // la roulette est tombée sur « ??? » : la salle secrète est ouverte
     secretSeen: [], // vitrines de la salle secrète déjà lues
+    parlorWins: [], // mini-jeux des tableaux de la salle secrète déjà gagnés
     profile: { roomTime: {}, readTime: {}, fails: {}, attempts: 0, firstTry: 0, bluffCaught: 0, bluffFooled: 0 },
     prefs: prefs ?? { falc: false, textScale: 1, contrast: false, reduceMotion: null, sound: false, music: true, touch: null },
     seed: Math.floor(Math.random() * 1e9),

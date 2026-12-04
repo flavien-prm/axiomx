@@ -18,6 +18,7 @@ import { createAvatar } from './casino/avatar.js';
 import { renderTimeline } from './museum/timeline.js';
 import { createFreeTour } from './museum/free-tour.js';
 import { createMinigames } from './museum/minigames.js';
+import { createParlorGames } from './casino/parlor-games.js';
 import { creatorsTerminal } from './museum/creators.js';
 import { createSecretTokens } from './egg/secret-tokens.js';
 import { createPinguPanic } from './egg/pingu-panic.js';
@@ -148,6 +149,14 @@ async function boot() {
         if (done) jackpot(room.name);
       }
       afterModal();
+    },
+  });
+  // Mini-jeux des tableaux de la salle secrète : même fenêtre que les épreuves (sa fermeture relâche Tux et rafraîchit la salle)
+  const parlor = createParlorGames({
+    dialog: $('#game-dialog'), state, isReduced,
+    onWin: () => {
+      updateHud();
+      pendingCelebration = 'cheer';
     },
   });
   function afterModal() {
@@ -329,6 +338,12 @@ async function boot() {
         h('p', { class: 'cartel-heritage' }, h('strong', {}, 'Le lien avec le musée : '), ex.link),
         first ? h('p', { class: 'cartel-fact' }, '+1 jeton de mémoire pour cette lecture.') : null));
       updateHud();
+    },
+    onParlor(game, btn) {
+      engine.approach(btn);
+      engine.hold('read');
+      dialogue.close();
+      parlor.open(game);
     },
     onArcade(btn) {
       engine.approach(btn);

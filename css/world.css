@@ -639,6 +639,19 @@
   border: 3px solid #14110f;
   box-shadow: inset 0 0 0 2px #f0d77a, inset 0 0 0 4px #8c6d1f, 6px 7px 0 var(--shade);
 }
+/* Tableau dont le mini-jeu est gagné : petit sceau doré en bas à droite */
+.wall-portrait.is-won::after {
+  content: "✔";
+  position: absolute; right: -8px; bottom: -8px;
+  display: grid; place-items: center;
+  width: 20px; height: 20px;
+  font: 12px/1 var(--font-ui);
+  color: #14110f;
+  background: #f0d77a;
+  border: 3px solid #14110f;
+  border-radius: 50%;
+  pointer-events: none;
+}
 .wall-portrait-art {
   display: block; width: 100%; height: 100%;
   background: center / 100% 100% no-repeat;

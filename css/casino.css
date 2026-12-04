@@ -459,6 +459,116 @@ details summary { cursor: pointer; color: var(--velvet); font-weight: 600; }
 .game-done { justify-content: center; }
 .game-done[hidden] { display: none; }
 
+/* ---------- Mini-jeux des tableaux du Salon des Probabilités (js/casino/parlor-games.js) */
+.parlor {
+  display: grid; justify-items: center; gap: .8rem;
+  padding: 1rem;
+  background: url("../assets/tex/felt.png") 0 0 / 48px 48px, #1f5a3d;
+  border: 4px solid var(--ink);
+  box-shadow: inset 0 0 0 3px var(--gold), inset 0 0 0 6px #8c6d1f;
+}
+.parlor-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .8rem; }
+.parlor-actions [hidden] { display: none; }
+.bille-score { margin: 0; padding: .2rem .6rem; font: 1.25rem var(--font-ui); color: #f0d77a; background: #14110f; border: 3px solid var(--ink); }
+.parlor [aria-disabled="true"] { cursor: default; }
+
+/* Memory : 12 cartes */
+.memory-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: .6rem; width: min(100%, 560px); }
+@media (max-width: 600px) {
+  .memory-grid { grid-template-columns: repeat(4, 1fr); width: min(100%, 340px); }
+  /* Écran étroit : en-tête des épreuves sur une colonne (le compteur passe sous la consigne) */
+  .game-head { grid-template-columns: 1fr; }
+  .game-counter { grid-column: 1; grid-row: auto; justify-self: start; }
+}
+.memory-card {
+  aspect-ratio: 3 / 4; min-height: 0; padding: 0;
+  background: repeating-linear-gradient(45deg, #8b1e2d 0 6px, #6d1622 6px 12px);
+  border: 3px solid #14110f; border-radius: 6px;
+  box-shadow: inset 0 0 0 3px #f0d77a, 0 4px 0 #14110f;
+  transition: transform .15s;
+}
+.memory-card:hover:not(.is-up) { transform: translateY(-3px); }
+.memory-face { visibility: hidden; font: 2rem/1 var(--font-text); color: #14110f; }
+.memory-card.is-up { background: #fffaf0; box-shadow: inset 0 0 0 3px #d4af37, 0 4px 0 #14110f; }
+.memory-card.is-up .memory-face { visibility: visible; }
+.memory-card.is-red .memory-face { color: #b3202f; }
+.memory-card.is-found { background: #f0e6c4; opacity: .75; box-shadow: inset 0 0 0 3px #3d8b4f, 0 2px 0 #14110f; transform: translateY(2px); }
+
+/* Arrête la bille : roue de 16 cases */
+.bille-ring {
+  position: relative;
+  width: 260px; height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #3a2a1e 0 40%, #241a13 41% 58%, #d4af37 59% 61%, #5a3b22 62% 100%);
+  border: 4px solid #14110f;
+  box-shadow: 0 6px 0 #14110f, inset 0 0 0 4px #8c6d1f;
+}
+.bille-slot {
+  position: absolute; left: 50%; top: 50%;
+  width: 30px; height: 30px; margin: -15px 0 0 -15px;
+  background: #b3202f;
+  border: 3px solid #14110f; border-radius: 6px;
+  transform: rotate(var(--a)) translateY(-104px);
+}
+.bille-slot:nth-child(even) { background: #1d1a17; }
+.bille-slot.is-target { background: #f0d77a; box-shadow: 0 0 0 3px #fffaf0; }
+.bille-slot.is-ball::after {
+  content: ""; position: absolute; inset: 5px;
+  background: #fffaf0; border-radius: 50%;
+  box-shadow: inset -3px -3px 0 #b8ab95;
+}
+.bille-slot.is-hit { background: #3d8b4f; box-shadow: 0 0 0 4px #f0d77a; }
+.bille-slot.is-miss { box-shadow: 0 0 0 4px #e0705a; }
+.bille-hub {
+  position: absolute; left: 50%; top: 50%;
+  width: 70px; height: 70px; margin: -35px 0 0 -35px;
+  background: radial-gradient(circle, #f0d77a 0 30%, #d4af37 31% 60%, #8c6d1f 61%);
+  border: 4px solid #14110f; border-radius: 50%;
+}
+.bille-stop { min-width: 9rem; font-size: 1.1rem; }
+
+/* La somme reine : histogramme des 600 lancers */
+.somme-dice { margin: 0; font: 3rem/1 var(--font-text); color: #fffaf0; text-shadow: 0 3px 0 #14110f; letter-spacing: .2em; }
+.somme-chart { display: grid; grid-template-columns: repeat(11, 1fr); gap: .35rem; width: min(100%, 560px); }
+.somme-col { display: grid; grid-template-rows: auto 120px auto; justify-items: center; gap: .2rem; }
+.somme-count { font: .95rem var(--font-ui); color: #f0e6c4; }
+.somme-track { display: flex; align-items: flex-end; width: 100%; height: 120px; background: rgb(0 0 0 / .25); border: 2px solid #14110f; }
+.somme-bar { display: block; width: 100%; height: 0; background: #d4af37; box-shadow: inset 0 3px 0 #f0d77a; }
+.somme-label { font: .8rem var(--font-pixel); color: #fffaf0; }
+.somme-col.is-bet .somme-bar { background: #4fd9e8; box-shadow: inset 0 3px 0 #b7f2f8; }
+.somme-col.is-bet .somme-label { color: #4fd9e8; }
+.somme-col.is-king .somme-track { border-color: #f0d77a; box-shadow: 0 0 0 2px #f0d77a; }
+.somme-bets { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; }
+.somme-bet { min-width: 2.8rem; padding: .35rem .5rem; font: .85rem var(--font-pixel); }
+.somme-bet.is-picked { color: #14110f; background: #4fd9e8; }
+
+/* Le jeu des trois cartes */
+.cards-table { position: relative; width: min(100%, 420px); height: 190px; }
+.play-card {
+  position: absolute; top: 10px;
+  left: calc(var(--slot, 0) * 34% + 2%);
+  width: 30%; height: 170px; min-height: 0; padding: 0;
+  background: #fffaf0;
+  border: 3px solid #14110f; border-radius: 8px;
+  box-shadow: 0 5px 0 #14110f;
+  transition: left var(--dur, 400ms) ease-in-out, transform .15s;
+}
+.play-card-face { display: grid; place-items: center; gap: .2rem; height: 100%; color: #14110f; }
+.play-card-face b { font: 1.4rem var(--font-pixel); }
+.play-card-face i { font: normal 3.2rem/1 var(--font-text); }
+.play-card.is-red .play-card-face { color: #b3202f; }
+.play-card-back {
+  display: none; position: absolute; inset: 6px;
+  background: repeating-linear-gradient(45deg, #8b1e2d 0 7px, #6d1622 7px 14px);
+  border: 3px solid #f0d77a; border-radius: 4px;
+}
+.play-card.is-down .play-card-back { display: block; }
+.play-card.is-down .play-card-face { visibility: hidden; }
+.play-card.is-moving { transform: translateY(-8px); }
+.play-card[aria-disabled="false"]:hover { transform: translateY(-6px); }
+.play-card.is-win { box-shadow: 0 0 0 4px #f0d77a, 0 5px 0 #14110f; }
+.play-card.is-lose { box-shadow: 0 0 0 4px #e0705a, 0 5px 0 #14110f; }
+
 /* 1 · Fresque à objets cachés (loupe + radar) */
 .hs-wrap { position: relative; border: 4px solid var(--ink); box-shadow: inset 0 0 0 2px var(--gold); background: #16191d; }
 .hs-svg { display: block; width: 100%; height: auto; cursor: crosshair; touch-action: none; }

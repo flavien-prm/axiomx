@@ -2,6 +2,7 @@
 // (les souvenirs) accrochés au mur du fond, des PNJ (dont des scientifiques réels) et l'objet clé caché
 // dont le mini-jeu restaure les souvenirs.
 import { h } from '../ui/dom.js';
+import { PARLOR_GAMES } from '../casino/parlor-games.js';
 import { TILE, at, prop, backWall, painting, floorLabel, npc, station, exitDoor, secretToken, floor, archiveFrame } from './kit.js';
 
 export const WORLD = { cols: 22, rows: 15 };
@@ -152,11 +153,19 @@ export function buildCasino({ content, state, handlers }) {
     'aria-label': `Lire le cartel de la salle : ${room.theme}`, onclick: (e) => handlers.onPanel(room, e.currentTarget),
   }, `${seen}/${room.exhibits.length} tables lues`));
 
-  // Décor mural : portraits et lustres, miroirs dorés
-  for (const [x, n] of [[1.3, 1], [4.1, 2], [16.2, 3], [19, 4]]) {
-    el.append(at('span', x, 0.35, 1.6, 2, { class: 'wall-portrait', 'aria-hidden': 'true' },
-      h('span', { class: 'wall-portrait-art', style: { 'background-image': `url("assets/world/casino-art-${n}.png")` } })));
-  }
+  // Les quatre tableaux du mur : chacun ouvre un mini-jeu (js/casino/parlor-games.js)
+  const PORTRAIT_X = [1.3, 4.1, 16.2, 19];
+  PARLOR_GAMES.forEach((game, i) => {
+    const won = state.data.parlorWins.includes(game.id);
+    // bas du cadre à 2,65 tuiles (comme les tableaux des galeries) : Tux l'atteint depuis le sol
+    el.append(at('figure', PORTRAIT_X[i], 0.65, 1.6, 2, { class: `wall-portrait${won ? ' is-won' : ''}` },
+      h('span', { class: 'wall-portrait-art', 'aria-hidden': 'true', style: { 'background-image': `url("assets/world/casino-art-${game.art}.png")` } }),
+      h('button', {
+        type: 'button', class: 'painting-button', 'data-interact': true, 'data-bubble': won ? '✔' : '🎲',
+        'data-prompt': `Jouer : ${game.title}`, 'aria-label': `Tableau « ${game.kicker} » : jouer au mini-jeu ${game.title}${won ? ' (déjà gagné)' : ''}`,
+        onclick: (e) => handlers.onParlor(game, e.currentTarget),
+      })));
+  });
   el.append(at('div', 6.2, 5.8, 9.6, 5.4, { class: 'rug rug--casino', 'aria-hidden': 'true' }));
 
   // Six tables-vitrines : une découverte chacune
@@ -178,8 +187,9 @@ export function buildCasino({ content, state, handlers }) {
   });
 
   // Machines à sous (décor animé) et borne d'arcade Tux Panic
-  el.append(prop('slot-machine', 18.4, 3.2, { solid: true, hitbox: '0.5 0.05 0 0.05', cls: 'is-blinking' }));
-  el.append(prop('slot-machine', 19.9, 3.2, { solid: true, hitbox: '0.5 0.05 0 0.05', cls: 'is-blinking is-late' }));
+  // un peu écartées du mur : Tux passe derrière pour atteindre le tableau de l'as de pique
+  el.append(prop('slot-machine', 18.4, 4.1, { solid: true, hitbox: '0.5 0.05 0 0.05', cls: 'is-blinking' }));
+  el.append(prop('slot-machine', 19.9, 4.1, { solid: true, hitbox: '0.5 0.05 0 0.05', cls: 'is-blinking is-late' }));
   const tokens = state.data.pinguTokens.length;
   const arcade = prop('arcade', 19.6, 8.6, { solid: true, hitbox: '0.45 0.05 0 0.05', cls: `station ${tokens >= 3 ? 'is-active' : 'is-done'}` });
   arcade.removeAttribute('aria-hidden');
