@@ -107,7 +107,7 @@ export class LocalGuideProvider {
     else if (profile.readCount >= 3 && profile.avgReadMs < 6000) level = 'essentiel';
 
     // Récit enrichi (plusieurs paragraphes) quand il existe ; rythme rapide : seulement le premier paragraphe
-    const story = !falc && work.story?.length ? (level === 'essentiel' ? work.story.slice(0, 1) : work.story) : null;
+    const story = !falc && work.story?.length ? work.story : null; // le récit complet, toujours (hors FALC)
     const body = falc ? work.falc : story ? story.join(' ') : work.why;
     const details = level === 'complet' || level === 'standard' ? work.details : null;
 

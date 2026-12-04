@@ -3,7 +3,8 @@ const FILES = ['rooms', 'guide', 'rewards'];
 
 export async function loadContent(base = 'data/') {
   const [rooms, guide, rewards] = await Promise.all(
-    FILES.map((name) => fetch(`${base}${name}.json`).then((r) => {
+    // no-cache : le navigateur revérifie chaque fichier → toujours la dernière version des textes
+    FILES.map((name) => fetch(`${base}${name}.json`, { cache: 'no-cache' }).then((r) => {
       if (!r.ok) throw new Error(`Impossible de charger ${name}.json`);
       return r.json();
     })),
