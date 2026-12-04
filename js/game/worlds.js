@@ -5,7 +5,8 @@ import { h } from '../ui/dom.js';
 import { TILE, at, prop, backWall, painting, floorLabel, npc, station, exitDoor, secretToken, floor, archiveFrame } from './kit.js';
 
 export const WORLD = { cols: 22, rows: 15 };
-const SLOTS = [1.4, 5.5, 14.3, 18.4]; // x des tableaux
+const SLOTS = [1.55, 5.65, 14.45, 18.55]; // x des tableaux
+const SLOTS_3 = [1.55, 5.65, 16.5]; // salle à trois œuvres : deux à gauche, une centrée à droite
 
 /** Décor propre à chaque monde (+ position de l'objet clé). */
 const LAYOUTS = {
@@ -102,9 +103,10 @@ export function buildWorld({ content, state, roomId, handlers }) {
     'aria-label': `Lire le cartel de la salle : ${room.theme}`, onclick: (e) => handlers.onPanel(room, e.currentTarget),
   }, `${progress.done}/${progress.goal} souvenirs`));
 
+  const slots = works.length === 3 ? SLOTS_3 : SLOTS;
   works.forEach((w, i) => {
-    el.append(painting(w, state, SLOTS[i], 0.12, handlers.onPainting));
-    el.append(floorLabel(w, state, SLOTS[i], 2.62));
+    el.append(painting(w, state, slots[i], 0.3, handlers.onPainting));
+    el.append(floorLabel(w, state, slots[i], 2.62));
   });
 
   el.append(...layout.decor());
@@ -151,8 +153,9 @@ export function buildCasino({ content, state, handlers }) {
   }, `${seen}/${room.exhibits.length} tables lues`));
 
   // Décor mural : portraits et lustres, miroirs dorés
-  for (const [x, img] of [[1.3, 'mi-portrait-2'], [4.1, 'mi-portrait-5'], [16.2, 'mi-portrait-3'], [19, 'mi-portrait-6']]) {
-    el.append(at('span', x, 0.45, 1.5, 1.9, { class: 'wall-portrait', 'aria-hidden': 'true', style: { 'background-image': `url("assets/tiles/${img}.png")` } }));
+  for (const [x, n] of [[1.3, 1], [4.1, 2], [16.2, 3], [19, 4]]) {
+    el.append(at('span', x, 0.35, 1.6, 2, { class: 'wall-portrait', 'aria-hidden': 'true' },
+      h('span', { class: 'wall-portrait-art', style: { 'background-image': `url("assets/world/casino-art-${n}.png")` } })));
   }
   el.append(at('div', 6.2, 5.8, 9.6, 5.4, { class: 'rug rug--casino', 'aria-hidden': 'true' }));
 

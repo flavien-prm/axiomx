@@ -85,7 +85,7 @@ export function buildHall({ content, state, wheel, handlers }) {
   el.append(at('div', 9.5, 5.6, 7, 4.8, {
     class: 'roulette-table', 'data-solid': true, 'data-hitbox': '0.12 0.03 0.02 0.03', style: { 'z-index': Math.round(10.4 * TILE) },
   }, h('span', { class: 'table-shadow', 'aria-hidden': 'true' }), wheel.el, wheel.oddsEl, h('button', {
-    type: 'button', class: 'roulette-lever button-casino', 'data-interact': true, 'data-bubble': '🎰',
+    type: 'button', class: 'roulette-lever', 'data-interact': true, 'data-bubble': '🎰',
     'data-prompt': 'Lancer la roulette', onclick: (e) => handlers.onSpin(e.currentTarget),
   }, 'Lancer la roulette')));
 

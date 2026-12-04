@@ -27,6 +27,7 @@ import { initSound, sound } from './ui/sound.js';
 import { createDialogue } from './ui/dialogue.js';
 import { irisTransition } from './ui/transition.js';
 import { createMinimap } from './ui/minimap.js';
+import { playDoorIntro } from './ui/door-intro.js';
 import { h, $, $$ } from './ui/dom.js';
 
 const PORTRAIT_SHEET = 'assets/tux-spritesheet.png'; // grands portraits (planche TuxMath)
@@ -640,7 +641,11 @@ async function boot() {
   if (unlockMode) say('Mode test : tout le musée est débloqué (galeries, souvenirs, jetons Tux, Pavillon Éphémère). « Recommencer la visite », dans le menu ☰, remet tout à zéro.');
   else say(state.data.unlocked.length ? welcomeBack() : `${guide.message('intro')} ${guide.message('firstSpin')}`);
   state.addEventListener('change', () => avatar.renderHud());
-  if (!state.data.introSeen) intro.showModal();
+  // À chaque lancement : les portes du musée s'ouvrent, puis (première visite) la présentation de Tux
+  playDoorIntro({ reduced: isReduced() }).then(() => {
+    if (!state.data.introSeen) intro.showModal();
+    else viewport.focus();
+  });
 
   function welcomeBack() {
     if (state.finalUnlocked()) return guide.message('finalUnlocked');

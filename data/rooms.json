@@ -162,8 +162,8 @@
         "station": "Séquenceur Cellulaire",
         "title": "Réparation de brin ADN",
         "subtitle": "Le Séquenceur Cellulaire (2040)",
-        "intro": "Le brin d'ADN de tes souvenirs est abîmé : quatre bases manquent. Rappel : A s'apparie toujours avec T, et C avec G. Chaque base réparée restaure un souvenir.",
-        "done": "Brin réparé ! Les quatre souvenirs du Vivant sont revenus."
+        "intro": "Le brin d'ADN de tes souvenirs est abîmé : trois bases manquent. Rappel : A s'apparie toujours avec T, et C avec G. Chaque base réparée restaure un souvenir.",
+        "done": "Brin réparé ! Les trois souvenirs du Vivant sont revenus."
       },
       "npcs": [
         {
@@ -590,7 +590,7 @@
       "real": false,
       "rarity": "rare",
       "icon": "🎧",
-      "image": "assets/paintings/liens-subvocal.jpg",
+      "image": "assets/paintings/liens-chambre-miroir.jpg",
       "alt": "Une oreillette blanche en céramique nacrée, en forme de crochet, est exposée au-dessus d'un socle circulaire.",
       "title": "Le SubVocal-1",
       "subtitle": "L'oreillette de pensée silencieuse",
@@ -617,7 +617,7 @@
       "real": false,
       "rarity": "commune",
       "icon": "🔏",
-      "image": "assets/paintings/liens-sceau-agora.jpg",
+      "image": "assets/paintings/liens-aegis.jpg",
       "alt": "Un médaillon hexagonal lumineux, en verre irisé, avec un tracé de pouls au centre.",
       "title": "Le Sceau Agora",
       "subtitle": "Le passeport biométrique d'authenticité humaine",
@@ -644,7 +644,7 @@
       "real": false,
       "rarity": "rare",
       "icon": "🪞",
-      "image": "assets/paintings/liens-chambre-miroir.jpg",
+      "image": "assets/paintings/liens-sceau-agora.jpg",
       "alt": "Un projecteur sphérique sur un piédestal de bronze diffuse un globe holographique lumineux.",
       "title": "La Chambre Miroir",
       "subtitle": "Le projecteur de co-présence holographique",
@@ -671,7 +671,7 @@
       "real": false,
       "rarity": "legendaire",
       "icon": "🔮",
-      "image": "assets/paintings/liens-aegis.jpg",
+      "image": "assets/paintings/liens-subvocal.jpg",
       "alt": "Un noyau sphérique doré entouré d'un globe lumineux et accompagné de lunettes fines.",
       "title": "Le Noyau A.E.G.I.S. & Lunettes V-1",
       "subtitle": "Le premier majordome cognitif domestique",
@@ -688,31 +688,6 @@
       "tags": [
         "ia",
         "numerique"
-      ]
-    },
-    {
-      "id": "ips",
-      "plate": "Cellules iPS",
-      "room": "vivant",
-      "year": 2006,
-      "real": true,
-      "rarity": "rare",
-      "icon": "🧫",
-      "alt": "Boîte de Petri contenant des cellules souches lumineuses",
-      "title": "Les cellules souches pluripotentes induites (iPS)",
-      "subtitle": "Remonter le temps d'une cellule",
-      "inventors": "Shinya Yamanaka et Kazutoshi Takahashi (université de Kyoto)",
-      "why": "En 2006, Shinya Yamanaka montre qu'en activant seulement quatre gènes, on peut transformer une cellule adulte de souris en cellule souche capable de devenir n'importe quel type de cellule. En 2007, son équipe y parvient avec des cellules humaines. Plus besoin d'embryons : on peut fabriquer des cellules sur mesure à partir de la peau d'un patient.",
-      "falc": "En 2006, on apprend à transformer une cellule de peau en cellule qui peut tout devenir.",
-      "details": "Les quatre gènes sont appelés « facteurs de Yamanaka » (Oct4, Sox2, Klf4, c-Myc). Prix Nobel de médecine 2012, partagé avec John Gurdon.",
-      "heritage": {
-        "label": "la brebis Dolly, premier mammifère cloné à partir d'une cellule adulte",
-        "year": 1996,
-        "fact": "En 1996, au Roslin Institute (Écosse), naît Dolly : la preuve qu'une cellule adulte peut être « reprogrammée »."
-      },
-      "tags": [
-        "sante",
-        "genetique"
       ]
     },
     {
@@ -740,7 +715,7 @@
         "medecine",
         "diagnostic"
       ],
-      "image": "assets/paintings/vivant-biopill-x.jpg"
+      "image": "assets/paintings/vivant-dermaweave-4.jpg"
     },
     {
       "id": "organes",
@@ -767,7 +742,7 @@
         "medecine",
         "tissus"
       ],
-      "image": "assets/paintings/vivant-dermaweave-4.jpg"
+      "image": "assets/paintings/vivant-biopill-x.jpg"
     },
     {
       "id": "sequenceur",
@@ -956,7 +931,7 @@
         "cartographie",
         "environnement"
       ],
-      "image": "assets/paintings/horizon-terraform-01.jpg"
+      "image": "assets/paintings/horizon-omega.jpg"
     },
     {
       "id": "matiere",
@@ -1010,7 +985,7 @@
         "physique",
         "simulation"
       ],
-      "image": "assets/paintings/horizon-omega.jpg"
+      "image": "assets/paintings/horizon-terraform-01.jpg"
     }
   ]
 }

@@ -70,13 +70,16 @@ export function backWall(cols, height, cls, title, ...children) {
     title ? h('h2', { class: 'wall-title' }, title) : null, ...children);
 }
 
+const PAINTING_W = 1.9;
+const LABEL_W = 2.9;
+
 /** Tableau accroché au mur : voilé (souvenir fragmenté) tant qu'il n'est pas restauré. */
 export function painting(work, state, x, y, onOpen) {
   const restored = state.isRestored(work.id);
   const art = work.image
     ? h('img', { class: 'painting-img', src: work.image.replace('.jpg', '-mini.jpg'), alt: '', loading: 'lazy', decoding: 'async' })
     : h('span', { class: 'painting-emoji', 'aria-hidden': 'true' }, work.icon);
-  return at('article', x, y, 2.2, 2.75, {
+  return at('article', x, y, PAINTING_W, 2.35, {
     class: `painting ${restored ? 'is-restored' : 'is-veiled'} rarity--${work.rarity}`, 'data-work': work.id,
     style: { '--room': `var(--c-${work.room}, #d4af37)` },
   },
@@ -94,7 +97,8 @@ export function painting(work, state, x, y, onOpen) {
 /** Plaque de laiton fixée au bas du cadre (année + titre court), lumineuse une fois le souvenir restauré. */
 export function floorLabel(work, state, x, y) {
   const restored = state.isRestored(work.id);
-  return at('p', x - 0.4, y, 3, 0.62, { class: `floor-label ${restored ? 'is-lit' : ''}`, 'aria-hidden': 'true', title: restored ? work.title : null },
+  // centrée sous le tableau (même axe vertical que le cadre)
+  return at('p', x + PAINTING_W / 2 - LABEL_W / 2, y, LABEL_W, 0.78, { class: `floor-label ${restored ? 'is-lit' : ''}`, 'aria-hidden': 'true', title: restored ? work.title : null },
     h('span', { class: 'floor-label-year' }, restored ? String(work.year) : `${String(work.year).slice(0, 3)}_`),
     h('span', { class: 'floor-label-title' }, restored ? (work.plate ?? work.title) : 'Souvenir verrouillé'));
 }

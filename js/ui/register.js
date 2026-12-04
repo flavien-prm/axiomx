@@ -3,17 +3,23 @@
 import { h } from './dom.js';
 
 export function createRegister({ el, content, state }) {
+  // Replié en une simple flèche : le registre complet s'affiche au survol (ou au focus clavier, ou au toucher).
   const list = h('ul', { class: 'register-list' });
+  const panel = h('div', { class: 'register-panel', id: 'register-panel' }, h('p', { class: 'register-title' }, 'Registre'), list);
   const toggle = h('button', {
-    type: 'button', class: 'register-toggle', 'aria-expanded': 'true', 'aria-controls': 'register-list',
+    type: 'button', class: 'register-toggle', 'aria-expanded': 'false', 'aria-controls': 'register-panel',
+    'aria-label': 'Registre des galeries', title: 'Registre des galeries',
     onclick: () => {
-      const open = toggle.getAttribute('aria-expanded') !== 'true';
+      const open = !el.classList.contains('is-pinned');
+      el.classList.toggle('is-pinned', open);
       toggle.setAttribute('aria-expanded', String(open));
-      el.classList.toggle('is-folded', !open);
     },
-  }, h('span', {}, 'Registre'), h('span', { class: 'register-caret', 'aria-hidden': 'true' }, '▾'));
-  list.id = 'register-list';
-  el.replaceChildren(toggle, list);
+  }, h('span', { class: 'register-arrow', 'aria-hidden': 'true' }));
+  el.addEventListener('mouseleave', () => {
+    el.classList.remove('is-pinned');
+    toggle.setAttribute('aria-expanded', 'false');
+  });
+  el.replaceChildren(toggle, panel);
 
   function row({ id, icon, name, detail, cls, here, color }) {
     return h('li', { class: `register-row ${cls}${here ? ' is-here' : ''}`, style: { '--c': color }, 'data-room': id, 'aria-current': here ? 'location' : null },

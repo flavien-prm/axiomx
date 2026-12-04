@@ -1,4 +1,4 @@
-﻿/* ==========================================================================
+/* ==========================================================================
    Le monde du jeu (plein écran) : Grand Hall du musée, galeries thématiques,
    Pavillon Éphémère, HUD diégétique, boîte de dialogue RPG, transitions.
    Tout est du HTML habillé de pixel art, positionné en tuiles (16 px affichés ×3).
@@ -23,9 +23,25 @@
   --tex-carpet: url("../assets/tex/carpet.png") 0 0 / 48px 48px;
   --tex-brass: url("../assets/tex/brass.png") 0 0 / 48px 48px;
   /* Ombres pixel (aucun flou) : deux paliers de transparence, lumière venant du haut à gauche */
-  --shade: rgb(20 12 8 / .30);
-  --shade-soft: rgb(20 12 8 / .16);
+  --shade: rgb(16 10 6 / .42);
+  --shade-soft: rgb(16 10 6 / .22);
+  /* Ombre portée « silhouette » (aucun flou, décalée vers le bas-droite) */
+  --cast: drop-shadow(5px 4px 0 rgb(16 10 6 / .34));
 }
+
+/* Éclairage de la salle : lumière au centre, coins et bas de la carte assombris (calque dans le monde) */
+.scene::after {
+  content: "";
+  position: absolute; inset: 0;
+  z-index: 8800;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 75% 70% at 50% 38%, transparent 55%, rgb(12 8 5 / .16) 75%, rgb(12 8 5 / .34) 100%);
+}
+/* Silhouettes projetées au sol pour les décors, les personnages et Tux */
+.prop-img, .npc-sprite { filter: var(--cast); }
+.tux-sprite { filter: drop-shadow(4px 3px 0 rgb(16 10 6 / .3)); }
+.prop--flat .prop-img { filter: none; }
 
 .game { position: fixed; inset: 0; overflow: hidden; background: #14110f; }
 .game[hidden] { display: none; }
@@ -40,17 +56,25 @@
   cursor: default;
 }
 .viewport:focus-visible { outline: 4px solid var(--focus); outline-offset: -4px; }
-/* Vignette : les bords de l'écran s'assombrissent (calque fixe, jamais recalculé) */
-.viewport::after {
-  content: "";
-  position: absolute; inset: 0;
-  z-index: 6;
-  pointer-events: none;
-  box-shadow: inset 0 0 0 12px rgb(10 7 5 / .22), inset 0 0 0 28px rgb(10 7 5 / .12);
-}
-
 /* Firefox : la caméra et Tux sont des calques à part → le décor n'est plus repeint à chaque image */
 .world { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
+/* Plafond à caissons au-dessus du mur du fond : la marge laissée par la caméra (sous le HUD)
+   montre un vrai plafond au lieu du bord de la carte */
+.world::before {
+  content: "";
+  position: absolute; left: 0; right: 0; bottom: 100%;
+  height: 320px;
+  background:
+    linear-gradient(#14110f 0 0) 0 100% / 100% 4px no-repeat,
+    linear-gradient(#d4af37 0 0) 0 calc(100% - 4px) / 100% 3px no-repeat,
+    linear-gradient(#8c6d1f 0 0) 0 calc(100% - 7px) / 100% 3px no-repeat,
+    repeating-linear-gradient(90deg, #3a2a1e 0 6px, transparent 6px 96px) 0 0 / 100% calc(100% - 10px) no-repeat,
+    repeating-linear-gradient(0deg, #3a2a1e 0 6px, transparent 6px 64px) 0 0 / 100% calc(100% - 10px) no-repeat,
+    var(--tex-wood-dark),
+    #241a13;
+  box-shadow: inset 0 -26px 0 -12px rgb(0 0 0 / .35);
+  pointer-events: none;
+}
 
 .scene {
   position: relative;
@@ -384,12 +408,27 @@
   grid-template-rows: 1fr auto;
   align-items: center; justify-items: center;
   column-gap: 10px; row-gap: 2px;
-  padding: 10px 16px 8px;
-  background: var(--tex-felt), #1f5a3f;
-  border: 8px solid #5b2f1c;
-  outline: 3px solid #14110f;
-  box-shadow: inset 0 0 0 3px #d4af37, inset 0 0 0 10px rgb(20 61 43 / .7), 0 8px 0 rgb(20 17 15 / .5);
-  border-radius: 40px;
+  padding: 8px 14px 8px;
+  background: var(--tex-felt), #0d472b;
+  /* cadre d'acajou biseauté (lumière en haut à gauche) puis filet de laiton */
+  border: 9px solid #4a200d;
+  border-top-color: #703519; border-left-color: #703519;
+  border-bottom-color: #261007; border-right-color: #261007;
+  outline: 3px solid #140703;
+  box-shadow: inset 0 0 0 3px #d99b16, inset 0 0 0 4px #ffe066, inset 0 0 22px rgb(0 0 0 / .65), 9px 11px 0 var(--shade);
+  border-radius: 34px;
+}
+/* clous dorés aux quatre coins du feutre */
+.roulette-table::before {
+  content: "";
+  position: absolute; inset: 7px;
+  pointer-events: none;
+  background:
+    linear-gradient(#ffe066 0 0) 0 0 / 5px 5px no-repeat,
+    linear-gradient(#ffe066 0 0) 100% 0 / 5px 5px no-repeat,
+    linear-gradient(#ffe066 0 0) 0 100% / 5px 5px no-repeat,
+    linear-gradient(#ffe066 0 0) 100% 100% / 5px 5px no-repeat;
+  border-radius: 24px;
 }
 .table-shadow { /* ombre portée de la table sur le tapis */
   position: absolute; left: 14px; right: -18px; bottom: -22px; height: 26px;
@@ -397,7 +436,25 @@
   background: var(--shade);
   border-radius: 0 0 40px 40px;
 }
-.roulette-lever { grid-column: 1 / -1; min-height: 38px; padding: .15rem .9rem; font-size: 1.2rem; z-index: 2; }
+/* Bouton cramoisi et or, biseauté, qui s'enfonce quand on lance */
+.roulette-lever {
+  grid-column: 1 / -1; z-index: 2;
+  min-height: 36px; padding: .1rem 1rem;
+  font: 1.25rem/1 var(--font-ui);
+  letter-spacing: 1px;
+  color: #fef08a;
+  text-shadow: 2px 2px 0 rgb(0 0 0 / .75);
+  background: #b91c1c;
+  border: 3px solid #290606;
+  border-radius: 6px;
+  box-shadow: inset 3px 3px 0 #f87171, inset -3px -3px 0 #7f1d1d, 0 5px 0 #3b0707;
+  transition: translate .06s steps(2);
+}
+.roulette-lever:hover:not(:disabled) { background: #dc2626; filter: none; }
+.roulette-lever:active:not(:disabled), .roulette-lever:disabled { translate: 0 4px; box-shadow: inset 2px 2px 0 #f87171, 0 1px 0 #3b0707; }
+.roulette-lever:disabled { opacity: .8; }
+.roulette-lever.is-near { animation: lever-glow .8s steps(2) infinite; }
+@keyframes lever-glow { 50% { color: #fffbeb; box-shadow: inset 3px 3px 0 #fca5a5, inset -3px -3px 0 #7f1d1d, 0 5px 0 #3b0707, 0 0 0 3px #ffe066; } }
 
 .npc--croupier img { width: 100%; height: 100%; object-fit: contain; }
 .furniture { background: center bottom / 100% 100% no-repeat; }
@@ -554,10 +611,16 @@
 .floor--casino { background-image: url("../assets/world/floor-casino.png"); }
 .wall-portrait {
   z-index: 3;
+  padding: 6px;
+  background: #d4af37;
+  border: 3px solid #14110f;
+  box-shadow: inset 0 0 0 2px #f0d77a, inset 0 0 0 4px #8c6d1f, 6px 7px 0 var(--shade);
+}
+.wall-portrait-art {
+  display: block; width: 100%; height: 100%;
   background: center / 100% 100% no-repeat;
-  border: 5px solid #d4af37;
-  outline: 3px solid #14110f;
-  box-shadow: inset 0 0 0 2px #8c6d1f, 4px 6px 0 var(--shade);
+  image-rendering: pixelated;
+  box-shadow: 0 0 0 2px #14110f;
 }
 /* Tables-vitrines du Salon des Probabilités */
 .exhibit-table { background: url("../assets/world/card-table.png") center bottom / 100% 100% no-repeat; }
@@ -657,10 +720,10 @@
 /* Tableau : cadre doré en pixel, voile du « souvenir fragmenté » */
 .painting {
   z-index: 3;
-  padding: 7px 7px 16px;
+  padding: 7px;
   background: #d4af37;
   border: 3px solid #14110f;
-  box-shadow: inset 0 0 0 2px #f0d77a, inset 0 0 0 5px #8c6d1f, 0 6px 0 rgb(20 17 15 / .45);
+  box-shadow: inset 0 0 0 2px #f0d77a, inset 0 0 0 5px #8c6d1f, 6px 7px 0 var(--shade);
 }
 .painting-canvas {
   position: relative;
@@ -703,12 +766,12 @@
   animation: sparkle 1.8s steps(3) infinite;
 }
 @keyframes sparkle { 0%, 60% { opacity: 0; } 80% { opacity: 1; } }
-.painting.rarity--legendaire.is-restored { box-shadow: inset 0 0 0 2px #f0d77a, inset 0 0 0 5px #8c6d1f, 0 0 0 4px #8b1e24, 0 8px 0 rgb(20 17 15 / .45); }
+.painting.rarity--legendaire.is-restored { box-shadow: inset 0 0 0 2px #f0d77a, inset 0 0 0 5px #8c6d1f, 0 0 0 4px #8b1e24, 6px 9px 0 var(--shade); }
 
 .floor-label {
   z-index: 4;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
-  padding: 0 6px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  padding: 2px 6px 0;
   overflow: hidden;
   text-align: center;
   color: #b9ad97;
@@ -717,8 +780,8 @@
   box-shadow: inset 0 0 0 1px #5c5248, 0 3px 0 rgb(20 17 15 / .5);
   pointer-events: none;
 }
-.floor-label-year { font: .45rem/1 var(--font-pixel); color: #8f8572; }
-.floor-label-title { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: .95rem/1 var(--font-ui); }
+.floor-label-year { display: block; font: .45rem/1 var(--font-pixel); color: #8f8572; text-align: center; }
+.floor-label-title { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: .95rem/1 var(--font-ui); text-align: center; }
 .floor-label.is-lit { color: #16191d; background: #f0d77a; box-shadow: inset 0 0 0 1px #fff3c4, 0 0 0 2px #8c6d1f, 0 0 12px 2px rgb(240 215 122 / .5); }
 .floor-label.is-lit .floor-label-year { color: #8b1e24; }
 
@@ -825,58 +888,98 @@
 .gauge--room { grid-template-columns: auto auto; }
 .gauge--room meter { width: 130px; }
 
+/* ---------- Plan du musée : enfilade des salles au-dessus du hall en damier */
 .minimap {
   position: absolute; z-index: 40;
   top: max(10px, env(safe-area-inset-top));
   right: max(10px, env(safe-area-inset-right));
-  --mm: 6px;
-  padding: 6px 8px 5px;
+  width: 176px;
+  padding: 7px 8px 8px;
   color: #e8dfca;
-  background: #2b2520;
+  background: var(--tex-wood-dark), #2b2520;
+  image-rendering: pixelated;
   border: 3px solid #14110f;
   box-shadow: inset 0 0 0 2px #d4af37, inset 0 0 0 4px #8c6d1f, 0 4px 0 #14110f;
 }
-.minimap-title { margin: 0 0 4px; font: 1.05rem/1 var(--font-ui); color: #f0d77a; }
-.minimap-plan {
+.mm-head { margin: 0 0 6px; font: .45rem/1 var(--font-pixel); letter-spacing: 1px; text-align: center; color: #f0d77a; }
+.mm-plan {
+  padding: 4px;
+  background: #14110f;
+  box-shadow: inset 0 0 0 1px #5c5248;
+}
+.mm-wings {
+  display: flex; gap: 3px;
+  margin: 0; padding: 0 0 3px; list-style: none;
+  border-bottom: 3px solid #6b4a2e;
+}
+.mm-room {
   position: relative;
-  width: calc(var(--cols) * var(--mm));
-  height: calc(var(--rows) * var(--mm));
+  flex: 1 1 0;
+  display: grid; place-items: center;
+  height: 22px;
+  font: .95rem/1 var(--font-ui);
+  color: #14110f;
+  background: var(--c);
+  box-shadow: inset 0 -3px 0 rgb(0 0 0 / .28), inset 0 2px 0 rgb(255 255 255 / .25);
+}
+.mm-room.is-final { flex-grow: 1.4; }
+.mm-room.is-secret { flex: 0 0 14px; }
+.mm-room.is-locked {
+  color: #8f8572;
+  background: repeating-linear-gradient(135deg, #3a332d 0 3px, #2b2520 3px 6px);
+  box-shadow: inset 0 0 0 1px #5c5248;
+}
+.mm-room.is-secret.is-locked { color: #8c6d1f; background: #0d0b0a; }
+.mm-room.is-done .mm-mark { color: #fffaf0; text-shadow: 1px 1px 0 #14110f; }
+/* porte : petite ouverture sous chaque salle vers le hall */
+.mm-room::after {
+  content: "";
+  position: absolute; left: 50%; bottom: -6px;
+  width: 6px; height: 3px; margin-left: -3px;
   background: #c9b994;
-  border: 2px solid #14110f;
-  box-shadow: inset 0 calc(var(--mm) * 3.2) 0 #5b3a26;
 }
-.minimap-plan.is-away { display: none; }
-.minimap-list { margin: 0; padding: 0; list-style: none; }
-.minimap-room, .minimap-dot, .minimap-table { position: absolute; }
-.minimap-room {
-  left: calc(var(--x) * var(--mm)); top: calc(var(--mm) * 1.1);
-  width: calc(var(--w) * var(--mm)); height: calc(var(--mm) * 2.1);
-  background: #6b6259;
-  border: 2px solid #14110f;
+.mm-room.is-locked::after { background: #6b4a2e; }
+.mm-room.is-here { outline: 2px solid #fffaf0; outline-offset: 1px; z-index: 1; animation: mm-blink .7s steps(2) infinite; }
+@keyframes mm-blink { 50% { outline-color: #f0d77a; } }
+.mm-hall {
+  position: relative;
+  height: 62px;
+  margin-top: 3px;
+  background:
+    repeating-conic-gradient(#e8dcc0 0 25%, #c9b994 0 50%) 0 0 / 8px 8px;
+  box-shadow: inset 0 0 0 1px #8c6d1f;
 }
-.minimap-room.is-open { background: var(--c); }
-.minimap-room.is-done { box-shadow: inset 0 0 0 2px #f0d77a; }
-.minimap-room.is-here { animation: here .6s steps(2) infinite; }
-@keyframes here { 50% { background: #fff; } }
-.minimap-table {
-  left: calc(9.5 * var(--mm)); top: calc(5.6 * var(--mm));
-  width: calc(7 * var(--mm)); height: calc(4.8 * var(--mm));
+.mm-hall.is-here { box-shadow: inset 0 0 0 2px #fffaf0; }
+.mm-carpet { position: absolute; left: 45%; width: 10%; top: 62%; bottom: 0; background: #8b1e24; }
+.mm-table {
+  position: absolute; left: 36%; top: 18%;
+  width: 28%; height: 40%;
   background: #1f5a3f;
   border: 2px solid #5b2f1c;
-  border-radius: 46% / 40%;
+  border-radius: 40%;
 }
-.minimap-dot {
-  left: calc(var(--px, 13) * var(--mm) - 4px); top: calc(var(--py, 15) * var(--mm) - 4px);
-  width: 8px; height: 8px;
-  background: #fff;
-  border: 2px solid #14110f;
-  animation: here .5s steps(2) infinite;
+.mm-tux {
+  position: absolute; left: 50%; top: 90%;
+  width: 7px; height: 7px;
+  margin: -4px 0 0 -4px;
+  background: #14110f;
+  border: 2px solid #fffaf0;
+  animation: mm-blink-dot .6s steps(2) infinite;
 }
-.minimap-dot[hidden] { display: none; }
-.minimap-where { display: flex; flex-direction: column; gap: 2px; max-width: calc(var(--cols) * var(--mm)); margin: 5px 0 0; font: 1.1rem/1 var(--font-ui); color: #fffaf0; }
-.minimap-progress { color: #4fd9e8; }
-.minimap-progress.is-done { color: #7cc46a; }
-.minimap-counter { margin: 2px 0 0; font: 1.05rem/1 var(--font-ui); text-align: right; color: #f0d77a; }
+@keyframes mm-blink-dot { 50% { border-color: #f0d77a; } }
+.mm-tux[hidden] { display: none; }
+.mm-where {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 6px;
+  margin: 7px 0 3px;
+  font: 1.15rem/1 var(--font-ui);
+  color: #fffaf0;
+}
+.mm-where-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mm-where-name::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 5px; background: var(--here); box-shadow: 0 0 0 1px #14110f; }
+.mm-where-detail { color: #f0d77a; }
+.mm-bar { display: block; height: 6px; background: #14110f; box-shadow: inset 0 0 0 1px #5c5248; }
+.mm-bar-fill { display: block; height: 100%; width: 0; background: var(--here); box-shadow: inset 0 -2px 0 rgb(0 0 0 / .3); transition: width .4s steps(6); }
+.mm-counter { margin: 4px 0 0; font: 1rem/1 var(--font-ui); text-align: right; color: #c9b994; }
 
 .interact-prompt {
   position: absolute; z-index: 30;
@@ -894,39 +997,56 @@
 }
 .dialogue:not([hidden]) ~ .interact-prompt { display: none; }
 
-/* ---------- Registre des galeries : toujours à l'écran, sous le plan du musée */
+/* ---------- Registre des galeries : une flèche sous le plan ; le registre complet s'ouvre au survol */
 .hud--right {
   top: max(10px, env(safe-area-inset-top));
   right: max(10px, env(safe-area-inset-right));
-  display: flex; flex-direction: column; align-items: stretch; gap: 8px;
-  width: 190px;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 6px;
+  width: 176px;
 }
 .hud--right .minimap { position: static; }
-.register {
-  position: relative;
-  padding: 5px 8px 6px;
+.register { position: relative; }
+.register-toggle {
+  display: grid; place-items: center;
+  width: 40px; height: 30px; min-height: 0;
+  padding: 0;
+  background: var(--tex-wood-dark), #2b2520;
+  border: 3px solid #14110f;
+  box-shadow: inset 0 0 0 2px #d4af37, 0 3px 0 #14110f;
+}
+.register-toggle:hover:not(:disabled), .register:hover .register-toggle { background: var(--tex-wood), #5c3d24; }
+/* flèche pixel (pointe vers la gauche, là où s'ouvre le registre) */
+.register-arrow {
+  width: 0; height: 0;
+  border: 7px solid transparent;
+  border-right: 9px solid #f0d77a;
+  border-left: 0;
+  filter: drop-shadow(1px 1px 0 #14110f);
+  animation: reg-nudge 1.4s steps(2) infinite;
+}
+@keyframes reg-nudge { 50% { translate: -2px 0; } }
+.register:hover .register-arrow, .register.is-pinned .register-arrow, .register:focus-within .register-arrow { animation: none; rotate: 180deg; }
+.register-panel {
+  position: absolute; right: calc(100% + 6px); top: 0;
+  width: 210px;
+  padding: 6px 9px 7px;
   color: #14110f;
   background: var(--tex-parchment), #f1e8d2;
   image-rendering: pixelated;
   border: 3px solid #14110f;
-  box-shadow: inset 0 0 0 2px #d4af37, inset 0 0 0 4px #8c6d1f, 0 4px 0 #14110f;
+  box-shadow: inset 0 0 0 2px #d4af37, inset 0 0 0 4px #8c6d1f, 5px 5px 0 rgb(20 17 15 / .55);
+  visibility: hidden; opacity: 0; translate: 8px 0;
+  transition: opacity .12s, translate .12s steps(2), visibility 0s .12s;
 }
-.register-toggle {
-  display: flex; align-items: center; justify-content: space-between;
-  width: 100%; min-height: 0;
-  padding: 0 2px 3px;
-  font: .58rem/1.5 var(--font-pixel);
-  color: #8b1e24;
-  background: none; border: 0; box-shadow: none;
+.register:hover .register-panel, .register.is-pinned .register-panel, .register:focus-within .register-panel {
+  visibility: visible; opacity: 1; translate: 0 0;
+  transition: opacity .12s, translate .12s steps(2), visibility 0s;
 }
-.register-toggle:hover:not(:disabled) { background: none; color: #5e1217; }
-.register-caret { font-family: var(--font-ui); font-size: 1.1rem; transition: rotate .15s; }
-.register.is-folded .register-caret { rotate: -90deg; }
-.register.is-folded .register-list { display: none; }
+.register-title { margin: 0 0 4px; font: .5rem/1.5 var(--font-pixel); color: #8b1e24; text-align: center; }
 .register-list { margin: 0; padding: 0; list-style: none; }
 .register-row {
   display: grid; grid-template-columns: 22px 1fr auto; align-items: center; gap: 6px;
-  padding: 2px 0;
+  padding: 3px 0;
   font: 1.15rem/1 var(--font-ui);
   border-top: 1px dashed #bfb294;
 }
@@ -944,7 +1064,7 @@
 .register-row.is-here { background: rgb(212 175 55 / .28); box-shadow: inset 3px 0 0 #8b1e24; }
 .register-row.is-secret .register-icon { color: #f0d77a; background: #14110f; }
 .register-detail { font-size: 1.05rem; white-space: nowrap; }
-:root[data-contrast="high"] .register { background: #000; color: #fff; }
+:root[data-contrast="high"] .register-panel { background: #000; color: #fff; }
 :root[data-contrast="high"] .register-row.is-locked { color: #ccc; }
 
 /* Boîte de dialogue RPG : déploiement, machine à écrire, ▼ clignotant */
@@ -1049,12 +1169,13 @@
 .door-plaque.panic-flyer { z-index: 5000; background: #8b1e24; }
 
 @media (max-width: 720px) {
-  .minimap { --mm: 3.6px; padding: 4px 5px 3px; }
-  .minimap-title { display: none; }
-  .minimap-where { font-size: .95rem; }
-  .minimap-counter { font-size: .95rem; }
+  .minimap { width: 132px; padding: 4px 5px 5px; }
+  .mm-head, .mm-counter { display: none; }
+  .mm-hall { height: 40px; }
+  .mm-room { height: 16px; font-size: .8rem; }
+  .mm-where { font-size: .95rem; margin-top: 5px; }
   .room-plaque { top: auto; bottom: 14px; left: 50%; translate: -50% 0; padding: 4px 8px; gap: 6px; }
-  .hud--right { width: 152px; }
+  .hud--right { width: 132px; }
   .register-row { font-size: 1rem; grid-template-columns: 18px 1fr auto; }
   .register-icon { width: 17px; height: 17px; font-size: .8rem; }
   .room-plaque-name { font-size: 1.05rem; }
@@ -1066,9 +1187,36 @@
   .interact-prompt { font-size: 1.05rem; bottom: 60px; }
 }
 @media (max-height: 560px) {
-  .register:not(.is-folded) .register-row:not(.is-here):not(.is-open) { display: none; } /* petit écran : l'essentiel */
+  .register-row { padding: 1px 0; font-size: 1rem; }
 }
 @media (max-width: 560px) {
   .hud--right { top: calc(max(10px, env(safe-area-inset-top)) + 72px); }
   .panic-hud { top: 170px; }
 }
+
+/* ---------- Animations d'ambiance (CSS seul, en paliers : aucun calcul par image côté JS) */
+/* Reflet doré qui balaie les tableaux restaurés, chacun à son rythme */
+.painting.is-restored .painting-canvas::after {
+  content: "";
+  position: absolute; top: -10%; bottom: -10%; left: -60%;
+  width: 40%;
+  background: linear-gradient(100deg, transparent 0 35%, rgb(255 244 200 / .28) 35% 55%, transparent 55%);
+  animation: painting-shine 7s steps(14) infinite;
+  pointer-events: none;
+}
+.painting:nth-of-type(2n).is-restored .painting-canvas::after { animation-delay: 2.3s; }
+.painting:nth-of-type(3n).is-restored .painting-canvas::after { animation-delay: 4.1s; }
+@keyframes painting-shine { 0%, 70% { translate: 0 0; } 100% { translate: 420% 0; } }
+/* Lumière de la galerie qui « respire » derrière une porte ouverte */
+.gallery-door.is-open::after { animation: door-breath 2.4s steps(4) infinite; }
+@keyframes door-breath { 50% { opacity: .55; } }
+/* Objets posés sur les tables du Salon : ils flottent doucement au-dessus du feutre */
+.exhibit-object { animation: exhibit-float 2.6s steps(4) infinite; }
+.exhibit-table:nth-of-type(2n) .exhibit-object { animation-delay: 1.3s; }
+@keyframes exhibit-float { 50% { translate: 0 -3px; } }
+/* La bulle d'action de Tux apparaît en « pop » */
+.tux-bubble:not([hidden]) { animation: bubble-pop .18s steps(3); }
+@keyframes bubble-pop { 0% { scale: .4; } 70% { scale: 1.15; } 100% { scale: 1; } }
+/* Jetons et étoiles à ramasser : rotation pixel */
+.secret-token { animation: token-spin 1.2s steps(4) infinite; }
+@keyframes token-spin { 25% { scale: .6 1; } 50% { scale: .15 1; } 75% { scale: .6 1; } }

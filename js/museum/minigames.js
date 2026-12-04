@@ -288,7 +288,8 @@ const GAMES = {
     const { works, stage, state } = ctx;
     const top = ['A', 'T', 'G', 'C', 'C', 'G', 'T', 'A', 'G', 'C'];
     const pair = { A: 'T', T: 'A', C: 'G', G: 'C' };
-    const gaps = [1, 3, 6, 8]; // une base manquante par souvenir (ordre chronologique)
+    // une base manquante par souvenir (ordre chronologique), réparties sur le brin
+    const gaps = works.length >= 4 ? [1, 3, 6, 8].slice(0, works.length) : [[4], [2, 7], [1, 4, 8]][works.length - 1] || [];
     const strand = h('div', { class: 'dna', role: 'group', 'aria-label': 'Brin d\'ADN à réparer' });
     top.forEach((b, i) => {
       const k = gaps.indexOf(i);
