@@ -72,6 +72,7 @@ export class GameEngine extends EventTarget {
   /** Monte une scène : { id, el, width, height, spawn:{x,y} } (coordonnées en px). */
   loadScene(scene, spawn = scene.spawn) {
     this.scene = scene;
+    this.rx = this.ry = this.rz = this.bubbleT = this.cameraT = null;
     this.world.replaceChildren(scene.el);
     this.world.style.width = `${scene.width}px`;
     this.world.style.height = `${scene.height}px`;
@@ -353,9 +354,11 @@ export class GameEngine extends EventTarget {
     }
     if (best?.el === this.near?.el) return;
     this.near?.el.classList.remove('is-near');
+    this.near?.el.parentElement?.classList.remove('has-near'); // remplace :has(.is-near), coûteux sous Firefox
     this.near = best;
     if (best) {
       best.el.classList.add('is-near');
+      best.el.parentElement?.classList.add('has-near');
       this.prompt.textContent = `Espace · ${best.el.dataset.prompt ?? best.el.getAttribute('aria-label') ?? best.el.textContent.trim()}`;
       this.prompt.hidden = false;
       this.bubble.textContent = best.el.dataset.bubble ?? '!';
@@ -382,12 +385,29 @@ export class GameEngine extends EventTarget {
     return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
   }
 
+  // Performance (Firefox surtout) : on n'écrit dans le DOM que si la valeur change.
+  // Modifier un style à chaque image, même à l'identique, force Gecko à recalculer la scène entière.
   render() {
     const { x, y } = this.feet;
-    this.pingu.style.transform = `translate3d(${Math.round(x)}px, ${Math.round(y)}px, 0)`;
-    this.pingu.style.zIndex = String(Math.round(y));
+    const rx = Math.round(x);
+    const ry = Math.round(y);
+    if (rx !== this.rx || ry !== this.ry) {
+      this.rx = rx;
+      this.ry = ry;
+      this.pingu.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
+      // Profondeur par paliers de 4 px : beaucoup moins de réordonnancements de la pile d'affichage
+      const z = Math.round(ry / 4) * 4;
+      if (z !== this.rz) {
+        this.rz = z;
+        this.pingu.style.zIndex = String(z);
+      }
+    }
     if (!this.bubble.hidden) {
-      this.bubble.style.transform = `translate3d(${Math.round(x)}px, ${Math.round(y - TUX_H - 6)}px, 0) translate(-50%, -100%)`;
+      const t = `translate3d(${rx}px, ${ry - TUX_H - 6}px, 0) translate(-50%, -100%)`;
+      if (t !== this.bubbleT) {
+        this.bubbleT = t;
+        this.bubble.style.transform = t;
+      }
     }
   }
 
@@ -409,7 +429,11 @@ export class GameEngine extends EventTarget {
     // Marge de « plafond » au-dessus du mur du fond : le HUD ne recouvre jamais les tableaux et les plaques
     const top = Math.min(110, this.viewport.clientHeight * 0.16) / zoom;
     const cy = clamp(y - 30 - vh / 2 + top, this.scene.height + top, vh) - top;
-    this.world.style.transform = `translate3d(${Math.round(-cx * zoom)}px, ${Math.round(-cy * zoom)}px, 0) scale(${zoom})`;
+    const t = `translate3d(${Math.round(-cx * zoom)}px, ${Math.round(-cy * zoom)}px, 0) scale(${zoom})`;
+    if (t !== this.cameraT) {
+      this.cameraT = t;
+      this.world.style.transform = t;
+    }
     if (instant) this.dirty = true;
   }
 }

@@ -24,6 +24,7 @@ export function indexContent({ rooms, guide, rewards }) {
     rooms: roomList,
     roomsById,
     finalRoom: rooms.finalRoom,
+    secretRoom: rooms.secretRoom ?? null,
     hallNpcs: rooms.hall?.npcs ?? [],
     works,
     worksById,
@@ -38,6 +39,7 @@ export function indexContent({ rooms, guide, rewards }) {
     roomName(roomId) {
       if (roomId === 'hall') return 'Grand Hall';
       if (roomId === rooms.finalRoom.id) return rooms.finalRoom.name;
+      if (roomId === rooms.secretRoom?.id) return rooms.secretRoom.name;
       return roomsById[roomId]?.name ?? roomId;
     },
   };

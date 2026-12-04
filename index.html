@@ -30,7 +30,6 @@
 
       <div class="viewport" id="viewport" tabindex="0" aria-describedby="controls-help" aria-label="Zone de jeu : Tux dans le musée. Flèches pour se déplacer, Espace pour interagir.">
         <div class="world" id="world"></div>
-        <div class="ambient" aria-hidden="true"></div>
       </div>
 
       <!-- HUD diégétique : plaques dorées posées sur le jeu -->
@@ -69,9 +68,11 @@
         </div>
       </div>
 
-      <nav class="minimap" aria-label="Plan du musée" data-minimap></nav>
-
-      <p class="interact-prompt" data-interact-prompt aria-hidden="true" hidden></p>
+      <!-- Colonne de droite : plan du musée puis registre des galeries, toujours à l'écran, dans toutes les salles -->
+      <div class="hud hud--right">
+        <nav class="minimap" aria-label="Plan du musée" data-minimap></nav>
+        <section class="register" aria-label="Registre des galeries" data-register></section>
+      </div>
 
       <!-- Boîte de dialogue RPG : texte tapé à la machine (aria-hidden), texte complet annoncé par la zone aria-live -->
       <section class="dialogue" data-dialogue-box aria-label="Dialogues" hidden>
@@ -84,6 +85,9 @@
         <button type="button" class="dialogue-next" data-dialogue-next aria-label="Suite du dialogue">▼</button>
       </section>
 
+      <!-- Après la boîte de dialogue : la règle CSS « dialogue ouvert → bulle masquée » n'a pas besoin de :has() (lent sous Firefox) -->
+      <p class="interact-prompt" data-interact-prompt aria-hidden="true" hidden></p>
+
       <div class="touch-pad" data-touch-pad aria-label="Commandes tactiles">
         <div class="dpad">
           <button type="button" class="dpad-up" data-dir="up" aria-label="Haut">▲</button>
@@ -95,7 +99,7 @@
       </div>
 
       <p id="controls-help" class="visually-hidden">
-        Déplacer Tux : flèches, ZQSD ou WASD (Maj pour courir), ou cliquer sur le sol. Interagir : Espace ou Entrée près d'une porte, d'une œuvre ou d'un personnage, ou cliquer dessus.
+        Déplacer Tux : flèches, ZQSD ou WASD (Maj pour courir). Interagir : Espace ou Entrée près d'une porte, d'une œuvre ou d'un personnage.
         Chaque élément interactif est aussi un bouton atteignable avec Tab. Menu : bouton en haut à gauche, ou touche M.
       </p>
 
@@ -201,9 +205,9 @@
   <dialog class="modal" id="help-dialog" aria-labelledby="help-title">
     <h2 id="help-title">Commandes</h2>
     <dl class="help-list">
-      <dt>Se déplacer</dt><dd>Flèches, ZQSD ou WASD · Maj pour courir · ou cliquer sur le sol</dd>
-      <dt>Interagir</dt><dd>Espace ou Entrée près d'une porte, d'un tableau, d'un personnage ou d'un objet clé ★ · ou cliquer dessus (Tux s'y rend tout seul)</dd>
-      <dt>Le but</dt><dd>La roulette du Grand Hall ouvre une galerie. Dans chaque galerie, trouve l'objet clé ★ et réussis son épreuve : les 4 tableaux se dévoilent. Les 4 galeries restaurées lèvent le rideau du Pavillon Éphémère.</dd>
+      <dt>Se déplacer</dt><dd>Flèches, ZQSD ou WASD · Maj pour courir</dd>
+      <dt>Interagir</dt><dd>Espace ou Entrée près d'une porte, d'un tableau, d'un personnage ou d'un objet clé ★ (un liseré doré montre l'élément à portée)</dd>
+      <dt>Le but</dt><dd>La roulette du Grand Hall ouvre une galerie. Dans chaque galerie, trouve l'objet clé ★ et réussis son épreuve : les 4 tableaux se dévoilent. Les 4 galeries restaurées lèvent le rideau du Pavillon Éphémère. La case rare « ??? » de la roulette ouvre une salle secrète.</dd>
       <dt>Dialogues</dt><dd>Espace, Entrée ou clic sur ▼ pour lire la suite</dd>
       <dt>Menu</dt><dd>Bouton ☰ en haut à gauche, ou touche M · Échap pour fermer une fenêtre</dd>
       <dt>Sans souris ni jeu</dt><dd>Tab parcourt tous les éléments interactifs · « Visite libre » dans le menu</dd>

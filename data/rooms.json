@@ -37,8 +37,8 @@
       "short": "Liens",
       "number": 1,
       "theme": "interfaces neurales, hologrammes, preuve humaine et IA personnelle",
-      "description": "Un salon-atelier de 2038, entre ardoise et laiton. Ici, on a appris à se parler sans écran, à se toucher de loin… et à prouver qu'on est humain.",
-      "falc": "La salle des liens entre les gens. On y voit des inventions pour parler et se voir de loin.",
+      "description": "Au fil des années 2020 et 2030, les interfaces de communication ont progressivement quitté les écrans pour se rapprocher des individus. Entre 2029 et 2038, la pensée devient langage, l'identité humaine peut être attestée, la présence à distance prend corps et les assistants cognitifs s'installent dans le quotidien. La Galerie des Liens retrace cette transformation : comment communiquer sans parler, se retrouver sans voyager et coopérer avec des intelligences artificielles sans perdre le contrôle de ses échanges. Une archive de 2026 rappelle toutefois que les liens humains se construisent aussi dans les lieux d'étude, les débats et les mobilisations collectives.",
+      "falc": "Cette galerie montre comment les humains communiquent autrement. On y découvre une oreillette qui transmet les mots pensés, un médaillon qui prouve qu'une personne est humaine, un projecteur qui fait apparaître un proche en 3D et un assistant intelligent. Une archive de 2026 rappelle aussi les mobilisations dans les universités.",
       "tags": [
         "numerique",
         "ia",
@@ -126,7 +126,18 @@
             }
           ]
         }
-      ]
+      ],
+      "archive": {
+        "title": "Le Hall en suspens",
+        "year": 2026,
+        "subtitle": "Mémoire d'un blocus universitaire",
+        "origin": "Archive collective — France, 2026",
+        "image": "assets/paintings/liens-blocus-2026.jpg",
+        "alt": "Dans le grand hall d'un bâtiment universitaire, des chaises et des tables renversées sont empilées au premier plan. Des banderoles et un mégaphone évoquent un blocus étudiant ; plusieurs personnes discutent à l'arrière-plan.",
+        "text": "Cette illustration conserve la mémoire d'un blocus universitaire en 2026. Dans le hall, le mobilier déplacé forme une barricade improvisée ; des banderoles et un mégaphone signalent une mobilisation étudiante. À l'arrière-plan, les discussions se poursuivent entre les groupes rassemblés. Vingt ans plus tard, cette archive rappelle que l'histoire des liens humains ne se limite pas aux réseaux et aux interfaces : elle se joue aussi dans les lieux d'apprentissage, les débats collectifs et la manière dont une communauté fait entendre ses revendications.",
+        "falc": "En 2026, des étudiants bloquent un bâtiment de leur université. Les chaises, les banderoles et le mégaphone montrent une mobilisation collective. Cette image rappelle que les gens se rassemblent aussi pour débattre et défendre leurs idées.",
+        "note": "Illustration d'archive (image générée), et non une photographie documentaire."
+      }
     },
     {
       "id": "vivant",
@@ -134,8 +145,8 @@
       "short": "Vivant",
       "number": 2,
       "theme": "santé augmentée, organes bio-imprimés, longévité et réparation cellulaire",
-      "description": "Un laboratoire-serre baigné de lumière. On y répare le vivant, cellule par cellule, de 2006 à 2040.",
-      "falc": "La salle de la santé. On y voit comment on soigne et répare le corps.",
+      "description": "Depuis les premières avancées de la reprogrammation cellulaire en 2006, la médecine a appris à intervenir de plus en plus finement sur le vivant. Dans ce récit d'anticipation, une nouvelle étape est franchie entre 2028 et 2040 : repérer les menaces avant les symptômes, réparer les tissus endommagés et adapter les traitements au génome. Tout bascule à l'hiver 2032, lors de la « Crise Boréale » : un agent pathogène ancien, libéré par le dégel du pergélisol sibérien, provoque des lésions cutanées rapides et des mutations cellulaires en chaîne. Les trois œuvres futuristes exposées ici retracent la réponse à cette crise, de l'alerte précoce à la réparation des tissus, jusqu'à la prévention génétique.",
+      "falc": "Cette galerie raconte des progrès de la médecine. Une œuvre réelle présente les cellules iPS découvertes en 2006. Trois inventions imaginées pour le futur montrent ensuite une gélule qui repère une maladie, un patch qui aide la peau à se réparer et un appareil qui lit le génome pour préparer un traitement. La Crise Boréale de 2032 fait partie de l'histoire fictive du musée.",
       "tags": [
         "sante",
         "genetique",
@@ -225,9 +236,9 @@
       "name": "Galerie de la Terre",
       "short": "Terre",
       "number": 3,
-      "theme": "climat régénéré, géo-ingénierie douce, énergie orbitale et matériaux vivants",
-      "description": "Une prairie régénérée sous le ciel : ruches, arbres solaires, éoliennes et murs vivants. La planète respire mieux en 2046.",
-      "falc": "La salle de la planète. On y voit comment on protège le climat et la nature.",
+      "theme": "restauration des écosystèmes, captation de l'eau, matériaux bio-adaptés et énergie solaire",
+      "description": "À l'aube des années 2030, dans le scénario d'anticipation présenté ici, un « Point de Bascule Thermique » bouleverse les écosystèmes : mégafeux continentaux, assèchement des nappes phréatiques urbaines et hausse de la concentration de dioxyde de carbone. Face à l'urgence, l'ingénierie cesse de seulement lutter contre la nature et cherche à s'inspirer de son fonctionnement. Les quatre œuvres retracent cette reconquête écologique : capter l'humidité de l'air, construire des matériaux capables de se réparer, réensemencer les forêts depuis le ciel et produire une énergie solaire orbitale plus régulière.",
+      "falc": "Cette galerie montre quatre inventions imaginées pour aider la Terre. Une tour récupère l'eau dans l'air, une pierre répare ses fissures, des capsules dispersent des graines et une voile dans l'espace produit de l'énergie solaire. Ces inventions appartiennent au futur imaginé par le musée.",
       "tags": [
         "climat",
         "energie",
@@ -235,7 +246,7 @@
       ],
       "difficulty": 2,
       "main": true,
-      "color": "#5d9b48",
+      "color": "#d9a441",
       "world": "terre",
       "keyWork": "voile",
       "game": {
@@ -314,12 +325,12 @@
     },
     {
       "id": "horizon",
-      "name": "Galerie de l'Horizon",
-      "short": "Horizon",
+      "name": "Galerie de la Matière & du Temps",
+      "short": "Matière & Temps",
       "number": 4,
-      "theme": "quantique, matière programmable, conquête spatiale et futur proche (2046+)",
-      "description": "Le pont d'observation d'une station spatiale. Par la grande baie, les étoiles ; dans la salle, les promesses de demain.",
-      "falc": "La salle de l'espace et du futur. On y voit des fusées, des étoiles et des ordinateurs du futur.",
+      "theme": "matière programmable, calcul quantique et simulation physique",
+      "description": "À la fin des années 2030, après les avancées du vivant et les efforts de restauration de la biosphère, l'humanité explore une nouvelle frontière : celle qui relie l'information à la matière. Les outils ne sont plus seulement des objets fixes en métal ou en silicium ; certains peuvent changer de forme, représenter physiquement des données ou simuler des phénomènes complexes. Les quatre œuvres exposées ici témoignent de ce basculement : des systèmes quantiques plus compacts aux surfaces morphiques et aux simulateurs physiques.",
+      "falc": "Cette galerie présente des inventions imaginées pour le futur. Un appareil utilise des ions pour calculer, une table reproduit des reliefs, une surface change de forme et une sphère aide à simuler des phénomènes physiques.",
       "tags": [
         "espace",
         "quantique",
@@ -327,7 +338,7 @@
       ],
       "difficulty": 3,
       "main": true,
-      "color": "#7e8cf0",
+      "color": "#e0705a",
       "world": "horizon",
       "keyWork": "capsule",
       "game": {
@@ -409,7 +420,7 @@
     "id": "ephemere",
     "name": "Le Pavillon Éphémère",
     "short": "Éphémère",
-    "theme": "salle cachée : coulisses du projet, crédits de l'équipe et archives 2026",
+    "theme": "coulisses du projet, crédits de l'équipe et archives de 2026",
     "description": "Derrière le rideau de velours, les coulisses du musée : caisses, projecteurs et le Terminal des Créateurs.",
     "falc": "La salle cachée. On y voit l'équipe qui a fait le musée.",
     "keyObject": "Le Terminal des Créateurs (2026) · Livre d'or et crédits interactifs",
@@ -447,6 +458,127 @@
           }
         ]
       }
+    ],
+    "archive": {
+      "title": "Le Terminal des Créateurs",
+      "year": 2026,
+      "subtitle": "Les archives et le carnet d'origine du musée",
+      "origin": "Équipe ChronoMuseum — Nuit de l'Info 2026",
+      "image": "assets/paintings/ephemere-terminal-createurs.jpg",
+      "alt": "Une console rétro-futuriste en bronze est posée sur un bureau, devant des plans et un carnet ouverts.",
+      "text": "Cette console rassemble les archives de création du ChronoMuseum : esquisses, choix de mise en scène, essais visuels, notes de conception et crédits de l'équipe. Elle conserve les traces du travail collectif qui a donné naissance à ce musée pendant la Nuit de l'Info 2026. Le terminal ouvre aussi le livre d'or : chaque visiteur peut y laisser une réussite, un souvenir ou un message destiné aux générations futures.",
+      "falc": "Cette salle montre comment le musée a été créé. Le terminal contient les dessins, les idées et les crédits de l'équipe. Il permet aussi de laisser un message dans le livre d'or."
+    }
+  },
+  "secretRoom": {
+    "id": "casino",
+    "name": "Le Salon des Probabilités",
+    "short": "???",
+    "theme": "salle secrète : quand le hasard des casinos a fait avancer la science",
+    "description": "Derrière une boiserie du Grand Hall, un salon de jeu de 1863 transformé en cabinet de curiosités. Ici, chaque table raconte comment des questions de joueurs ont donné naissance aux probabilités, aux simulations… et à l'intelligence artificielle.",
+    "falc": "Une salle secrète. On y apprend comment les jeux de hasard ont aidé les scientifiques.",
+    "color": "#d4af37",
+    "chance": 0.12,
+    "exhibits": [
+      {
+        "id": "pascal-fermat",
+        "year": 1654,
+        "real": true,
+        "icon": "✉️",
+        "prop": "letters",
+        "title": "La correspondance de Pascal et Fermat",
+        "subtitle": "Le jour où un problème de joueur a inventé les probabilités",
+        "text": "En 1654, le Chevalier de Méré, joueur passionné, pose une question à Blaise Pascal : comment partager équitablement les mises d'une partie interrompue avant la fin ? Pascal en discute par lettres avec Pierre de Fermat. Pour répondre, ils comptent toutes les suites possibles de la partie : c'est la naissance du calcul des probabilités.",
+        "falc": "En 1654, deux savants français, Pascal et Fermat, s'écrivent des lettres pour répondre à un joueur. Ils inventent le calcul des chances.",
+        "link": "Sans ce calcul, pas de statistiques médicales, pas d'assurances, pas de prévisions météo : la Galerie du Vivant et la Galerie de la Terre lui doivent beaucoup."
+      },
+      {
+        "id": "roulette",
+        "year": 1843,
+        "real": true,
+        "icon": "🎡",
+        "prop": "wheel",
+        "title": "La roulette à un seul zéro",
+        "subtitle": "Une roue née dans les salles de jeu françaises",
+        "text": "La roulette apparaît dans les salles de jeu parisiennes au XVIIIᵉ siècle. Une légende tenace l'attribue à Pascal, qui cherchait une machine à mouvement perpétuel, mais aucune preuve ne la confirme. En 1843, à Bad Homburg, François et Louis Blanc lancent la roulette à un seul zéro, qui deviendra la vedette du casino de Monte-Carlo.",
+        "falc": "La roulette est une roue de jeu inventée en France. En 1843, les frères Blanc créent la roulette avec un seul zéro.",
+        "link": "La roulette du Grand Hall est un clin d'œil à cette roue : ici, elle ne fait gagner que des souvenirs."
+      },
+      {
+        "id": "monte-carlo",
+        "year": 1946,
+        "real": true,
+        "icon": "🎲",
+        "prop": "dice",
+        "title": "La méthode de Monte-Carlo",
+        "subtitle": "Calculer l'impossible en lançant des dés… par millions",
+        "text": "En 1946, convalescent, le mathématicien Stanisław Ulam joue au solitaire et se demande quelle est sa chance de réussir une partie. Plutôt que de tout calculer, il imagine de simuler des milliers de parties au hasard. Avec John von Neumann, à Los Alamos, l'idée devient une méthode de calcul ; Nicholas Metropolis lui donne le nom du casino de Monte-Carlo. Elle est publiée en 1949.",
+        "falc": "En 1946, un savant joue aux cartes. Il a l'idée de faire calculer beaucoup de parties au hasard par un ordinateur. On appelle ça la méthode de Monte-Carlo.",
+        "link": "Aujourd'hui, elle sert à la météo, au climat, à la physique, aux images de synthèse des films… et aux intelligences artificielles."
+      },
+      {
+        "id": "thorp-shannon",
+        "year": 1961,
+        "real": true,
+        "icon": "👞",
+        "prop": "shoe",
+        "title": "L'ordinateur caché dans une chaussure",
+        "subtitle": "Le premier ordinateur portable… pour battre la roulette",
+        "text": "Le mathématicien Edward Thorp et Claude Shannon, le père de la théorie de l'information, construisent un petit ordinateur de la taille d'un paquet de cigarettes, actionné par des interrupteurs cachés dans une chaussure. Il chronométrait la roue pour prédire la zone où la bille allait tomber. Testé à Las Vegas en 1961 et révélé par Thorp en 1966, il est considéré comme le tout premier ordinateur portable « à porter sur soi ».",
+        "falc": "En 1961, deux savants cachent un petit ordinateur dans une chaussure pour deviner où tombe la bille de la roulette. C'est le premier ordinateur que l'on porte sur soi.",
+        "link": "Montres connectées, oreillettes, lunettes : le SubVocal-1 et les Lunettes V-1 de la Galerie des Liens sont ses lointains descendants."
+      },
+      {
+        "id": "alphago",
+        "year": 2016,
+        "real": true,
+        "icon": "⚫",
+        "prop": "go",
+        "title": "AlphaGo bat Lee Sedol",
+        "subtitle": "Le hasard bien dosé au service de l'IA",
+        "text": "En mars 2016, à Séoul, le programme AlphaGo de DeepMind bat le champion Lee Sedol 4 parties à 1 au jeu de go, réputé trop complexe pour une machine. Son secret : des réseaux de neurones, comme ceux de Geoffrey Hinton, guidés par une « recherche arborescente de Monte-Carlo » qui explore au hasard des milliers de parties possibles.",
+        "falc": "En 2016, un programme d'intelligence artificielle, AlphaGo, bat le champion du monde du jeu de go. Il utilise le hasard pour choisir ses coups.",
+        "link": "Le 37ᵉ coup de la deuxième partie, jugé « impossible » par les experts, est resté célèbre."
+      },
+      {
+        "id": "jetons",
+        "year": 2046,
+        "real": false,
+        "icon": "🪙",
+        "prop": "chips",
+        "title": "Les jetons de mémoire",
+        "subtitle": "Le casino où l'on ne mise que sa curiosité",
+        "text": "En 2046, le ChronoMuseum a gardé les codes du casino — la roulette, les jetons, le croupier — mais a retiré l'argent. Les jetons de mémoire ne s'achètent pas et ne se misent pas : on les gagne en apprenant. Une façon de garder le frisson du jeu sans ses dangers.",
+        "falc": "Au ChronoMuseum, les jetons ne coûtent rien. On les gagne en apprenant. Il n'y a jamais d'argent.",
+        "link": "Le jeu d'argent peut rendre dépendant : en France, le site joueurs-info-service.fr et le 09 74 75 13 13 aident gratuitement les joueurs et leurs proches."
+      }
+    ],
+    "npcs": [
+      {
+        "id": "croupier-1863",
+        "name": "Le Croupier de 1863",
+        "role": "gardien du Salon des Probabilités",
+        "img": "assets/tiles/croupier.png",
+        "x": 11,
+        "y": 8.6,
+        "lines": [
+          {
+            "min": 0,
+            "text": "Faites vos jeux… ou plutôt, faites vos lectures ! Tu as eu de la chance : la roulette ne tombe pas souvent sur « ??? ». Chaque table de ce salon raconte comment un problème de joueur a fait avancer la science.",
+            "falc": "Bravo, tu as trouvé la salle secrète ! Chaque table raconte une découverte liée au hasard."
+          },
+          {
+            "min": 3,
+            "text": "Tu vois ? Le hasard n'est pas l'ennemi du savant : bien compté, il devient un outil. Au fond à droite, la borne d'arcade attend les trois jetons Tux cachés dans le musée.",
+            "falc": "Le hasard aide les savants. La borne d'arcade marche avec les 3 jetons Tux cachés."
+          },
+          {
+            "min": 6,
+            "text": "Toutes les tables sont lues. Retiens ceci : au ChronoMuseum, la maison ne gagne jamais, c'est toujours le visiteur qui repart plus riche… en savoir.",
+            "falc": "Tu as tout lu. Ici, on gagne toujours : on apprend."
+          }
+        ]
+      }
     ]
   },
   "works": [
@@ -459,7 +591,7 @@
       "rarity": "rare",
       "icon": "🎧",
       "image": "assets/paintings/liens-subvocal.jpg",
-      "alt": "Tableau : une oreillette en céramique nacrée et laiton, posée près d'un buste d'étude acoustique",
+      "alt": "Une oreillette blanche en céramique nacrée, en forme de crochet, est exposée au-dessus d'un socle circulaire.",
       "title": "Le SubVocal-1",
       "subtitle": "L'oreillette de pensée silencieuse",
       "inventors": "Consortium Neuro-Lingua (Kyoto / Zurich)",
@@ -486,7 +618,7 @@
       "rarity": "commune",
       "icon": "🔏",
       "image": "assets/paintings/liens-sceau-agora.jpg",
-      "alt": "Tableau : un médaillon hexagonal en verre irisé, gravé de circuits dorés, cerclé de titane",
+      "alt": "Un médaillon hexagonal lumineux, en verre irisé, avec un tracé de pouls au centre.",
       "title": "Le Sceau Agora",
       "subtitle": "Le passeport biométrique d'authenticité humaine",
       "inventors": "Fondation Protocole Agora",
@@ -513,12 +645,12 @@
       "rarity": "rare",
       "icon": "🪞",
       "image": "assets/paintings/liens-chambre-miroir.jpg",
-      "alt": "Tableau : un projecteur à lentilles concentriques de quartz sur un socle de bronze, projetant une silhouette lumineuse",
+      "alt": "Un projecteur sphérique sur un piédestal de bronze diffuse un globe holographique lumineux.",
       "title": "La Chambre Miroir",
       "subtitle": "Le projecteur de co-présence holographique",
       "inventors": "Atelier Lumina-Tactile (Lyon)",
       "why": "Exposée ici dans sa version domestique de salon, la Chambre Miroir a définitivement mis fin à l'ère des appels vidéo sur écran plat. Ses lentilles concentriques à champ lumineux reconstituaient le relief et le regard d'un proche à l'échelle 1:1 au milieu de la pièce, sans nécessiter le port d'un casque. Simultanément, ses émetteurs ultrasoniques focalisés créaient des zones de pression dans l'air, reproduisant la sensation thermique et tactile d'une poignée de main ou d'une présence physique à travers les continents.",
-      "falc": "Un projecteur qui fait apparaître un proche en 3D, en vrai taille, dans le salon.",
+      "falc": "Un projecteur qui fait apparaître un proche en 3D, à taille réelle, dans le salon.",
       "details": "Lentille centrale à étages en cristal de quartz ; socle dissipateur thermique en bronze anodisé avec capteur optique grand-angle.",
       "clue": "Posé sur une table basse au centre du salon, projetant une silhouette lumineuse.",
       "heritage": {
@@ -540,7 +672,7 @@
       "rarity": "legendaire",
       "icon": "🔮",
       "image": "assets/paintings/liens-aegis.jpg",
-      "alt": "Tableau : une sphère à processeur sur un socle de laiton, entourée d'un globe holographique et d'une paire de lunettes fines",
+      "alt": "Un noyau sphérique doré entouré d'un globe lumineux et accompagné de lunettes fines.",
       "title": "Le Noyau A.E.G.I.S. & Lunettes V-1",
       "subtitle": "Le premier majordome cognitif domestique",
       "inventors": "Stark-Vanguard Dynamics (Genève / Austin)",
@@ -549,9 +681,9 @@
       "details": "Sphère centrale à processeur photonique local sur socle en laiton ; monture en titane brossé à projection rétinienne directe sans latence.",
       "clue": "Trônant sur le bureau principal d'ingénierie, entouré de schémas flottants.",
       "heritage": {
-        "label": "ChatGPT, l'assistant conversationnel grand public",
+        "label": "ChatGPT, assistant conversationnel grand public",
         "year": 2022,
-        "fact": "Le 30 novembre 2022, OpenAI ouvre ChatGPT au public : en deux mois, il compte environ 100 millions d'utilisateurs."
+        "fact": "Le 30 novembre 2022, OpenAI ouvre ChatGPT au public ; il atteint environ 100 millions d'utilisateurs en deux mois."
       },
       "tags": [
         "ia",
@@ -585,278 +717,300 @@
     },
     {
       "id": "crispr",
-      "plate": "CRISPR-Cas9",
+      "plate": "BioPill-X",
       "room": "vivant",
-      "year": 2012,
-      "real": true,
-      "rarity": "legendaire",
-      "icon": "✂️",
-      "alt": "Des ciseaux moléculaires coupant une double hélice d'ADN",
-      "title": "CRISPR-Cas9, les ciseaux génétiques",
-      "subtitle": "Corriger l'ADN avec précision",
-      "inventors": "Emmanuelle Charpentier et Jennifer Doudna",
-      "why": "En juin 2012, Emmanuelle Charpentier et Jennifer Doudna publient la preuve qu'un système de défense des bactéries, CRISPR-Cas9, peut être programmé pour couper l'ADN à un endroit choisi. Cet outil simple et bon marché a transformé la biologie : recherche, agriculture, et premiers traitements de maladies génétiques comme la drépanocytose (autorisé fin 2023).",
-      "falc": "En 2012, deux chercheuses trouvent des ciseaux pour couper l'ADN au bon endroit. Cela soigne des maladies.",
-      "details": "Prix Nobel de chimie 2020, attribué à Emmanuelle Charpentier et Jennifer Doudna : c'était la première fois que deux femmes le partageaient seules.",
-      "heritage": {
-        "label": "les répétitions CRISPR, repérées dans l'ADN d'une bactérie",
-        "year": 1987,
-        "fact": "En 1987, Yoshizumi Ishino et son équipe (université d'Osaka) remarquent d'étranges séquences répétées dans l'ADN de la bactérie E. coli."
-      },
-      "tags": [
-        "genetique",
-        "sante"
-      ]
-    },
-    {
-      "id": "organes",
-      "plate": "Rein bio-imprimé",
-      "room": "vivant",
-      "year": 2035,
+      "year": 2028,
       "real": false,
-      "rarity": "rare",
-      "icon": "🫘",
-      "alt": "Un rein rosé imprimé couche par couche dans une bio-imprimante",
-      "title": "Le rein bio-imprimé sur mesure",
-      "subtitle": "La fin des listes d'attente",
-      "inventors": "Réseau hospitalier Organa (Lyon, Boston, Séoul)",
-      "why": "À partir des propres cellules du patient, reprogrammées puis déposées couche par couche avec leurs vaisseaux sanguins, la bio-imprimante fabrique un rein compatible en six semaines. Aucun rejet, aucun donneur à attendre : en 2035, les listes d'attente de greffe de rein disparaissent dans plusieurs pays.",
-      "falc": "Une machine imprime un nouveau rein avec les cellules du malade. Plus besoin d'attendre un donneur.",
-      "details": "L'encre biologique contient des cellules iPS différenciées et un gel nourricier qui se résorbe une fois l'organe vascularisé.",
+      "rarity": "legendaire",
+      "icon": "💊",
+      "alt": "Une capsule médicale compacte, oblongue, en verre et métal doré, est exposée sur un socle.",
+      "title": "La Capsule BioPill-X",
+      "subtitle": "L'endoscope autonome qui a identifié le Patient Zéro",
+      "inventors": "Laboratoires MedMicro (Bâle / Singapour)",
+      "why": "Conçue à l'origine en 2028 comme un outil de bilan métabolique à domicile, cette gélule en verre bio-soluble renfermait un laboratoire optique miniature alimenté par l'acidité gastrique. En novembre 2032, c'est grâce aux relevés télémétriques anonymisés de douze mille BioPill-X actives en Scandinavie que les épidémiologistes de l'OMS ont détecté les toutes premières signatures inflammatoires de la Fièvre Boréale, vingt-et-un jours avant l'apparition des premiers symptômes cliniques. Sans ce réseau de sentinelles digestives, la pandémie aurait pris les systèmes de santé mondiaux totalement par surprise.",
+      "falc": "Une petite gélule observe le système digestif. Dans cette histoire du futur, elle repère les premiers signes d'une maladie avant les symptômes.",
+      "details": "Enveloppe bio-résorbable à dissolution contrôlée ; micro-capteurs spectroscopiques en or et laiton sans batterie au lithium, alimentés par pile bio-galvanique gastrique.",
       "heritage": {
-        "label": "les premières vessies fabriquées en laboratoire et greffées",
-        "year": 2006,
-        "fact": "En 2006, Anthony Atala publie dans The Lancet les résultats de vessies cultivées à partir des cellules de jeunes patients puis greffées."
+        "label": "la capsule endoscopique PillCam",
+        "year": 2001,
+        "fact": "En 2001, le système PillCam est commercialisé avec une capsule vidéo ingérable permettant d'observer l'intestin grêle et de transmettre des images à un enregistreur externe."
       },
       "tags": [
         "sante",
-        "medecine"
-      ]
+        "medecine",
+        "diagnostic"
+      ],
+      "image": "assets/paintings/vivant-biopill-x.jpg"
+    },
+    {
+      "id": "organes",
+      "plate": "DermaWeave-4",
+      "room": "vivant",
+      "year": 2033,
+      "real": false,
+      "rarity": "rare",
+      "icon": "🩹",
+      "alt": "Un patch biomédical hexagonal et translucide, aux nervures lumineuses, est présenté dans un cadre.",
+      "title": "Le Patch DermaWeave-4",
+      "subtitle": "La trame bioélectrique qui a régénéré des millions d'épidermes",
+      "inventors": "Institut BioTissu (Montpellier / Boston)",
+      "why": "Au printemps 2033, au paroxysme de l'épidémie, les services de grands brûlés et d'infectiologie étaient submergés : le pathogène boréal détruisait les tissus cutanés en quelques heures, rendant les greffes traditionnelles impossibles. Mis au point en urgence en cent vingt jours par les équipes franco-américaines de BioTissu, ce maillage hexagonal de soie recombinante et de filaments conducteurs s'appliquait directement sur les plaies ouvertes. En diffusant un champ bioélectrique à basse fréquence, il stimulait la division accélérée des cellules souches voisines et reconstituait un derme complet, vascularisé et innervé en quarante-huit heures, évitant l'amputation à plus de quatre millions de survivants.",
+      "falc": "Un patch spécial est posé sur la peau abîmée. Il aide les cellules du corps à reconstruire les tissus.",
+      "details": "Matrice alvéolaire en fibroïne de synthèse ; réseau fractal de micro-capillaires dorés entièrement bio-absorbables après cicatrisation.",
+      "heritage": {
+        "label": "les tissus cultivés pour la greffe",
+        "year": 2006,
+        "fact": "En 2006, Anthony Atala et son équipe publient des résultats sur des vessies cultivées en laboratoire à partir des cellules des patients puis greffées ; cette étape illustre les débuts de l'ingénierie tissulaire clinique."
+      },
+      "tags": [
+        "sante",
+        "medecine",
+        "tissus"
+      ],
+      "image": "assets/paintings/vivant-dermaweave-4.jpg"
     },
     {
       "id": "sequenceur",
-      "plate": "Séquenceur Cellulaire",
+      "plate": "HelixForge",
       "room": "vivant",
       "year": 2040,
       "real": false,
       "rarity": "legendaire",
       "icon": "🧬",
-      "alt": "Une machine blanche sous dôme de verre, réparant un brin d'ADN lumineux",
-      "title": "Le Séquenceur Cellulaire",
-      "subtitle": "Réparer l'ADN directement dans le corps",
-      "inventors": "Institut Rosalind (Paris) et Consortium Helix",
-      "why": "Le Séquenceur lit l'ADN d'un patient en quelques minutes, repère les erreurs responsables d'une maladie, puis guide des nano-réparateurs qui corrigent le brin directement dans les cellules. Des maladies génétiques autrefois incurables se soignent en une seule séance.",
-      "falc": "Une machine lit l'ADN et le répare directement dans le corps.",
-      "details": "Il porte le nom de Rosalind Franklin, dont les clichés aux rayons X ont révélé la forme en double hélice de l'ADN en 1952.",
+      "alt": "Un appareil optique en bronze projette une double hélice d'ADN lumineuse.",
+      "title": "Le Séquenceur HelixForge",
+      "subtitle": "L'atelier optique qui a inauguré l'ère de l'immunité programmable",
+      "inventors": "Fondation Génome Clair (Cambridge)",
+      "why": "Huit ans après le traumatisme de 2032, la communauté scientifique mondiale s'est juré de ne plus jamais subir une attaque biologique à l'aveugle. L'instrument HelixForge a marqué le basculement vers la médecine prédictive : à partir d'une simple goutte de sang déposée sur sa lentille centrale, son projecteur holographique reconstituait en temps réel la double hélice du patient pour isoler ses vulnérabilités génétiques et synthétiser sur place un correctif ARN ciblé. C'est grâce au déploiement de ces unités optiques dans les dispensaires publics que la dernière souche dormante de la Fièvre Boréale a été définitivement éradiquée de la planète à l'automne 2040.",
+      "falc": "Un appareil lit le génome à partir d'une goutte de sang. Il aide à préparer un traitement adapté à chaque personne.",
+      "details": "Châssis optique de haute précision en bronze usiné et quartz ; projecteur holographique interférométrique à résolution moléculaire.",
       "heritage": {
-        "label": "le premier génome humain lu entièrement, sans aucun trou",
+        "label": "la séquence complète du génome humain",
         "year": 2022,
-        "fact": "En 2022, le consortium Telomere-to-Telomere publie la première séquence vraiment complète du génome humain."
+        "fact": "En 2022, le consortium Telomere-to-Telomere publie une séquence de référence complète du génome humain, sans les lacunes majeures des versions précédentes."
       },
       "tags": [
         "genetique",
+        "sante",
         "medecine"
-      ]
+      ],
+      "image": "assets/paintings/vivant-helixforge.jpg"
     },
     {
       "id": "paris",
-      "plate": "Accord de Paris",
+      "plate": "Nebulon-7",
       "room": "terre",
-      "year": 2015,
-      "real": true,
+      "year": 2032,
+      "real": false,
       "rarity": "legendaire",
-      "icon": "🌍",
-      "alt": "Des mains de toutes les couleurs autour d'un globe terrestre",
-      "title": "L'Accord de Paris sur le climat",
-      "subtitle": "Le monde s'engage ensemble",
-      "inventors": "Les 196 parties de la COP21 (Paris)",
-      "why": "Le 12 décembre 2015, à la COP21, presque tous les pays du monde adoptent l'Accord de Paris : contenir le réchauffement nettement en dessous de 2 °C, et poursuivre les efforts pour le limiter à 1,5 °C. Chaque pays s'engage à réduire ses émissions et à revoir ses objectifs à la hausse tous les cinq ans.",
-      "falc": "En 2015, presque tous les pays promettent ensemble de lutter contre le réchauffement du climat.",
-      "details": "C'est un accord « universel » : pour la première fois, pays riches et pays en développement prennent tous des engagements.",
+      "icon": "💧",
+      "alt": "Une haute tour de cuivre et de céramique capte la brume au-dessus d'une ville sèche.",
+      "title": "La Tour Nebulon-7",
+      "subtitle": "Le condenseur atmosphérique passif qui a aidé les métropoles assoiffées",
+      "inventors": "Collectif Hydro-Aether (Santiago / Casablanca)",
+      "why": "Après les grandes sécheresses urbaines de la fin des années 2020 et le rationnement de l'eau courante dans le bassin méditerranéen, plusieurs métropoles ont expérimenté ces flèches de cuivre, d'acier treillissé et de céramique hydrophile. Inspirée de la carapace de certains scarabées du désert du Namib, leur surface nano-structurée favorisait la capture et la condensation de l'humidité atmosphérique, notamment dans les brumes nocturnes. L'eau collectée était ensuite filtrée et stockée pour compléter l'approvisionnement des quartiers, tout en contribuant à rafraîchir les îlots de chaleur urbains.",
+      "falc": "Une grande tour récupère les petites gouttes d'eau présentes dans l'air. L'eau est ensuite filtrée et stockée.",
+      "details": "Architecture verticale à effet Venturi naturel ; vasques de décantation en bronze patiné et membranes de condensation en céramique poreuse.",
       "heritage": {
-        "label": "la création du GIEC, groupe d'experts sur le climat",
-        "year": 1988,
-        "fact": "En 1988, l'ONU crée le GIEC pour faire régulièrement le bilan de la science du climat."
+        "label": "les pièges à brouillard de l'Atacama",
+        "year": 2024,
+        "fact": "Des recherches publiées en 2024 étudient la dynamique du brouillard et de la rosée dans l'Atacama comme sources complémentaires d'eau non issue des précipitations."
       },
       "tags": [
         "climat",
-        "cooperation"
-      ]
+        "eau",
+        "ville"
+      ],
+      "image": "assets/paintings/terre-nebulon-7.jpg"
     },
     {
       "id": "solaire",
-      "plate": "Solaire pour tous",
+      "plate": "LithoCorail",
       "room": "terre",
-      "year": 2020,
-      "real": true,
-      "rarity": "commune",
-      "icon": "☀️",
-      "alt": "Un champ de panneaux solaires sous un grand soleil",
-      "title": "Le solaire, électricité la moins chère de l'histoire",
-      "subtitle": "Quand l'énergie propre devient la plus économique",
-      "inventors": "Des milliers d'ingénieurs, d'usines et de chercheurs du monde entier",
-      "why": "En 2020, l'Agence internationale de l'énergie constate que les meilleures centrales solaires produisent l'électricité la moins chère jamais vue. Le prix des panneaux a été divisé par plus de dix en dix ans : produire proprement devient aussi le choix le plus économique.",
-      "falc": "En 2020, l'électricité du soleil devient la moins chère du monde.",
-      "details": "Constat publié dans le World Energy Outlook 2020 de l'AIE pour les projets les mieux financés.",
-      "heritage": {
-        "label": "la première cellule solaire en silicium pratique",
-        "year": 1954,
-        "fact": "En 1954, aux Bell Labs, Daryl Chapin, Calvin Fuller et Gerald Pearson présentent la première cellule solaire en silicium vraiment utilisable."
-      },
-      "tags": [
-        "energie",
-        "climat"
-      ]
-    },
-    {
-      "id": "beton-vivant",
-      "plate": "Matériaux vivants",
-      "room": "terre",
-      "year": 2034,
+      "year": 2035,
       "real": false,
-      "rarity": "rare",
+      "rarity": "commune",
       "icon": "🧱",
-      "alt": "Un mur couvert de mousses et de fleurs, dont les fissures se referment",
-      "title": "Les matériaux vivants autoréparants",
-      "subtitle": "Des murs qui cicatrisent et respirent",
-      "inventors": "Atelier BioBâti (Delft, Marseille)",
-      "why": "Ce béton contient des bactéries dormantes et des micro-algues. Quand une fissure apparaît, l'eau les réveille : elles produisent du calcaire qui la referme, tout en captant du CO₂. Les façades vivantes de 2034 abritent aussi mousses et insectes pollinisateurs.",
-      "falc": "Des murs avec des bactéries qui réparent les fissures toutes seules et nettoient l'air.",
-      "details": "Un bâtiment en matériaux vivants dure deux fois plus longtemps et capte du carbone au lieu d'en émettre.",
+      "alt": "Un bloc de pierre poreuse, traversé de veines minérales et de petites zones végétales lumineuses.",
+      "title": "Le Bloc LithoCorail",
+      "subtitle": "La pierre vivante qui transforme une partie du carbone atmosphérique en minéral",
+      "inventors": "Laboratoire Bio-Minéral (Reykjavik / Rotterdam)",
+      "why": "Le secteur de la construction était autrefois l'un des principaux émetteurs de gaz à effet de serre. Inspiré par la calcification des récifs coralliens, le Bloc LithoCorail explore une autre manière de construire : ce matériau poreux abrite des colonies de cyanobactéries lithotrophes associées à un réseau minéral. Dans le scénario imaginé par le musée, ces organismes contribuent à transformer une partie du dioxyde de carbone absorbé en carbonate de calcium. En cas de fissure ou d'usure, des spores dormantes se réactivent au contact de l'humidité et favorisent le colmatage de la brèche par croissance cristalline.",
+      "falc": "Une pierre contient des micro-organismes. Ils aident à réparer les fissures quand le matériau est mouillé.",
+      "details": "Matrice calcaire alvéolaire ensemencée ; veines conductrices bio-minérales à auto-cicatrisation autonome.",
       "heritage": {
-        "label": "le béton bactérien auto-cicatrisant d'Henk Jonkers",
-        "year": 2015,
-        "fact": "En 2015, le microbiologiste Henk Jonkers (TU Delft) est finaliste du Prix de l'inventeur européen pour son béton qui se répare grâce à des bactéries."
+        "label": "le béton bactérien auto-cicatrisant de Henk Jonkers",
+        "year": 2006,
+        "fact": "À Delft, des recherches lancées en 2006 et présentées en 2012 ont étudié l'ajout de bactéries capables de produire du carbonate de calcium et de colmater des fissures lorsque le matériau est exposé à l'eau."
       },
       "tags": [
         "nature",
-        "climat"
-      ]
+        "climat",
+        "materiaux"
+      ],
+      "image": "assets/paintings/terre-lithocorail.jpg"
+    },
+    {
+      "id": "beton-vivant",
+      "plate": "SylvaPod-9",
+      "room": "terre",
+      "year": 2039,
+      "real": false,
+      "rarity": "rare",
+      "icon": "🌱",
+      "alt": "Une capsule botanique dorée descend au-dessus d'une forêt en régénération et libère des graines.",
+      "title": "La Capsule SylvaPod-9",
+      "subtitle": "La capsule botanique qui accélère le reboisement des zones sinistrées",
+      "inventors": "Initiative Canopy-Zero (Curitiba / Vancouver)",
+      "why": "Après les mégafeux boréaux et amazoniens des années 2030, le reboisement manuel s'est révélé trop lent face à l'érosion des sols. Larguées par milliers depuis des dirigeables stratosphériques au-dessus des terres calcinées, ces capsules aérodynamiques en laiton recyclé et bois compressé déployaient leurs pétales stabilisateurs pendant la chute. Juste avant l'impact, elles libéraient des samares — des graines ailées enrobées d'un gel de mycélium symbiotique et de nutriments — afin de favoriser l'ancrage des graines dans les sols dégradés et d'amorcer la reconstitution de couverts forestiers diversifiés.",
+      "falc": "Des capsules larguent des graines au-dessus des terrains brûlés. Elles aident la forêt à repousser.",
+      "details": "Coque biodégradable en laiton fin et fibre de bois thermomoulée ; mécanisme d'ouverture barométrique sans électronique.",
+      "heritage": {
+        "label": "les essais de semis aérien par drone",
+        "year": 2019,
+        "fact": "Une étude publiée en 2019 décrit un système de drone destiné à cartographier des parcelles et à disperser des graines pour des opérations de revégétalisation."
+      },
+      "tags": [
+        "nature",
+        "foret",
+        "reforestation"
+      ],
+      "image": "assets/paintings/terre-sylvapod-9.jpg"
     },
     {
       "id": "voile",
-      "plate": "Voile Solaire",
+      "plate": "Voile Helios",
       "room": "terre",
       "year": 2042,
       "real": false,
       "rarity": "legendaire",
-      "icon": "⛵",
-      "alt": "Une immense voile dorée en orbite, envoyant un faisceau vers la Terre",
-      "title": "La Voile Solaire Orbitale",
-      "subtitle": "L'énergie du soleil, jour et nuit",
-      "inventors": "Agence spatiale européenne et coopérative Helios",
-      "why": "En orbite à 36 000 km, une voile photovoltaïque de deux kilomètres reçoit le soleil en permanence, sans nuage ni nuit. Elle transforme cette énergie en faisceau de micro-ondes peu intense, capté au sol par des stations de réception discrètes au milieu des prairies.",
-      "falc": "Une grande voile dans l'espace attrape le soleil et envoie l'énergie sur Terre.",
-      "details": "Le faisceau est volontairement peu concentré : on peut se promener sous la station de réception sans danger.",
+      "icon": "☀️",
+      "alt": "Une immense voile dorée en orbite autour de la Terre envoie un faisceau lumineux vers une station au sol.",
+      "title": "La Voile Solaire Helios",
+      "subtitle": "Le collecteur orbital qui réduit l'intermittence de l'énergie solaire",
+      "inventors": "Consortium Orbital Solis (Toulouse / Kourou)",
+      "why": "Dernier jalon de cette transition énergétique imaginée, la voile Helios cherchait à fournir une production solaire plus régulière que les centrales terrestres. Déployée en orbite géostationnaire à environ 36 000 kilomètres d'altitude, sa corolle de pétales réfléchissants recevait le rayonnement solaire sans subir la couverture nuageuse ni l'alternance quotidienne du jour et de la nuit au sol. Elle convertissait cette énergie en un faisceau de micro-ondes dirigé vers des stations de réception terrestres. La production restait soumise à de courtes périodes d'éclipse et devait compléter les réseaux existants : il ne s'agissait pas d'une énergie infinie, mais d'une source potentiellement plus régulière.",
+      "falc": "Une grande voile dans l'espace capte l'énergie du soleil et l'envoie vers des stations sur Terre.",
+      "details": "Corolle déployable en polyimide métallisé à l'or ; émetteur focalisé à phase contrôlée avec verrouillage automatique sur antenne terrestre.",
       "heritage": {
-        "label": "IKAROS, première voile solaire à naviguer entre les planètes",
-        "year": 2010,
-        "fact": "En 2010, la sonde japonaise IKAROS (JAXA) déploie une voile de 14 m et prouve qu'on peut naviguer grâce à la lumière du Soleil."
+        "label": "le démonstrateur spatial SSPD-1 de Caltech",
+        "year": 2023,
+        "fact": "En 2023, le dispositif MAPLE a démontré un transfert d'énergie sans fil dans l'espace et a envoyé vers la Terre un signal énergétique détectable."
       },
       "tags": [
         "energie",
-        "espace"
-      ]
+        "espace",
+        "climat"
+      ],
+      "image": "assets/paintings/terre-helios.jpg"
     },
     {
       "id": "philae",
-      "plate": "Philae",
+      "plate": "Chronos-Q",
       "room": "horizon",
-      "year": 2014,
-      "real": true,
-      "rarity": "rare",
-      "icon": "☄️",
-      "alt": "Un petit robot posé sur une comète sombre et accidentée",
-      "title": "Philae se pose sur une comète",
-      "subtitle": "Un atterrissage à 500 millions de km",
-      "inventors": "Agence spatiale européenne (mission Rosetta), avec le CNES et le DLR",
-      "why": "Le 12 novembre 2014, après dix ans de voyage à bord de la sonde Rosetta, le petit robot Philae se pose sur la comète 67P/Tchourioumov-Guérassimenko. C'est la première fois qu'un engin atterrit sur une comète : il rebondit deux fois, mais envoie ses premières mesures.",
-      "falc": "En 2014, un petit robot européen se pose pour la première fois sur une comète.",
-      "details": "Rosetta a étudié la comète pendant deux ans avant de s'y poser à son tour, en 2016.",
-      "heritage": {
-        "label": "la sonde Giotto, qui frôle la comète de Halley",
-        "year": 1986,
-        "fact": "En 1986, la sonde européenne Giotto photographie de près le noyau de la comète de Halley."
-      },
-      "tags": [
-        "espace",
-        "cooperation"
-      ]
-    },
-    {
-      "id": "webb",
-      "plate": "James Webb",
-      "room": "horizon",
-      "year": 2022,
-      "real": true,
-      "rarity": "legendaire",
-      "icon": "🔭",
-      "alt": "Le grand miroir doré en nid d'abeille du télescope James Webb",
-      "title": "Les premières images du télescope James Webb",
-      "subtitle": "Voir les toutes premières galaxies",
-      "inventors": "NASA, Agence spatiale européenne et Agence spatiale canadienne",
-      "why": "Lancé le 25 décembre 2021 par une fusée Ariane 5 depuis Kourou, le télescope James Webb dévoile ses premières images en juillet 2022. Son miroir doré de 6,5 m observe l'infrarouge : il voit des galaxies nées quelques centaines de millions d'années après le Big Bang.",
-      "falc": "Un très grand télescope dans l'espace. En 2022, il montre des galaxies très lointaines.",
-      "details": "Le télescope est installé à 1,5 million de km de la Terre, protégé du Soleil par un pare-soleil grand comme un court de tennis.",
-      "heritage": {
-        "label": "le télescope spatial Hubble",
-        "year": 1990,
-        "fact": "En 1990, Hubble est mis en orbite : il change notre vision de l'Univers pendant plus de trente ans."
-      },
-      "tags": [
-        "espace",
-        "cooperation"
-      ]
-    },
-    {
-      "id": "matiere",
-      "plate": "Matière programmable",
-      "room": "horizon",
-      "year": 2037,
+      "year": 2036,
       "real": false,
       "rarity": "rare",
-      "icon": "🧊",
-      "alt": "Un cube argenté qui se transforme en clé, puis en tasse",
-      "title": "La matière programmable",
-      "subtitle": "Un objet qui change de forme sur commande",
-      "inventors": "Laboratoire Protée (Grenoble) et université de Kyoto",
-      "why": "Des milliards de micro-modules de la taille d'un grain de sable s'accrochent les uns aux autres et se réorganisent sur commande. Un même bloc devient outil, pièce de rechange ou meuble : sur une station spatiale de 2037, plus besoin d'emporter mille objets.",
-      "falc": "Une matière faite de minuscules robots. Elle peut prendre la forme qu'on veut.",
-      "details": "Chaque module ne sait faire que trois choses : s'accrocher, se décrocher et transmettre un message à ses voisins.",
+      "icon": "⚛️",
+      "alt": "Un cylindre de verre et de laiton, entouré d'anneaux métalliques, contient un cœur lumineux.",
+      "title": "L'Horloge Chronos-Q",
+      "subtitle": "Le résonateur temporel qui a rendu les installations quantiques plus compactes",
+      "inventors": "Institut Helvétique de Métrologie (Neuchâtel / CERN)",
+      "why": "Les premiers ordinateurs quantiques expérimentaux reposaient sur des dispositifs exigeant un contrôle très fin du vide, des vibrations, du bruit électromagnétique et de l'état des particules. En 2036, dans cette anticipation, le cylindre Chronos-Q a marqué une étape vers des installations plus compactes et plus stables. Il confinait des ions d'ytterbium dans un champ électromagnétique hélicoïdal, piloté par des mécanismes piézoélectriques de haute précision. Les ions restaient préparés et contrôlés par laser, mais l'ensemble du dispositif réduisait une partie des contraintes expérimentales. Cette stabilité permettait de simuler plus rapidement certaines réactions chimiques complexes.",
+      "falc": "Un appareil piège des ions et les contrôle avec précision. Dans cette histoire du futur, il rend le calcul quantique plus facile à installer.",
+      "details": "Cylindre de confinement sous vide en verre de silice et laiton amagnétique ; anneaux inducteurs à résonance harmonique.",
       "heritage": {
-        "label": "les Kilobots, essaim de 1 024 petits robots",
-        "year": 2014,
-        "fact": "En 2014, une équipe de Harvard fait s'organiser 1 024 petits robots en formes choisies, sans chef d'orchestre."
+        "label": "les premiers travaux de calcul quantique avec ions piégés",
+        "year": 1995,
+        "fact": "Cirac et Zoller proposent en 1995 un modèle de calcul quantique avec des ions piégés ; la même année, une porte logique quantique élémentaire est démontrée expérimentalement."
       },
       "tags": [
         "quantique",
-        "futur"
-      ]
+        "physique",
+        "calcul"
+      ],
+      "image": "assets/paintings/horizon-chronos-q.jpg"
+    },
+    {
+      "id": "webb",
+      "plate": "TerraForm-01",
+      "room": "horizon",
+      "year": 2039,
+      "real": false,
+      "rarity": "legendaire",
+      "icon": "🗺️",
+      "alt": "Une table en bronze présente une carte topographique en relief, composée de milliers de petits éléments mobiles.",
+      "title": "La Table Topographique TerraForm-01",
+      "subtitle": "Le simulateur morphique des grands chantiers planétaires",
+      "inventors": "Consortium Geo-Craft (Zurich / Delft)",
+      "why": "Conçue pour les ingénieurs et urbanistes chargés de redessiner les littoraux après la montée des eaux, la table TerraForm-01 a marqué l'avènement des matériaux programmables à l'échelle macroscopique. Composée de 4 096 prismes hexagonaux en alliage à mémoire de forme montés sur vérins magnétiques, sa surface se soulevait et se creusait en temps réel pour reproduire le relief d'une vallée, d'un bassin fluvial ou d'une côte. Les chercheurs pouvaient ainsi toucher du doigt l'érosion des sols ou tester le tracé d'un fleuve simulé avant de déplacer la moindre tonne de terre sur le terrain.",
+      "falc": "Une table change de relief. Elle permet de toucher une maquette de vallée, de rivière ou de côte.",
+      "details": "Matrice de 4 096 pixels physiques hexagonaux en bronze-titane ; rétroéclairage par filaments optiques indiquant les lignes de tension géologique.",
+      "heritage": {
+        "label": "inFORM, écran à forme dynamique du MIT Media Lab",
+        "year": 2013,
+        "fact": "Le projet inFORM permettait de représenter physiquement des contenus 3D sur une surface composée de tiges mobiles, notamment pour la cartographie et les modèles géographiques."
+      },
+      "tags": [
+        "materiaux",
+        "cartographie",
+        "environnement"
+      ],
+      "image": "assets/paintings/horizon-terraform-01.jpg"
+    },
+    {
+      "id": "matiere",
+      "plate": "Æther-Skin",
+      "room": "horizon",
+      "year": 2042,
+      "real": false,
+      "rarity": "rare",
+      "icon": "〰️",
+      "alt": "Une surface métallique dorée et articulée repose sur un piédestal, ses petites cellules formant un relief ondulé.",
+      "title": "La Membrane Ondulatoire Æther-Skin",
+      "subtitle": "La surface articulée qui transforme le mobilier et l'outillage",
+      "inventors": "Atelier Morpho-Design (Milan / Eindhoven)",
+      "why": "Après les premières tables topographiques à relief fixe, la technologie des micro-tuiles articulées a franchi un cap avec l'Æther-Skin. Grâce à des liaisons magnétiques sans friction et à une peau conductrice dorée, chaque cellule hexagonale pouvait s'incliner sur trois axes et moduler sa rigidité en quelques millisecondes. Installée dans les habitats spatiaux et les ateliers de précision, une table équipée de cette membrane pouvait se transformer en établi ergonomique, en support sur mesure pour une pièce fragile ou en surface acoustique fortement absorbante.",
+      "falc": "Une surface est composée de petites pièces qui bougent. Elle peut devenir une table, un support ou un panneau acoustique.",
+      "details": "Tuiles d'ardoise composite magnétisée sur suspension électrodynamique ; trame interstitielle lumineuse à transfert d'énergie sans contact.",
+      "heritage": {
+        "label": "le Nitinol, alliage à mémoire de forme",
+        "year": 1959,
+        "fact": "Le Nitinol est identifié au Naval Ordnance Laboratory en 1959 : les alliages à mémoire de forme peuvent retrouver une géométrie déterminée après une déformation, sous l'effet de conditions physiques appropriées."
+      },
+      "tags": [
+        "materiaux",
+        "robotique",
+        "design"
+      ],
+      "image": "assets/paintings/horizon-aether-skin.jpg"
     },
     {
       "id": "capsule",
-      "plate": "Capsule 2066",
+      "plate": "Sphère Omega",
       "room": "horizon",
-      "year": 2046,
+      "year": 2045,
       "real": false,
       "rarity": "legendaire",
-      "icon": "⏳",
-      "alt": "Une capsule ovale argentée cerclée d'or, scellée par un sceau lumineux",
-      "title": "La Capsule Temporelle 2066",
-      "subtitle": "Un message pour les visiteurs de demain",
-      "inventors": "ChronoMuseum et les visiteurs du musée",
-      "why": "En 2046, le musée scelle une capsule qui ne s'ouvrira qu'en 2066. À l'intérieur : un souvenir de chaque galerie et les réussites écrites par les visiteurs. Une façon de dire à ceux qui viendront après nous : voilà ce que nous avons réussi ensemble, à vous de continuer.",
-      "falc": "Une boîte fermée en 2046, qu'on ouvrira en 2066, avec des souvenirs dedans.",
-      "details": "Sa coque est conçue pour résister à mille ans de stockage ; son sceau doré ne s'ouvre qu'à la date prévue.",
+      "icon": "🔮",
+      "alt": "Une sphère lumineuse est entourée de plusieurs anneaux métalliques dorés croisés.",
+      "title": "La Sphère Armillaire Omega",
+      "subtitle": "Le simulateur atomique et cosmologique de nouvelle génération",
+      "inventors": "Fondation Singularity-Ark (Genève / Kyoto)",
+      "why": "Ultime œuvre de cette galerie, la Sphère Armillaire Omega représente l'aboutissement de plusieurs décennies de recherche sur la simulation physique. À l'intérieur de son globe de cristal, des anneaux gyroscopiques en laiton maintiennent un dispositif de confinement optique et un cœur photonique. Dans le récit imaginé par le musée, l'appareil permet de reproduire en laboratoire un large éventail de modèles physiques, de certaines réactions atomiques à des phénomènes astrophysiques complexes. Il offre aux chercheurs un instrument compact pour explorer des scénarios difficiles à observer directement.",
+      "falc": "Une sphère contient un appareil qui aide les scientifiques à simuler des phénomènes physiques complexes.",
+      "details": "Sphère de confinement optique en cristal ; anneaux cardans motorisés à champ magnétique croisé et cœur photonique bi-spectral.",
       "heritage": {
-        "label": "le disque d'or des sondes Voyager",
-        "year": 1977,
-        "fact": "En 1977, les sondes Voyager emportent un disque doré : sons, images et musiques de la Terre pour d'éventuels lecteurs lointains."
+        "label": "« Simulating Physics with Computers » de Richard Feynman",
+        "year": 1982,
+        "fact": "Dans cet article de 1982, Feynman expose l'idée qu'un système quantique pourrait servir à simuler directement le comportement d'autres systèmes quantiques."
       },
       "tags": [
-        "futur",
-        "espace"
-      ]
+        "quantique",
+        "physique",
+        "simulation"
+      ],
+      "image": "assets/paintings/horizon-omega.jpg"
     }
   ]
 }

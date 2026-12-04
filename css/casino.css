@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    Casino du Futur : roulette, cartes qui se retournent (3D, preserve-3d),
    éventail de cartes, album TCG, cadres, frise, énigmes, visite libre, jackpot.
    Inspirations : démos « css-casino » (retournement de carte, éventail, roue qui tourne au survol).
@@ -20,24 +20,39 @@
   border: 5px solid #d4af37;
   outline: 2px solid #14110f;
   transform: rotate(0deg);
+  box-shadow: inset 0 0 0 2px #8c6d1f;
 }
-.roulette:hover .roulette-disc:not([style*="transition"]) { animation: wheel-idle 6s linear infinite; }
-@keyframes wheel-idle { to { rotate: 360deg; } }
-.roulette:active .roulette-disc { animation-play-state: paused; }
+/* Numéros des cases : gros, lisibles, sur une pastille sombre (le nom complet et le taux sont à droite) */
 .roulette-label {
   position: absolute;
   left: 50%; top: 50%;
-  width: 46%;
-  transform-origin: 0 50%;
-  transform: rotate(calc(var(--angle) - 90deg)) translateX(18%);
-  font: .9rem/1 var(--font-ui);
-  color: #fff;
-  text-shadow: 0 2px 0 #14110f, 1px 0 0 #14110f, -1px 0 0 #14110f;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  width: 0; height: 0;
+  transform: rotate(var(--angle)) translateY(calc(var(--tile) * -1.02));
 }
-.roulette-label.is-open { color: #f0d77a; }
+.roulette-label > span {
+  position: absolute;
+  left: -13px; top: -13px;
+  display: grid; place-items: center;
+  width: 26px; height: 26px;
+  font: 1.45rem/1 var(--font-ui);
+  color: #fffaf0;
+  background: #14110f;
+  border: 2px solid #f0d77a;
+  border-radius: 50%;
+}
+.roulette-label.is-open > span { color: #14110f; background: #f0d77a; border-color: #14110f; }
+.roulette-label.is-secret > span { color: #14110f; background: #f0d77a; border-color: #8b1e24; font-size: 1.3rem; }
+.roulette-ball { /* bille au repos sur la jante, elle orbite pendant le lancer */
+  position: absolute; left: 50%; top: 6%;
+  width: 9px; height: 9px; margin-left: -4px;
+  background: #fffaf0;
+  border: 2px solid #14110f;
+  border-radius: 50%;
+  z-index: 3;
+  transform-origin: 50% calc(var(--tile) * 1.4);
+}
+.roulette.is-spinning .roulette-ball { animation: ball-orbit .45s linear infinite; }
+.roulette.is-landed .roulette-pointer { animation: blink .3s steps(2) 5; }
 .roulette-hub {
   position: absolute; left: 50%; top: 50%;
   width: 20%; aspect-ratio: 1;
@@ -56,18 +71,60 @@
   border: 1px solid #14110f;
 }
 .roulette-hub::after { rotate: 90deg; }
-.roulette-pointer {
-  position: absolute; left: 50%; top: -4px;
+.roulette-pointer { /* flèche dorée fixe en haut : la case sous elle gagne */
+  position: absolute; left: 50%; top: -10px;
   translate: -50% 0;
-  width: 14px; height: 14px;
-  border-radius: 50%;
-  background: #fffaf0;
-  border: 2px solid #14110f;
-  box-shadow: inset -3px -3px 0 #cfc2a0;
-  z-index: 2;
+  width: 0; height: 0;
+  border: 10px solid transparent;
+  border-top: 16px solid #f0d77a;
+  border-bottom: 0;
+  z-index: 4;
+  filter: none;
 }
-.roulette.is-spinning .roulette-pointer { animation: ball-orbit .5s linear infinite; transform-origin: 50% calc(var(--tile) * 1.7 + 4px); }
+.roulette-pointer::after {
+  content: "";
+  position: absolute; left: -12px; top: -19px;
+  width: 24px; height: 5px;
+  background: #14110f;
+}
 @keyframes ball-orbit { to { rotate: -360deg; } }
+
+/* Tableau des taux, à droite de la roue */
+.roulette-odds {
+  align-self: center;
+  width: calc(var(--tile) * 2.65);
+  padding: 4px 6px 5px;
+  color: #14110f;
+  background: var(--tex-parchment), #f4ecd8;
+  border: 3px solid #14110f;
+  box-shadow: inset 0 0 0 2px #d4af37, 0 3px 0 rgb(20 17 15 / .5);
+}
+.odds-title { margin: 0 0 3px; font: .45rem/1.5 var(--font-pixel); color: #8b1e24; text-align: center; }
+.odds-list { margin: 0; padding: 0; list-style: none; }
+.odds-row {
+  display: grid; grid-template-columns: 18px 1fr auto; align-items: center; gap: 4px;
+  padding: 1px 0;
+  font: 1.02rem/1 var(--font-ui);
+  border-top: 1px dashed #bfb294;
+}
+.odds-chip {
+  display: grid; place-items: center;
+  width: 17px; height: 17px;
+  font-size: .9rem;
+  color: #14110f;
+  background: var(--c);
+  border: 2px solid #14110f;
+  border-radius: 50%;
+}
+.odds-row.is-secret .odds-chip { color: #f0d77a; background: #14110f; border-color: #8b1e24; }
+.odds-name { min-width: 0; line-height: .95; }
+.odds-name small { display: block; font-size: .78rem; color: #6b5d4c; }
+.odds-row.is-open:not(.is-secret) .odds-name small { display: none; }
+.odds-row.is-open:not(.is-secret) .odds-name { color: #7a6b58; }
+.odds-row.is-secret:not(.is-open) .odds-name small { color: #8b1e24; }
+.odds-pct { font-weight: 400; color: #14110f; }
+.odds-row.is-open .odds-pct { color: #7a6b58; }
+.odds-note { margin: 2px 0 0; font: .8rem/1 var(--font-ui); color: #6b5d4c; }
 
 /* ---------- Carte qui se retourne (3D) */
 .flip-card {
@@ -263,7 +320,7 @@ details summary { cursor: pointer; color: var(--velvet); font-weight: 600; }
 .frame--liens { border-color: #4fd9e8; background: repeating-linear-gradient(90deg, #16191d 0 6px, #1f2a33 6px 8px); }
 .frame--vivant { border: 4px dashed #7cc46a; background: #e3f3dc; }
 .frame--terre { border-color: #5d9b48; background: #dff5d8; }
-.frame--horizon { border-color: #7e8cf0; background: radial-gradient(circle, #fff 0 1px, transparent 2px) 0 0 / 9px 9px, #0a0c22; }
+.frame--horizon { border-color: #c9894b; background: radial-gradient(circle, #fff 0 1px, transparent 2px) 0 0 / 9px 9px, #0f171d; }
 .frame--ephemere { border: 4px solid; border-image: repeating-linear-gradient(45deg, #8b1e24 0 6px, #efe4c8 6px 12px) 4; }
 
 .frame-list {
@@ -401,31 +458,19 @@ details summary { cursor: pointer; color: var(--velvet); font-weight: 600; }
   box-shadow: inset 0 0 0 3px #d4af37, inset 0 0 0 6px #8c6d1f, 0 6px 0 #14110f;
   animation: pop .5s ease-out;
 }
+.jackpot-plaque { position: relative; overflow: hidden; background: var(--tex-wood-dark), #2b2520; }
 .jackpot-plaque strong { font: 1rem/1.5 var(--font-pixel); }
 .jackpot-plaque > span { font: 1.3rem var(--font-ui); color: #e8dfca; }
-.jackpot-reels { display: flex; justify-content: center; gap: 6px; }
-.jackpot-reels span {
-  display: grid; place-items: center;
-  width: 48px; height: 56px;
-  font-size: 1.8rem;
-  background: #fffaf0;
-  border: 3px solid #14110f;
-  box-shadow: inset 0 0 0 2px #d4af37;
-  animation: reel .9s steps(6) calc(var(--i) * .25s) backwards;
+/* Reflet doré qui balaie la plaque une fois (remplace la pluie de jetons qui tombait du plafond) */
+.jackpot-shine {
+  position: absolute; top: 0; bottom: 0; left: -30%;
+  width: 18%;
+  background: rgb(255 246 200 / .35);
+  transform: skewX(-20deg);
+  animation: shine 1.1s steps(8) .3s both;
 }
-@keyframes reel { from { translate: 0 -30px; opacity: .2; filter: blur(1px); } }
-.jackpot-chip {
-  position: absolute;
-  top: -40px;
-  left: calc(5% + var(--i) * 5.8%);
-  width: 32px; height: 32px;
-  background: url("../assets/tiles/token-memory.png") center / contain no-repeat;
-  image-rendering: pixelated;
-  animation: fall 2.4s ease-in calc(var(--i) * 70ms) forwards;
-}
-@keyframes fall { to { transform: translateY(110vh) rotate(540deg); } }
+@keyframes shine { to { left: 120%; } }
 @keyframes pop { from { transform: scale(.6); opacity: 0; } }
-:root[data-motion="reduced"] .jackpot-chip { display: none; }
 
 /* ---------- Fiche d'œuvre : le tableau en grand + le cartel */
 .modal--work { width: min(980px, calc(100vw - 1.5rem)); }
@@ -442,10 +487,10 @@ details summary { cursor: pointer; color: var(--velvet); font-weight: 600; }
 .modal--work.is-item-get .work-art-frame { animation: item-get .7s cubic-bezier(0.22, 1, 0.36, 1); }
 .work-art-img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; background: var(--slate, #16191d); box-shadow: 0 0 0 2px var(--ink); }
 .work-art-canvas { display: grid; place-items: center; aspect-ratio: 3 / 4; font-size: 5rem; box-shadow: 0 0 0 2px var(--ink); }
-.work-art-canvas.painting-canvas--liens { background: radial-gradient(circle at 50% 40%, #2c4a55, #16191d 75%); }
-.work-art-canvas.painting-canvas--vivant { background: radial-gradient(circle at 50% 40%, #cfeac2, #3e6b3a 80%); }
+.work-art-canvas.painting-canvas--liens { background: #1f2a33; }
+.work-art-canvas.painting-canvas--vivant { background: #3e6b3a; }
 .work-art-canvas.painting-canvas--terre { background: linear-gradient(#a7d8ef 0 55%, #6e9f4e 55%); }
-.work-art-canvas.painting-canvas--horizon { background: radial-gradient(circle at 30% 30%, #3b3f8c, #0a0c22 75%); }
+.work-art-canvas.painting-canvas--horizon { background: #1d2b35; }
 .work-art-caption { margin-top: 8px; padding: 3px 6px; font: 1.05rem/1.1 var(--font-ui); text-align: center; color: #f0d77a; background: #2b2520; border: 2px solid var(--ink); }
 .work-art-frame.rarity--legendaire { box-shadow: inset 0 0 0 3px var(--gold-light), inset 0 0 0 7px var(--gold-dark), 0 0 0 4px var(--velvet), 0 8px 0 rgb(20 17 15 / .4); }
 .cartel-subtitle { margin: 0 0 .3rem; font: italic 1.15rem/1.3 var(--font-text); color: var(--ink-soft); }
@@ -513,19 +558,19 @@ details summary { cursor: pointer; color: var(--velvet); font-weight: 600; }
 .base-choice.base--C:hover { background: #6bb8ff; } .base-choice.base--G:hover { background: #f0d77a; }
 
 /* 3 · Faisceau de la Voile Solaire */
-.beam-wrap { display: grid; place-items: center; padding: .8rem; background: #0a0c22; border: 4px solid var(--ink); }
+.beam-wrap { display: grid; place-items: center; padding: .8rem; background: #0f171d; border: 4px solid var(--ink); }
 .beam-grid {
   position: relative;
   display: grid;
   grid-template-columns: repeat(var(--cols), 1fr);
   width: min(100%, 560px);
   aspect-ratio: 7 / 5;
-  background: repeating-linear-gradient(90deg, transparent 0 calc(100% / 7 - 1px), #23264a 0 calc(100% / 7)), repeating-linear-gradient(0deg, transparent 0 calc(100% / 5 - 1px), #23264a 0 calc(100% / 5));
+  background: repeating-linear-gradient(90deg, transparent 0 calc(100% / 7 - 1px), #1f2e38 0 calc(100% / 7)), repeating-linear-gradient(0deg, transparent 0 calc(100% / 5 - 1px), #1f2e38 0 calc(100% / 5));
 }
 .beam-cell { position: relative; z-index: 1; display: grid; place-items: center; font-size: 1.8rem; }
-.beam-mirror { min-height: 0; padding: 0; margin: 10%; background: #2b2f55; border: 3px solid #7e8cf0; box-shadow: none; }
-.beam-mirror:hover:not(:disabled) { background: #3b3f8c; }
-.mirror-glyph { width: 70%; height: 6px; background: #e8f0ff; box-shadow: 0 0 0 2px #14110f; transform: rotate(-45deg); transition: transform .2s; }
+.beam-mirror { min-height: 0; padding: 0; margin: 10%; background: #22323d; border: 3px solid #c9894b; box-shadow: none; }
+.beam-mirror:hover:not(:disabled) { background: #2e4a5c; }
+.mirror-glyph { width: 70%; height: 6px; background: #e8f0f2; box-shadow: 0 0 0 2px #14110f; transform: rotate(-45deg); transition: transform .2s; }
 .beam-mirror[data-dir="back"] .mirror-glyph { transform: rotate(45deg); }
 .beam-mirror.is-lit { border-color: #f0d77a; }
 .beam-mirror.is-locked { border-color: #7cc46a; background: #1f3a2a; }
@@ -539,10 +584,10 @@ details summary { cursor: pointer; color: var(--velvet); font-weight: 600; }
 .capsule-wrap { display: grid; grid-template-columns: 1.3fr 1fr; gap: 1rem; }
 @media (max-width: 700px) { .capsule-wrap { grid-template-columns: 1fr; } }
 .capsule-slots, .capsule-cards { margin: 0; padding: 0; list-style: none; display: grid; gap: .5rem; }
-.capsule-slot { width: 100%; display: flex; align-items: center; gap: .8rem; justify-content: flex-start; text-align: left; background: #1c1f45; color: #e8f0ff; border: 3px solid #7e8cf0; }
+.capsule-slot { width: 100%; display: flex; align-items: center; gap: .8rem; justify-content: flex-start; text-align: left; background: #17232b; color: #e8f0f2; border: 3px solid #c9894b; }
 .capsule-slot.is-filled { background: #1f3a2a; border-color: #7cc46a; opacity: 1; }
 .capsule-year { font: .75rem var(--font-pixel); color: #f0d77a; }
-.capsule-empty { color: #8a93c8; font-style: italic; }
+.capsule-empty { color: #8fa3ad; font-style: italic; }
 .capsule-card { width: 100%; display: flex; align-items: center; gap: .6rem; justify-content: flex-start; text-align: left; }
 .capsule-card.is-picked { background: var(--gold); color: var(--ink); outline: 3px solid var(--ink); }
 .capsule-icon { font-size: 1.5rem; }

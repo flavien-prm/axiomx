@@ -2,7 +2,7 @@
 // (les souvenirs) accrochés au mur du fond, des PNJ (dont des scientifiques réels) et l'objet clé caché
 // dont le mini-jeu restaure les souvenirs.
 import { h } from '../ui/dom.js';
-import { TILE, at, prop, backWall, painting, floorLabel, npc, station, exitDoor, secretToken, floor } from './kit.js';
+import { TILE, at, prop, backWall, painting, floorLabel, npc, station, exitDoor, secretToken, floor, archiveFrame } from './kit.js';
 
 export const WORLD = { cols: 22, rows: 15 };
 const SLOTS = [1.4, 5.5, 14.3, 18.4]; // x des tableaux
@@ -95,8 +95,8 @@ export function buildWorld({ content, state, roomId, handlers }) {
 
   const wall = backWall(cols, 3, layout.wall, null);
   el.append(wall);
-  el.append(at('h2', 8.3, 0.2, 5.4, 1.1, { class: 'wall-title wall-title--world' },
-    h('span', { class: 'wall-title-num' }, `Salle ${room.number}`), room.name));
+  el.append(at('h2', 7.8, 0.2, 6.4, 1.1, { class: 'wall-title wall-title--world', title: room.name },
+    h('span', { class: 'wall-title-num' }, `Salle ${room.number}`), room.name.length > 26 ? `Galerie ${room.short}` : room.name));
   el.append(at('button', 9.6, 1.45, 2.8, 0.8, {
     type: 'button', class: 'room-cartel', 'data-interact': true, 'data-bubble': '?', 'data-prompt': 'Lire le cartel de la salle',
     'aria-label': `Lire le cartel de la salle : ${room.theme}`, onclick: (e) => handlers.onPanel(room, e.currentTarget),
@@ -114,6 +114,8 @@ export function buildWorld({ content, state, roomId, handlers }) {
     onUse: (btn) => handlers.onStation(room, btn),
   }));
   for (const n of room.npcs) el.append(npc(n, handlers.onNpc));
+  // Archive contextuelle (pas une œuvre à restaurer) : chevalet près de l'entrée
+  if (room.archive) el.append(archiveFrame(room.archive, 6.6, 11.3, handlers.onArchive));
 
   if (roomId === 'terre') {
     const t = secretToken('terre', 21.2, 3.3, state, handlers.onSecret); // tout en haut à droite, derrière la station
@@ -122,6 +124,87 @@ export function buildWorld({ content, state, roomId, handlers }) {
 
   el.append(exitDoor(cols, rows, (btn) => handlers.onExit(roomId, btn)));
   return { id: roomId, el, width: cols * TILE, height: rows * TILE, spawn: { x: (cols / 2) * TILE, y: (rows - 1.5) * TILE } };
+}
+
+/**
+ * Salle secrète « ??? » : le Salon des Probabilités. Un salon de jeu de 1863 devenu cabinet de curiosités :
+ * chaque table de jeu expose une découverte où le hasard des casinos a fait avancer la science.
+ * Au fond à droite, la borne d'arcade Tux Panic (trois jetons Tux).
+ */
+const EXHIBIT_SPOTS = [
+  { x: 1.2, y: 4.4 }, { x: 5.6, y: 4.4 }, { x: 14.2, y: 4.4 },
+  { x: 1.2, y: 9.4 }, { x: 5.6, y: 9.4 }, { x: 14.2, y: 9.4 },
+];
+
+export function buildCasino({ content, state, handlers }) {
+  const room = content.secretRoom;
+  const { cols, rows } = WORLD;
+  const el = h('div', { class: 'scene scene--world world--casino', style: { '--cols': cols, '--rows': rows, '--c': room.color } });
+  el.append(floor('floor--casino'));
+  el.append(backWall(cols, 3, 'back-wall--casino', null));
+  el.append(at('h2', 7.3, 0.2, 7.4, 1.1, { class: 'wall-title wall-title--world' },
+    h('span', { class: 'wall-title-num' }, 'Salle ???'), room.name));
+  const seen = state.data.secretSeen.length;
+  el.append(at('button', 9.3, 1.45, 3.4, 0.8, {
+    type: 'button', class: 'room-cartel', 'data-interact': true, 'data-bubble': '?', 'data-prompt': 'Lire le cartel de la salle',
+    'aria-label': `Lire le cartel de la salle : ${room.theme}`, onclick: (e) => handlers.onPanel(room, e.currentTarget),
+  }, `${seen}/${room.exhibits.length} tables lues`));
+
+  // Décor mural : portraits et lustres, miroirs dorés
+  for (const [x, img] of [[1.3, 'mi-portrait-2'], [4.1, 'mi-portrait-5'], [16.2, 'mi-portrait-3'], [19, 'mi-portrait-6']]) {
+    el.append(at('span', x, 0.45, 1.5, 1.9, { class: 'wall-portrait', 'aria-hidden': 'true', style: { 'background-image': `url("assets/tiles/${img}.png")` } }));
+  }
+  el.append(at('div', 6.2, 5.8, 9.6, 5.4, { class: 'rug rug--casino', 'aria-hidden': 'true' }));
+
+  // Six tables-vitrines : une découverte chacune
+  room.exhibits.forEach((ex, i) => {
+    const spot = EXHIBIT_SPOTS[i];
+    const read = state.data.secretSeen.includes(ex.id);
+    el.append(at('div', spot.x, spot.y, 2.6, 2, {
+      class: `exhibit-table exhibit--${ex.prop}${read ? ' is-read' : ''}`, 'data-solid': true, 'data-hitbox': '0.35 0.04 0.05 0.04',
+      style: { 'z-index': Math.round((spot.y + 2) * TILE) },
+    },
+    h('span', { class: 'prop-shadow prop-shadow--table', 'aria-hidden': 'true' }),
+    h('span', { class: 'exhibit-felt', 'aria-hidden': 'true' }, h('span', { class: 'exhibit-object' })),
+    h('span', { class: 'exhibit-year', 'aria-hidden': 'true' }, String(ex.year)),
+    h('button', {
+      type: 'button', class: 'exhibit-button', 'data-interact': true, 'data-bubble': read ? '✔' : '?',
+      'data-prompt': `${ex.year} · ${ex.title}`, 'aria-label': `Table ${ex.year} : ${ex.title}${read ? ' (déjà lue)' : ''}`,
+      onclick: (e) => handlers.onExhibit(ex, e.currentTarget),
+    })));
+  });
+
+  // Machines à sous (décor animé) et borne d'arcade Tux Panic
+  el.append(prop('slot-machine', 18.4, 3.2, { solid: true, hitbox: '0.5 0.05 0 0.05', cls: 'is-blinking' }));
+  el.append(prop('slot-machine', 19.9, 3.2, { solid: true, hitbox: '0.5 0.05 0 0.05', cls: 'is-blinking is-late' }));
+  const tokens = state.data.pinguTokens.length;
+  const arcade = prop('arcade', 19.6, 8.6, { solid: true, hitbox: '0.45 0.05 0 0.05', cls: `station ${tokens >= 3 ? 'is-active' : 'is-done'}` });
+  arcade.removeAttribute('aria-hidden');
+  arcade.append(h('button', {
+    type: 'button', class: 'station-button', 'data-interact': true, 'data-bubble': tokens >= 3 ? '★' : '🔒',
+    'data-prompt': tokens >= 3 ? 'Jouer à Tux Panic' : `Borne Tux Panic (${tokens}/3 jetons Tux)`,
+    'aria-label': tokens >= 3 ? 'Borne d\'arcade : jouer à Tux Panic' : `Borne d'arcade Tux Panic : il faut les 3 jetons Tux cachés dans le musée (${tokens}/3)`,
+    onclick: (e) => handlers.onArcade(e.currentTarget),
+  }));
+  el.append(arcade);
+  el.append(prop('mi-plant-palm', 0.3, 12.4, { solid: true, hitbox: '0.6 0.15 0 0.15' }));
+  el.append(prop('mi-plant-palm', 20.2, 12.4, { solid: true, hitbox: '0.6 0.15 0 0.15' }));
+  el.append(prop('mi-bench-velvet', 8.2, 12.2, { solid: true, hitbox: '0.45 0 0 0' }));
+  el.append(prop('mi-bench-velvet', 12, 12.2, { solid: true, hitbox: '0.45 0 0 0' }));
+
+  // Le Croupier de 1863
+  for (const n of room.npcs) {
+    el.append(at('figure', n.x - 0.75, n.y - 1.5, 1.5, 1.5, {
+      class: 'npc npc--croupier', 'data-solid': true, 'data-hitbox': '0.45 0.1 0 0.1', style: { 'z-index': Math.round(n.y * TILE) },
+    }, h('span', { class: 'npc-shadow', 'aria-hidden': 'true' }), h('img', { src: n.img, alt: '' }),
+    h('figcaption', { class: 'npc-name' }, n.name), h('button', {
+      type: 'button', class: 'npc-button', 'data-interact': true, 'data-prompt': `Parler au ${n.name}`, 'data-bubble': '…',
+      'aria-label': `Parler au ${n.name}, ${n.role}`, onclick: (e) => handlers.onCroupier(n, e.currentTarget),
+    })));
+  }
+
+  el.append(exitDoor(cols, rows, (btn) => handlers.onExit(room.id, btn)));
+  return { id: room.id, el, width: cols * TILE, height: rows * TILE, spawn: { x: (cols / 2) * TILE, y: (rows - 1.5) * TILE } };
 }
 
 /** Le Pavillon Éphémère : coulisses, crédits et Terminal des Créateurs. */
@@ -139,8 +222,9 @@ export function buildPavilion({ content, state, handlers }) {
   const restored = content.works.filter((w) => state.isRestored(w.id));
   el.append(at('ul', 0.6, 0.35, 6.6, 2.4, { class: 'archive-wall', 'aria-label': `${restored.length} souvenirs restaurés exposés` },
     restored.map((w) => h('li', { title: `${w.title} (${w.year})` }, h('span', { role: 'img', 'aria-label': `${w.title}, ${w.year}` }, w.icon)))));
-  el.append(prop('photo-board', 16, 0.6));
-  el.append(at('p', 14.6, 2.2, 5, 0.6, { class: 'board-caption', 'aria-hidden': 'true' }, 'L\'équipe · Nuit de l\'Info 2026'));
+  if (final.archive) el.append(archiveFrame(final.archive, 16.4, 0.3, handlers.onArchive, { wall: true }));
+  else el.append(prop('photo-board', 16, 0.6));
+  el.append(at('p', 18.8, 1.1, 2.9, 0.6, { class: 'board-caption', 'aria-hidden': 'true' }, 'Nuit de l\'Info 2026'));
 
   el.append(at('div', 6.4, 4.6, 9.2, 5, { class: 'stage', 'aria-hidden': 'true' }));
   el.append(station('terminal', 10.2, 5, {

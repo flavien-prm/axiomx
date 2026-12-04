@@ -21,18 +21,47 @@ const SIZES = {
   telescope: [26, 32], terminal: [26, 30], turbine: [26, 50],
   'mi-plant-palm': [23, 31], 'mi-plant-tree': [18, 31], 'mi-bench-velvet': [33, 26], 'mi-bookshelf': [32, 38], 'mi-mirror-gold': [12, 16],
   'mi-rug-royal': [60, 40], 'mi-globe': [13, 21], 'mi-vase-2': [15, 16], crate: [16, 16], flowers: [16, 16], tree: [16, 24], pine: [16, 24],
+  // Salle secrète et Grand Hall (tools/casino_art.py)
+  'slot-machine': [20, 34], arcade: [22, 38], lectern: [18, 26],
 };
 const SRC = (name) => (name.startsWith('mi-') || ['crate', 'flowers', 'tree', 'pine'].includes(name) ? `assets/tiles/${name}.png` : `assets/world/${name}.png`);
 
-/** Meuble ou décor en pixel art, ancré en haut à gauche ; z-index = bas de l'objet (profondeur). */
-export function prop(name, x, y, { solid = false, hitbox = null, cls = '', flat = false } = {}) {
+/**
+ * Meuble ou décor en pixel art, ancré en haut à gauche ; z-index = bas de l'objet (profondeur).
+ * L'image est un enfant (.prop-img) pour que l'ombre portée (.prop-shadow) passe dessous.
+ */
+export function prop(name, x, y, { solid = false, hitbox = null, cls = '', flat = false, shadow = !flat } = {}) {
   const [pw, ph] = SIZES[name];
   const w = pw / 16;
   const hh = ph / 16;
+  const tall = hh >= 2;
   return at('div', x, y, w, hh, {
-    class: `prop ${flat ? 'prop--flat' : ''} ${cls}`, 'aria-hidden': 'true', 'data-solid': solid || null, 'data-hitbox': hitbox,
-    style: { 'background-image': `url("${SRC(name)}")`, 'z-index': flat ? 1 : Math.round((y + hh) * TILE) },
-  });
+    class: `prop prop--${name} ${flat ? 'prop--flat' : ''} ${cls}`, 'aria-hidden': 'true', 'data-solid': solid || null, 'data-hitbox': hitbox,
+    style: { 'z-index': flat ? 1 : Math.round((y + hh) * TILE) },
+  },
+  shadow ? h('span', { class: `prop-shadow${tall ? ' prop-shadow--tall' : ''}` }) : null,
+  h('span', { class: 'prop-img', style: { 'background-image': `url("${SRC(name)}")` } }));
+}
+
+/**
+ * Cadre d'archive (pas une œuvre à restaurer) : sur un chevalet au sol, ou accroché au mur.
+ * archive = { title, year, subtitle, image, alt } ; onOpen(archive, bouton) affiche le cartel.
+ */
+export function archiveFrame(archive, x, y, onOpen, { wall = false } = {}) {
+  const w = wall ? 2.2 : 1.7;
+  const hh = wall ? 2.3 : 2.2;
+  return at('figure', x, y, w, hh, {
+    class: `archive-frame${wall ? ' archive-frame--wall' : ' archive-frame--easel'}`, 'data-solid': wall ? null : true,
+    'data-hitbox': wall ? null : '0.55 0.1 0 0.1', style: { 'z-index': wall ? 3 : Math.round((y + hh) * TILE) },
+  },
+  wall ? null : h('span', { class: 'prop-shadow' }),
+  h('span', { class: 'archive-canvas' }, h('img', { src: archive.image.replace('.jpg', '-mini.jpg'), alt: '', decoding: 'async' })),
+  h('figcaption', { class: 'archive-tag' }, `Archive ${archive.year}`),
+  h('button', {
+    type: 'button', class: 'archive-button', 'data-interact': true, 'data-bubble': '?',
+    'data-prompt': `Archive : ${archive.title}`, 'aria-label': `Archive ${archive.year} : ${archive.title}, voir l'image et lire le cartel`,
+    onclick: (e) => onOpen(archive, e.currentTarget),
+  }));
 }
 
 /** Mur du fond : bloc solide sur toute la largeur, avec le cartouche du titre. */

@@ -14,15 +14,17 @@ export function createMinimap({ el, content, state }) {
 
   function render(sceneId) {
     const ids = [...content.rooms.map((r) => r.id), content.finalRoom.id];
+    if (content.secretRoom && state.data.secretFound) ids.push(content.secretRoom.id); // la salle « ??? » n'apparaît qu'une fois trouvée
     list.replaceChildren(...ids.map((id) => {
       const d = HALL_DOORS[id];
       const unlocked = state.isUnlocked(id);
-      const done = content.roomsById[id] ? state.isRoomDone(id) : state.data.finalSeen;
+      const done = content.roomsById[id] ? state.isRoomDone(id)
+        : id === content.finalRoom.id ? state.data.finalSeen : state.data.secretSeen.length >= content.secretRoom.exhibits.length;
       const name = content.roomName(id);
       const status = done ? 'restaurée' : unlocked ? 'ouverte' : 'fermée';
       return h('li', {
         class: `minimap-room${unlocked ? ' is-open' : ''}${done ? ' is-done' : ''}${sceneId === id ? ' is-here' : ''}`,
-        style: { '--x': d.x, '--w': d.w, '--c': content.roomsById[id]?.color ?? '#b23a3a' },
+        style: { '--x': d.x, '--w': d.w, '--c': content.roomsById[id]?.color ?? (id === content.finalRoom.id ? '#b23a3a' : '#d4af37') },
         'aria-current': sceneId === id ? 'location' : null,
       }, h('span', { class: 'visually-hidden' }, `${name} : ${status}${sceneId === id ? ' (tu es ici)' : ''}`));
     }));

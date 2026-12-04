@@ -23,6 +23,8 @@ function freshState(prefs) {
     myAchievement: null,
     bluffWon: [],
     finalSeen: false,
+    secretFound: false, // la roulette est tombée sur « ??? » : la salle secrète est ouverte
+    secretSeen: [], // vitrines de la salle secrète déjà lues
     profile: { roomTime: {}, readTime: {}, fails: {}, attempts: 0, firstTry: 0, bluffCaught: 0, bluffFooled: 0 },
     prefs: prefs ?? { falc: false, textScale: 1, contrast: false, reduceMotion: null, sound: false, touch: null },
     seed: Math.floor(Math.random() * 1e9),
@@ -63,6 +65,7 @@ export class MuseumState extends EventTarget {
     d.announcedDone = this.content.rooms.map((r) => r.id);
     d.jackpots = this.content.rooms.map((r) => r.id);
     d.tokens = Math.max(d.tokens, 120);
+    d.secretFound = true;
     this.checkFrames();
     this.commit('unlock');
   }
@@ -84,6 +87,7 @@ export class MuseumState extends EventTarget {
   isUnlocked(roomId) {
     if (roomId === 'hall') return true;
     if (roomId === this.content.finalRoom.id) return this.finalUnlocked();
+    if (roomId === this.content.secretRoom?.id) return this.data.secretFound;
     return this.data.unlocked.includes(roomId);
   }
 
@@ -107,12 +111,22 @@ export class MuseumState extends EventTarget {
     return this.content.rooms.every((r) => this.data.unlocked.includes(r.id) && this.isRoomDone(r.id));
   }
 
-  /** La roulette ne se relance que quand chaque salle ouverte est explorée à 80 %. */
+  /**
+   * La roulette ne se relance que quand chaque galerie ouverte est restaurée.
+   * Tant que la case « ??? » n'est pas sortie, elle reste jouable, même galeries toutes ouvertes.
+   */
   spinStatus() {
-    if (!this.lockedRooms().length) return { ok: false, reason: 'allUnlocked' };
+    if (!this.lockedRooms().length && this.data.secretFound) return { ok: false, reason: 'allUnlocked' };
     const pending = this.data.unlocked.find((id) => !this.isRoomDone(id));
     if (pending) return { ok: false, reason: 'cannotSpin', room: pending, left: this.roomProgress(pending).left };
     return { ok: true };
+  }
+
+  unlockSecret() {
+    if (this.data.secretFound) return;
+    this.data.secretFound = true;
+    this.data.spins += 1;
+    this.commit('secret');
   }
 
   unlockRoom(roomId) {

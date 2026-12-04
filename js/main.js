@@ -8,7 +8,8 @@ import { GameEngine } from './game/engine.js';
 import { Input } from './game/input.js';
 import { TILE, faceToward } from './game/kit.js';
 import { buildHall, doorSpawn } from './game/hall.js';
-import { buildWorld, buildPavilion } from './game/worlds.js';
+import { buildWorld, buildPavilion, buildCasino } from './game/worlds.js';
+import { createRegister } from './ui/register.js';
 import { paintFrame } from './game/sprite.js';
 import { RouletteWheel } from './casino/roulette.js';
 import { createWorkDialog } from './casino/work-dialog.js';
@@ -61,6 +62,7 @@ async function boot() {
   const guide = createGuide(state);
   const isReduced = () => reducedMotion(state.prefs);
   const FINAL = content.finalRoom.id;
+  const SECRET = content.secretRoom?.id ?? 'casino';
 
   // ------------------------------------------------------------ boîte de dialogue (Croupier, PNJ, cartels)
   const dialogue = createDialogue({ box: $('[data-dialogue-box]'), isReduced });
@@ -80,6 +82,9 @@ async function boot() {
     onAction: () => {
       if (!dialogue.advance()) engine.interact();
     },
+    // Espace/Entrée sur un bouton du monde resté focalisé (ancien PNJ…) : on agit sur ce qui est À CÔTÉ de Tux,
+    // pas sur le bouton focalisé. Sans rien à proximité ni dialogue ouvert, le bouton garde son comportement (clavier, Tab).
+    shouldOverride: (target) => $('#world').contains(target) && (dialogue.open || Boolean(engine.near)),
   });
   input.bindTouchPad($('[data-touch-pad]'));
   const engine = new GameEngine({
@@ -90,11 +95,17 @@ async function boot() {
   engine.addEventListener('move', () => dialogue.onPlayerMove());
 
   const minimap = createMinimap({ el: $('[data-minimap]'), content, state });
+  const register = createRegister({ el: $('[data-register]'), content, state });
+  let lastDot = '';
   engine.addEventListener('tick', () => {
-    if (sceneId === 'hall') minimap.moveDot(engine.feet.x, engine.feet.y, TILE);
+    if (sceneId !== 'hall') return;
+    const key = `${Math.round(engine.feet.x / 8)},${Math.round(engine.feet.y / 8)}`; // n'écrit le style que si le point bouge
+    if (key === lastDot) return;
+    lastDot = key;
+    minimap.moveDot(engine.feet.x, engine.feet.y, TILE);
   });
 
-  const wheel = new RouletteWheel(content, state);
+  const wheel = new RouletteWheel(content, state, guide);
 
   // ------------------------------------------------------------ fiches, mini-jeux, album, avatar, visite libre
   const workDialog = createWorkDialog({
@@ -213,9 +224,9 @@ async function boot() {
       engine.approach(btn);
       avatar.open();
     },
-    onSecretDoor(btn) {
+    onSecretRoom(btn) {
       engine.approach(btn);
-      panic.intro();
+      goThrough(btn, SECRET);
     },
     onNpc: talk,
     onSecret(id, btn) {
@@ -255,6 +266,72 @@ async function boot() {
         { speaker: `Cartel · ${room.name}`, img: 'assets/tiles/signpost.png' });
     },
     onSecret: (id, btn) => hallHandlers.onSecret(id, btn),
+    onArchive: openArchive,
+    onExit: exitTo,
+  };
+
+  /** Archive illustrée (Galerie des Liens, Pavillon) : image + cartel, sans compter comme œuvre. */
+  function openArchive(archive, btn) {
+    engine.approach(btn);
+    engine.hold('read');
+    dialogue.close();
+    showInfo(`Archive ${archive.year} · ${archive.title}`, h('div', { class: 'work-sheet archive-sheet' },
+      h('figure', { class: 'work-art-frame' },
+        h('img', { class: 'work-art-img', src: archive.image, alt: archive.alt, decoding: 'async' }),
+        h('figcaption', { class: 'work-art-caption' }, archive.origin)),
+      h('div', { class: 'cartel' },
+        h('p', { class: 'cartel-subtitle' }, archive.subtitle),
+        h('p', { class: 'cartel-body' }, state.prefs.falc ? archive.falc : archive.text),
+        archive.note ? h('p', { class: 'cartel-fact' }, archive.note) : null,
+        h('p', { class: 'cartel-fact' }, 'Archive contextuelle : elle ne compte pas parmi les souvenirs à restaurer.'))));
+  }
+
+  // ------------------------------------------------------------ salle secrète « ??? » (Salon des Probabilités)
+  const casinoHandlers = {
+    onPanel(room, btn) {
+      engine.approach(btn);
+      engine.playOnce('read', { duration: 1500 });
+      say(`${state.prefs.falc ? room.falc : room.description} Tables lues : ${state.data.secretSeen.length}/${room.exhibits.length}.`,
+        { speaker: `Cartel · ${room.name}`, img: 'assets/tiles/signpost.png' });
+    },
+    onExhibit(ex, btn) {
+      engine.approach(btn);
+      engine.hold('read');
+      dialogue.close();
+      const first = !state.data.secretSeen.includes(ex.id);
+      if (first) {
+        state.data.secretSeen.push(ex.id);
+        state.addTokens(1, 'secret-exhibit');
+        sound.chip();
+        btn.dataset.bubble = '✔';
+        btn.closest('.exhibit-table')?.classList.add('is-read');
+        const cartelBtn = $('#world .room-cartel');
+        if (cartelBtn) cartelBtn.textContent = `${state.data.secretSeen.length}/${content.secretRoom.exhibits.length} tables lues`;
+      }
+      showInfo(`${ex.year} · ${ex.title}`, h('div', { class: 'cartel exhibit-sheet' },
+        h('p', { class: 'cartel-meta' }, h('span', { class: `truth-badge ${ex.real ? 'is-real' : 'is-future'}` }, ex.real ? 'Fait réel' : 'Anticipation'), ` ${ex.year}`),
+        h('p', { class: 'cartel-subtitle' }, ex.subtitle),
+        h('p', { class: 'cartel-body' }, state.prefs.falc ? ex.falc : ex.text),
+        h('p', { class: 'cartel-heritage' }, h('strong', {}, 'Le lien avec le musée : '), ex.link),
+        first ? h('p', { class: 'cartel-fact' }, '+1 jeton de mémoire pour cette lecture.') : null));
+      updateHud();
+    },
+    onArcade(btn) {
+      engine.approach(btn);
+      const n = state.data.pinguTokens.length;
+      if (n >= 3) {
+        panic.intro();
+        return;
+      }
+      rattle(btn.closest('.prop'));
+      say(`La borne clignote « INSERT COIN »… mais elle n'accepte que les jetons Tux. Tu en as ${n} sur 3 : ils sont cachés dans le musée (un dans le Grand Hall, un dans une galerie, un dans le menu).`,
+        { speaker: 'Borne d\'arcade Tux Panic', img: 'assets/tiles/token-pingu.png' });
+    },
+    onCroupier(n, btn) {
+      engine.approach(btn);
+      const line = n.lines.filter((l) => l.min <= state.data.secretSeen.length).at(-1) ?? n.lines[0];
+      say(state.prefs.falc ? line.falc : line.text, { speaker: `${n.name} · ${n.role}`, img: n.img });
+    },
     onExit: exitTo,
   };
 
@@ -265,12 +342,14 @@ async function boot() {
       showInfo('Le Terminal des Créateurs', creatorsTerminal(content, state, { onSaved: () => { updateHud(); avatar.renderHud(); } }));
     },
     onNpc: talk,
+    onArchive: openArchive,
     onExit: exitTo,
   };
 
   function buildScene(id) {
     if (id === 'hall') return buildHall({ content, state, wheel, handlers: hallHandlers });
     if (id === FINAL) return buildPavilion({ content, state, handlers: finalHandlers });
+    if (id === SECRET) return buildCasino({ content, state, handlers: casinoHandlers });
     return buildWorld({ content, state, roomId: id, handlers: worldHandlers });
   }
 
@@ -282,7 +361,11 @@ async function boot() {
     $('#game').dataset.scene = id === 'hall' ? 'hall' : id === FINAL ? 'final' : 'world';
     $('#game').dataset.world = id;
     announce(`${content.roomName(id)}.`);
-    if (id === FINAL && !state.data.finalSeen) {
+    if (id === SECRET) {
+      const n = content.secretRoom.npcs[0];
+      const line = n.lines.filter((l) => l.min <= state.data.secretSeen.length).at(-1);
+      say(state.prefs.falc ? line.falc : line.text, { speaker: `${n.name} · ${n.role}`, img: n.img });
+    } else if (id === FINAL && !state.data.finalSeen) {
       state.data.finalSeen = true;
       state.commit('final');
       for (const f of state.checkFrames()) announce(`Nouveau cadre d'avatar débloqué : ${f.name}.`);
@@ -309,20 +392,16 @@ async function boot() {
     updateHud();
   }
 
-  // ------------------------------------------------------------ clic / tap : Tux s'y rend tout seul
+  // ------------------------------------------------------------ souris : plus de déplacement au clic
+  // On se déplace au clavier (ou à la croix tactile). Un clic dans le monde n'emmène plus Tux nulle part :
+  // seul l'élément déjà à portée de Tux réagit au clic. Le clavier (Tab + Entrée) garde son comportement accessible.
   viewport.addEventListener('click', (e) => {
-    if (e.detail === 0 || mode !== 'game' || busy || engine.paused) return; // clavier : comportement natif
-    if (e.target.closest('input, select, textarea, label, form')) return;
-    // Clic sur un bouton du monde, ou sur un objet solide qui en contient un (la table → son levier)
-    const btn = e.target.closest('[data-interact]') ?? e.target.closest('[data-solid]')?.querySelector('[data-interact]');
-    if (btn && (btn.disabled || engine.isNear(btn))) return;
+    if (e.detail === 0 || mode !== 'game') return; // activation au clavier : comportement natif
+    const btn = e.target.closest('[data-interact]');
+    if (btn && !busy && !engine.paused && engine.isNear(btn)) return;
     e.preventDefault();
     e.stopImmediatePropagation();
-    if (btn) {
-      if (!engine.walkTo(btn, () => btn.click())) btn.click(); // pas de chemin : on garde l'ancien comportement
-    } else {
-      engine.walkTo(engine.toWorld(e.clientX, e.clientY));
-    }
+    viewport.focus({ preventScroll: true });
   }, true);
 
   // ------------------------------------------------------------ roulette
@@ -335,17 +414,29 @@ async function boot() {
       say(guide.message(status.reason, { room: content.roomName(status.room), left: status.left }));
       return;
     }
-    const choice = guide.chooseNextRoom();
+    const choice = guide.drawSpin();
     btn.disabled = true;
     say('Les jeux sont faits… rien ne va plus !');
     announce('La roulette tourne.');
     await wheel.spin(choice.roomId, { reduced: isReduced() });
-    state.unlockRoom(choice.roomId);
+    if (choice.kind === 'secret') {
+      state.unlockSecret();
+      say(`La bille tombe sur « ??? » ! Une chance sur ${Math.round(1 / content.secretRoom.chance)}… Écoute : une boiserie vient de pivoter, tout à droite du mur du fond. Une salle secrète t'attend.`);
+      announce('La roulette s\'arrête sur la case mystère : une salle secrète s\'ouvre à droite du mur du fond.');
+      sound.jackpot();
+      engine.playOnce('cheer', { duration: 2400 });
+    } else if (choice.kind === 'room') {
+      state.unlockRoom(choice.roomId);
+      const name = content.roomName(choice.roomId);
+      say(`La bille s'arrête sur ${name} ! ${choice.explanation} Sa porte s'ouvre au fond du hall.`);
+      announce(`La roulette s'arrête sur ${name}.`);
+      engine.playOnce('cheer', { duration: 2000 });
+    } else {
+      sound.bump();
+      say(`La bille s'arrête sur ${content.roomName(choice.roomId)}, déjà ouverte : rien de neuf cette fois. La case « ??? » reste à trouver… retente ta chance !`);
+      announce('Case déjà ouverte : rien ne se passe.');
+    }
     wheel.paint();
-    const name = content.roomName(choice.roomId);
-    say(`La bille s'arrête sur ${name} ! ${choice.explanation} Sa porte s'ouvre au fond du hall.`);
-    announce(`La roulette s'arrête sur ${name}.`);
-    engine.playOnce('cheer', { duration: 2000 });
     refreshScene();
   }
 
@@ -405,9 +496,8 @@ async function boot() {
   function jackpot(room) {
     const el = $('[data-jackpot]');
     el.replaceChildren(
-      h('div', { class: 'jackpot-plaque' }, h('strong', {}, 'Galerie restaurée !'), h('span', {}, `${room} · 100 %`),
-        h('div', { class: 'jackpot-reels', 'aria-hidden': 'true' }, ...['🏛️', '🏛️', '🏛️'].map((s, i) => h('span', { style: { '--i': i } }, s)))),
-      ...Array.from({ length: 16 }, (_, i) => h('span', { class: 'jackpot-chip', style: { '--i': i } })));
+      h('div', { class: 'jackpot-plaque' }, h('span', { class: 'jackpot-shine', 'aria-hidden': 'true' }),
+        h('strong', {}, 'Galerie restaurée !'), h('span', {}, `${room} · 100 %`)));
     el.hidden = false;
     sound.jackpot();
     setTimeout(() => { el.hidden = true; }, 3000);
@@ -429,6 +519,7 @@ async function boot() {
       $('[data-room-value]').textContent = p.done >= p.goal ? `${p.done}/${p.goal} · restaurée !` : `${p.done}/${p.goal} souvenirs`;
     }
     minimap.render(sceneId);
+    register.render(sceneId);
   }
 
   // ------------------------------------------------------------ modes, menus, dialogues
@@ -496,6 +587,17 @@ async function boot() {
     fn();
   });
   for (const btn of $$('dialog [data-close]')) btn.addEventListener('click', () => btn.closest('dialog').close());
+  // Croix de fermeture bien visible en haut à droite des fenêtres (tableaux, mini-jeux, album…)
+  for (const dlg of $$('dialog.modal')) {
+    if (dlg.id === 'intro-dialog' || dlg.id === 'confirm-dialog' || dlg.id === 'panic-dialog') continue;
+    dlg.prepend(h('button', { type: 'button', class: 'modal-x', 'aria-label': 'Fermer', onclick: () => dlg.close() }, h('span', { 'aria-hidden': 'true' }, '✕')));
+  }
+  // À la fermeture d'une fenêtre, le focus revient au jeu (et non au dernier bouton du monde cliqué)
+  for (const dlg of $$('dialog')) {
+    dlg.addEventListener('close', () => setTimeout(() => {
+      if (mode === 'game' && !anyDialogOpen()) viewport.focus({ preventScroll: true });
+    }, 0));
+  }
   menu.addEventListener('click', (e) => { if (e.target === menu) menu.close(); }); // clic sur le voile
   $('#confirm-dialog').addEventListener('close', (e) => {
     if (e.target.returnValue === 'confirm') {
@@ -519,11 +621,6 @@ async function boot() {
     }
   }, 1000);
 
-  // Poussière en suspension dans la lumière (décor, coupé si animations réduites)
-  $('.ambient').append(...Array.from({ length: 14 }, (_, i) => h('span', {
-    class: 'mote', style: { '--i': i, '--x': `${(i * 37) % 100}%`, '--d': `${9 + (i % 5) * 2}s` },
-  })));
-
   // ------------------------------------------------------------ intro
   const intro = $('#intro-dialog');
   paintFrame(intro.querySelector('[data-sprite]'), portraitAtlas, PORTRAIT_SHEET, 'portrait', 0, 0.8);
@@ -538,6 +635,7 @@ async function boot() {
   });
 
   avatar.renderHud();
+  state.addEventListener('change', () => { if (mode === 'game') register.render(sceneId); });
   enterScene('hall');
   if (unlockMode) say('Mode test : tout le musée est débloqué (galeries, souvenirs, jetons Tux, Pavillon Éphémère). « Recommencer la visite », dans le menu ☰, remet tout à zéro.');
   else say(state.data.unlocked.length ? welcomeBack() : `${guide.message('intro')} ${guide.message('firstSpin')}`);

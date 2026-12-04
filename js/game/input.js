@@ -12,7 +12,7 @@ function isTyping(target) {
 }
 
 export class Input {
-  constructor({ isActive, onAction }) {
+  constructor({ isActive, onAction, shouldOverride = () => false }) {
     this.held = new Set();
     this.run = false;
     this.isActive = isActive;
@@ -26,13 +26,23 @@ export class Input {
         e.preventDefault();
       }
       if (e.key === 'Shift') this.run = true;
-      // Espace/Entrée sur un bouton : comportement natif du bouton. Ailleurs : interaction de proximité.
-      const onControl = e.target instanceof HTMLElement && e.target.closest('button, a, summary');
-      if ((e.code === 'Space' || e.code === 'Enter') && !onControl && !e.repeat) {
+      // Espace/Entrée : interaction de proximité. Sur un bouton de l'interface (menu, dialogue…) : comportement natif.
+      // Un bouton du monde resté focalisé après un premier échange (PNJ déjà vu) ne doit PAS être réactivé :
+      // shouldOverride le détecte et on interagit avec ce qui est à côté de Tux.
+      if (e.code === 'Space' || e.code === 'Enter') {
+        const control = e.target instanceof HTMLElement ? e.target.closest('button, a, summary') : null;
+        if (control && !shouldOverride(control)) return;
         e.preventDefault();
-        this.onAction();
+        if (control) (control.closest('.viewport') ?? control).focus({ preventScroll: true }); // le focus quitte l'ancien bouton
+        if (!e.repeat) this.onAction();
       }
     });
+    // Le bouton natif se déclenche au relâchement d'Espace : on l'en empêche aussi quand on a pris la main.
+    addEventListener('keyup', (e) => {
+      if (e.code !== 'Space' || !this.isActive()) return;
+      const control = e.target instanceof HTMLElement ? e.target.closest('#world button') : null;
+      if (control && shouldOverride(control)) e.preventDefault();
+    }, true);
     addEventListener('keyup', (e) => {
       const dir = DIRS[e.code];
       if (dir) this.held.delete(dir);

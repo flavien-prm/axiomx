@@ -69,7 +69,16 @@ body {
   line-height: 1.45;
   color: var(--ink);
   background: var(--wood);
+  /* Pas de surlignage bleu en jouant : le texte n'est sélectionnable que dans les tableaux (fiches d'œuvres, cartels, catalogue) */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
+.modal--work .modal-content, .free-tour-view, .cartel, .timeline-dialog-text, input, textarea, [contenteditable] {
+  -webkit-user-select: text;
+  user-select: text;
+}
+::selection { background: rgb(212 175 55 / .45); color: inherit; }
 
 img { max-width: 100%; }
 a { color: var(--velvet); }
@@ -106,7 +115,8 @@ h1, h2, h3 { line-height: 1.25; }
 button {
   font: 1.25rem/1.1 var(--font-ui);
   color: var(--stone);
-  background: var(--wood-2);
+  background: url("../assets/tex/wood.png") 0 0 / 48px 48px, var(--wood-2);
+  image-rendering: pixelated;
   border: 3px solid var(--ink);
   border-radius: 0;
   box-shadow: var(--frame), var(--drop);
@@ -143,7 +153,8 @@ textarea { width: 100%; font-family: var(--font-text); font-size: 1.05rem; }
 /* ---------- Plaques du HUD (posées sur le jeu) */
 .plaque {
   color: var(--stone);
-  background: var(--wood);
+  background: url("../assets/tex/wood-dark.png") 0 0 / 48px 48px, var(--wood);
+  image-rendering: pixelated;
   border: 3px solid var(--ink);
   box-shadow: var(--frame), var(--drop);
 }
@@ -206,7 +217,7 @@ meter::-moz-meter-bar { background: var(--gold); }
   padding: 0;
   overflow: auto;
   color: var(--ink);
-  background: var(--parchment);
+  background: url("../assets/tex/parchment.png") 0 0 / 48px 48px, var(--parchment);
   border: 0;
   border-right: 4px solid var(--ink);
   box-shadow: inset -6px 0 0 var(--gold-dark), inset -8px 0 0 var(--gold);
@@ -214,7 +225,7 @@ meter::-moz-meter-bar { background: var(--gold); }
 .menu-drawer[open] { animation: drawer-in 260ms cubic-bezier(0.22, 1, 0.36, 1); }
 @keyframes drawer-in { from { transform: translateX(-100%); } }
 .menu-drawer::backdrop { background: rgb(20 17 15 / .6); }
-.menu-head { padding: 22px 20px 14px; background: var(--wood); color: var(--stone); border-bottom: 4px solid var(--gold); }
+.menu-head { padding: 22px 20px 14px; background: url("../assets/tex/wood-dark.png") 0 0 / 48px 48px, var(--wood); color: var(--stone); border-bottom: 4px solid var(--gold); }
 .menu-head h2 { margin: 0; font: 1rem/1.4 var(--font-pixel); color: var(--gold); text-shadow: 0 3px 0 var(--ink); }
 .menu-sub { margin: 6px 0 0; font: 1.15rem var(--font-ui); color: var(--stone); }
 .menu-list { list-style: none; margin: 0; padding: 14px 16px 6px; display: grid; gap: 8px; }
@@ -253,11 +264,32 @@ meter::-moz-meter-bar { background: var(--gold); }
   overflow: auto;
   padding: 1.4rem 1.6rem 1.2rem;
   color: var(--ink);
-  background: var(--parchment);
+  background: url("../assets/tex/parchment.png") 0 0 / 48px 48px, var(--parchment);
+  image-rendering: pixelated;
   border: 4px solid var(--ink);
   border-radius: 0;
   box-shadow: inset 0 0 0 3px var(--gold), inset 0 0 0 6px var(--gold-dark), 0 6px 0 var(--ink);
 }
+/* Les textures sont en pixels nets, mais les tableaux (photos/illustrations) restent lissés */
+.work-art-img, .free-tour img, .archive-canvas img, .album-dialog img { image-rendering: auto; }
+/* Grande croix de fermeture (tableaux, mini-jeux, album…) : 52 px, toujours en haut à droite */
+.modal-x {
+  position: sticky; top: -.6rem;
+  float: right;
+  z-index: 5;
+  display: grid; place-items: center;
+  width: 52px; height: 52px;
+  min-height: 0;
+  margin: -.6rem -.8rem .2rem .6rem;
+  padding: 0;
+  font: 2rem/1 var(--font-ui);
+  color: #fffaf0;
+  background: var(--velvet);
+  border: 3px solid var(--ink);
+  box-shadow: inset 0 0 0 2px var(--gold), 0 4px 0 var(--ink);
+}
+.modal-x:hover:not(:disabled) { background: var(--velvet-dark); }
+.modal-x:focus-visible { outline-offset: 3px; }
 .modal[open] { animation: unfold 240ms cubic-bezier(0.22, 1, 0.36, 1); }
 @keyframes unfold { from { transform: scaleY(.1); opacity: .4; } }
 .modal--wide { width: min(1000px, calc(100vw - 1.5rem)); }
@@ -269,7 +301,7 @@ meter::-moz-meter-bar { background: var(--gold); }
 }
 .modal-actions { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: flex-end; margin-top: 1.1rem; }
 
-.modal--intro { text-align: center; width: min(560px, calc(100vw - 1.5rem)); background: var(--wood); color: var(--stone); }
+.modal--intro { text-align: center; width: min(560px, calc(100vw - 1.5rem)); background: url("../assets/tex/wood-dark.png") 0 0 / 48px 48px, var(--wood); color: var(--stone); }
 .modal--intro h2 { color: var(--gold); }
 .modal--intro .modal-actions { justify-content: center; }
 .intro-logo {

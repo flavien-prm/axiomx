@@ -12,6 +12,7 @@ export const HALL_DOORS = {
   terre: { x: 16.4, y: 1.25, w: 2.2, h: 1.95 },
   horizon: { x: 21.2, y: 1.25, w: 2.2, h: 1.95 },
   ephemere: { x: 11.4, y: 0.95, w: 3.2, h: 2.25 },
+  casino: { x: 24.45, y: 1.25, w: 1.4, h: 1.95 }, // boiserie secrète : s'ouvre quand la roulette tombe sur « ??? »
 };
 
 export function doorSpawn(roomId) {
@@ -27,8 +28,9 @@ export function buildHall({ content, state, wheel, handlers }) {
   // Mur du fond : boiseries, pilastres, portes des galeries
   const wall = backWall(cols, 3.2, 'back-wall--hall', null);
   el.append(wall);
-  for (const x of [0.6, 5.55, 10.2, 15.1, 19.95, 24.6]) wall.append(at('span', x, 0.2, 0.75, 3, { class: 'pilaster', 'aria-hidden': 'true' }));
-  wall.append(at('h2', 9.6, 0.05, 6.8, 0.75, { class: 'hall-title' }, 'ChronoMuseum · Grand Hall'));
+  for (const x of [0.6, 5.55, 10.2, 15.1, 19.95, 23.6]) wall.append(at('span', x, 0.2, 0.75, 3, { class: 'pilaster', 'aria-hidden': 'true' }));
+  // Titre court au-dessus du rideau : il ne chevauche plus les plaques des portes voisines
+  wall.append(at('h2', 10.95, 0.05, 4.1, 0.75, { class: 'hall-title' }, 'Grand Hall'));
 
   for (const room of content.rooms) {
     const d = HALL_DOORS[room.id];
@@ -56,15 +58,33 @@ export function buildHall({ content, state, wheel, handlers }) {
     onclick: (e) => handlers.onCurtain(e.currentTarget),
   }, h('span', { class: 'curtain-half curtain-half--left', 'aria-hidden': 'true' }), h('span', { class: 'curtain-half curtain-half--right', 'aria-hidden': 'true' })));
 
+  // Boiserie secrète (salle « ??? ») : un simple panneau de bois tant que la roulette n'est pas tombée sur « ??? »
+  const secret = content.secretRoom;
+  if (secret) {
+    const s = HALL_DOORS.casino;
+    if (state.data.secretFound) {
+      el.append(at('p', s.x - 0.3, 0.2, s.w + 0.6, 0.85, { class: 'door-plaque door-plaque--secret', style: { '--c': '#d4af37' }, 'aria-hidden': 'true' },
+        h('span', { class: 'door-plaque-num' }, 'Salle'), h('span', { class: 'door-plaque-name' }, '???')));
+      el.append(at('button', s.x, s.y, s.w, s.h, {
+        type: 'button', class: 'gallery-door secret-panel is-open', 'data-interact': true, 'data-bubble': '?', style: { '--c': '#d4af37' },
+        'data-prompt': `Entrer : salle ??? (${secret.name})`, 'aria-label': `Passage secret : ${secret.name}`,
+        onclick: (e) => handlers.onSecretRoom(e.currentTarget),
+      }, h('span', { class: 'door-leaf door-leaf--left', 'aria-hidden': 'true' }), h('span', { class: 'door-leaf door-leaf--right', 'aria-hidden': 'true' })));
+    } else {
+      el.append(at('span', s.x, s.y, s.w, s.h, { class: 'secret-panel is-closed', 'aria-hidden': 'true' }));
+    }
+  }
+
   // Tapis rouges : de l'entrée à la table, et le long des portes
   el.append(at('div', 0.4, 3.2, cols - 0.8, 0.85, { class: 'carpet carpet--h', 'aria-hidden': 'true' }));
   el.append(at('div', 12.1, 10.6, 1.8, rows - 10.6, { class: 'carpet carpet--v', 'aria-hidden': 'true' }));
   el.append(at('div', 8.6, 5, 8.8, 6.2, { class: 'rug-table', 'aria-hidden': 'true' }));
 
-  // Table de roulette (solide) : son levier est le bouton qui lance la roue
+  // Table de roulette (solide) : la roue, le tableau des taux à sa droite, et le levier qui la lance
+  wheel.paint();
   el.append(at('div', 9.5, 5.6, 7, 4.8, {
     class: 'roulette-table', 'data-solid': true, 'data-hitbox': '0.12 0.03 0.02 0.03', style: { 'z-index': Math.round(10.4 * TILE) },
-  }, wheel.el, h('button', {
+  }, h('span', { class: 'table-shadow', 'aria-hidden': 'true' }), wheel.el, wheel.oddsEl, h('button', {
     type: 'button', class: 'roulette-lever button-casino', 'data-interact': true, 'data-bubble': '🎰',
     'data-prompt': 'Lancer la roulette', onclick: (e) => handlers.onSpin(e.currentTarget),
   }, 'Lancer la roulette')));
@@ -92,16 +112,11 @@ export function buildHall({ content, state, wheel, handlers }) {
     onclick: (e) => handlers.onAvatar(e.currentTarget),
   }, h('span', { class: 'furniture-label' }, 'Cadres'))));
 
-  // Registre des galeries : liste d'objectifs
-  el.append(at('ul', 22.4, 4.6, 3.2, 3.9, {
-    class: 'hall-register', 'data-solid': true, 'aria-label': 'Registre des galeries', style: { 'z-index': Math.round(8.5 * TILE) },
-  }, h('li', { class: 'hall-register-title' }, 'Registre'), content.rooms.map((r) => {
-    const p = state.roomProgress(r.id);
-    const open = state.isUnlocked(r.id);
-    return h('li', { class: state.isRoomDone(r.id) ? 'is-done' : open ? 'is-open' : '' },
-      h('span', { 'aria-hidden': 'true' }, state.isRoomDone(r.id) ? '✔ ' : open ? '◐ ' : '🔒 '),
-      `${r.short} `, h('small', {}, open ? `${p.done}/${p.goal}` : 'fermée'));
-  })));
+  // (Le registre des galeries est désormais dans l'interface, toujours visible : voir ui/register.js)
+  // Lutrin du registre, à droite : simple décor
+  el.append(prop('lectern', 22.6, 5.2, { solid: true, hitbox: '0.5 0.1 0 0.1' }));
+  el.append(prop('mi-vase-2', 22.2, 8.6, { solid: true, hitbox: '0.5 0.1 0 0.1' }));
+  el.append(prop('mi-vase-2', 24.4, 8.6, { solid: true, hitbox: '0.5 0.1 0 0.1' }));
 
   // Décor : bustes, colonnes, banquettes, plantes, poteaux à cordon
   el.append(prop('bust', 5.8, 4.1, { solid: true, hitbox: '0.55 0.1 0 0.1' }));
@@ -120,13 +135,7 @@ export function buildHall({ content, state, wheel, handlers }) {
   const token = secretToken('hall', 25.3, 15.9, state, handlers.onSecret);
   if (token) el.append(token);
 
-  // Porte secrète (Tux Panic) : apparaît avec les trois jetons Tux
-  if (state.data.pinguTokens.length >= 3) {
-    el.append(at('button', 23.9, 9.6, 1.4, 1.9, {
-      type: 'button', class: 'secret-door', 'data-interact': true, 'data-solid': true, 'data-bubble': '★',
-      'data-prompt': 'Porte secrète : Tux Panic', 'aria-label': 'Porte secrète : jouer à Tux Panic', onclick: (e) => handlers.onSecretDoor(e.currentTarget),
-    }, '★'));
-  }
+  // (Tux Panic se joue désormais sur la borne d'arcade de la salle secrète « ??? »)
 
   // Conservatrice, près de l'entrée
   for (const n of content.hallNpcs) el.append(npc(n, handlers.onNpc));
