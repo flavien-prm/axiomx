@@ -10,19 +10,20 @@ Projet réalisé dans le cadre de la **Nuit de l’Info 2026**.
 
 En 2046, Tux revient d’un musée consacré aux réussites de l’Humanité, mais ses souvenirs s’effacent. Le visiteur l’aide à reconstruire cette mémoire en explorant le ChronoMuseum.
 
-Le musée imagine les découvertes, inventions et avancées qui jalonnent la période **2026–2046**. Les œuvres distinguent les faits établis des anticipations imaginées pour le futur.
+Le musée imagine les découvertes, inventions et avancées qui jalonnent la période **2026–2046**. Chaque œuvre est une anticipation, reliée par son cartel à une vraie découverte d’aujourd’hui (son « héritage réel »).
 
 ## Une visite sous forme de jeu
 
 Le visiteur découvre le musée depuis un Grand Hall en pixel art, avec Tux comme personnage jouable.
 
-- **Quatre galeries thématiques** : les Liens, le Vivant, la Terre et l’Horizon.
+- **Quatre galeries thématiques** : les Liens, le Vivant, la Terre, la Matière & le Temps.
 - **Une roulette de progression** ouvre les galeries au fil de la visite. Elle est guidée par le Croupier, qui adapte le parcours au profil du visiteur.
-- **Des œuvres à restaurer** : chaque galerie présente quatre souvenirs fragmentés.
+- **Des œuvres à restaurer** : chaque galerie présente trois ou quatre souvenirs fragmentés, avec leur récit complet.
 - **Un objet clé et une épreuve par galerie** permettent de restaurer les souvenirs.
 - **Une collection de cartes**, des jetons de mémoire et des cadres d’avatar récompensent la progression.
 - **Un Pavillon Éphémère** rassemble les crédits, le livre d’or et le récapitulatif de la visite.
-- **Une salle secrète et un mini-jeu bonus**, accessibles en trouvant les trois jetons Tux.
+- **Une salle secrète**, ouverte par la case rare « ??? » de la roulette : quatre mini-jeux derrière ses tableaux et la borne d’arcade Tux Panic, jouable avec les trois jetons Tux cachés dans le musée.
+- **Une musique d’ambiance** en boucle, que l’on peut couper à tout moment.
 
 La roulette reprend les codes visuels du casino, mais sans argent réel, mise ni pari. Les jetons ne s’achètent pas et ne peuvent pas être perdus.
 
@@ -95,7 +96,7 @@ Ce mode de test débloque les galeries, les œuvres, les jetons Tux et le Pavill
 | Déplacer Tux | Flèches directionnelles, ZQSD ou WASD |
 | Courir | Maj |
 | Interagir | Espace ou Entrée à proximité d’un élément |
-| Se déplacer à la souris | Cliquer sur la destination |
+| Interagir à la souris | Cliquer sur l’élément à portée de Tux |
 | Ouvrir le menu | Bouton ☰ ou touche M |
 | Fermer une fenêtre | Échap |
 | Lire la suite d’un dialogue | Espace, Entrée ou clic |
@@ -111,11 +112,11 @@ Sur écran tactile, les commandes adaptées sont proposées.
 | `js/main.js` | Initialisation et orchestration du musée |
 | `js/game/` | Moteur de jeu, déplacements, collisions et scènes |
 | `js/museum/` | Visite libre, frise chronologique, mini-jeux et contenus du musée |
-| `js/casino/` | Roulette, album de cartes et récompenses |
+| `js/casino/` | Roulette, fiches des œuvres, album de cartes, récompenses et mini-jeux de la salle secrète |
 | `js/guide/` | Croupier-guide et logique de recommandation |
 | `js/core/` | État du musée et sauvegarde de la progression |
 | `js/a11y/` | Fonctions d’accessibilité |
-| `js/ui/` | Dialogues, transitions, mini-carte et sons |
+| `js/ui/` | Dialogues, transitions, intro de la porte, musique et sons |
 | `js/egg/` | Jetons cachés et mini-jeu secret |
 | `data/` | Données des galeries, œuvres, dialogues et récompenses |
 | `assets/` | Illustrations, sprites, décors et ressources graphiques |
@@ -129,12 +130,25 @@ Sur écran tactile, les commandes adaptées sont proposées.
 - **Décors, objets, jetons et Croupier** : créations pixel art originales de l’équipe.
 - **Tableaux** : illustrations préparées par l’équipe, notamment à l’aide d’outils de génération d’images.
 - **Polices** : Press Start 2P, VT323 et Crimson Pro, distribuées sous SIL Open Font License.
+- **Musique** : « Positive Chill Hop » de zephiramusic.
 - **Sons** : effets générés directement dans le navigateur avec Web Audio API.
+- **Logo** : logo ChronoMuseum réalisé pour le projet.
 
 Les crédits et les conditions propres aux ressources tierces restent applicables indépendamment de la licence du code.
 
 ## Licence
 
-Le code original du projet est distribué sous licence **MIT**. Voir le fichier [`LICENSE`](LICENSE).
+Le **code original** du projet (HTML, CSS, JavaScript, données JSON, scripts de `tools/`) est distribué sous licence **MIT**. Voir le fichier [`LICENSE`](LICENSE).
 
-Cette licence ne remplace pas les licences des ressources tierces mentionnées dans la section Crédits et ressources.
+La licence MIT **ne couvre pas** les ressources tierces, qui gardent leurs propres conditions :
+
+| Ressource | Fichiers | Conditions |
+|---|---|---|
+| *Modern Interiors* (LimeZu, version gratuite) | `assets/npc/`, `assets/tiles/mi-*.png` | Usage non commercial uniquement, crédit obligatoire |
+| Portraits de Tux (TuxMath, © Tux4Kids) | `assets/tux-spritesheet.png`, `assets/tux-portrait.png` | Conditions de Tux4Kids |
+| Tux (Larry Ewing) | personnage | Crédit à l’auteur |
+| Musique (zephiramusic) | `assets/audio/` | Conditions de l’auteur |
+| Polices (Google Fonts) | chargées en ligne | SIL Open Font License 1.1 |
+| Tableaux et logo | `assets/paintings/`, `assets/logo/` | Non couverts par la licence MIT |
+
+En particulier, le pack LimeZu interdit tout usage commercial : le projet dans son ensemble ne peut donc pas être réutilisé commercialement sans remplacer ces ressources.

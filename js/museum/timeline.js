@@ -1,4 +1,4 @@
-// Frise chronologique 2006 → 2046, verticale et lisible : une ligne par œuvre, groupées par année,
+// Frise chronologique 2026 → 2046, verticale et lisible : une ligne par œuvre, groupées par année,
 // avec la séparation « aujourd'hui (2026) » entre faits réels et anticipation.
 import { h } from '../ui/dom.js';
 
@@ -11,7 +11,7 @@ export function renderTimeline(content, state) {
   items.sort((a, b) => a.year - b.year || a.title.localeCompare(b.title));
 
   const found = items.filter((i) => i.restored && !i.mine).length;
-  const list = h('ol', { class: 'chrono', 'aria-label': 'Frise chronologique de 2006 à 2046' });
+  const list = h('ol', { class: 'chrono', 'aria-label': 'Frise chronologique de 2026 à 2046' });
   let todayDone = false;
   let lastYear = null;
   for (const it of items) {

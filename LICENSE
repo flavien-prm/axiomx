@@ -19,3 +19,42 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+--------------------------------------------------------------------------------
+SCOPE OF THIS LICENSE / PORTÉE DE CETTE LICENCE
+--------------------------------------------------------------------------------
+
+The MIT License above applies only to the original source code of this project
+(HTML, CSS, JavaScript, the JSON data files and the scripts in tools/).
+
+The following third-party resources are NOT covered by the MIT License. They
+keep their own terms, which still apply to any copy or reuse of this project:
+
+- assets/npc/ and assets/tiles/mi-*.png
+  "Modern Interiors" by LimeZu (free version), recoloured by the team.
+  Non-commercial use only, with credit to LimeZu. No commercial use or
+  redistribution of these graphics is allowed under this license.
+
+- assets/tux-spritesheet.png, assets/tux-portrait.png and
+  assets/source/tux-spritesheet-original.png
+  Tux portraits from TuxMath (c) Tux4Kids, sprites ripped by sonicfan32
+  (The Spriters Resource).
+
+- Tux, the Linux mascot, was created by Larry Ewing with The GIMP.
+
+- assets/audio/positive-chill-hop.mp3
+  "Positive Chill Hop" by zephiramusic.
+
+- Fonts Press Start 2P, VT323 and Crimson Pro, loaded from Google Fonts,
+  under the SIL Open Font License 1.1.
+
+- assets/paintings/
+  Illustrations prepared by the team with the help of image generation tools.
+  They are not covered by the MIT License.
+
+- assets/logo/
+  The ChronoMuseum logo, made for this project. Not covered by the MIT License.
+
+En français : la licence MIT ne couvre que le code original du projet. Les
+ressources tierces listées ci-dessus restent soumises à leurs propres
+conditions (notamment l'usage non commercial du pack LimeZu).

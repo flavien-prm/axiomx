@@ -42,9 +42,11 @@ const CREDITS = [
   ['Tux (mascotte)', 'Créé par Larry Ewing avec The GIMP (1996). Sprite RPG : dessin original de l\'équipe. Portraits : sprites TuxMath (Tux4Kids), extraits par sonicfan32.'],
   ['Intérieurs et personnages', 'Pack « Modern Interiors » (version gratuite) de LimeZu, usage non commercial. Personnages recolorés par l\'équipe.'],
   ['Décors des mondes, sols, objets clés', 'Pixel art original de l\'équipe (CC0), dessiné par programme.'],
-  ['Tableaux de la Galerie des Liens', 'Illustrations fournies par l\'équipe (générées par IA, retouchées et cadrées).'],
+  ['Tableaux des galeries', 'Illustrations fournies par l\'équipe (générées par IA, retouchées et cadrées).'],
   ['Polices', 'Press Start 2P, VT323 et Crimson Pro (SIL Open Font License).'],
+  ['Musique', '« Positive Chill Hop » de zephiramusic, jouée en boucle.'],
   ['Sons', 'Synthétisés en direct avec la Web Audio API.'],
+  ['Licence', 'Code sous licence MIT. Les ressources tierces ci-dessus gardent leurs propres conditions (pack LimeZu : usage non commercial).'],
 ];
 
 export function creatorsTerminal(content, state, { onSaved } = {}) {

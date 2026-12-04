@@ -279,7 +279,7 @@ details summary { cursor: pointer; color: var(--velvet); font-weight: 600; }
 .frame-name { font-size: 1.1rem; }
 .frame-how { font-size: .95rem; color: #cfc2a0; }
 
-/* ---------- Frise 2006 → 2046 : verticale, une ligne par souvenir, lisible */
+/* ---------- Frise 2026 → 2046 : verticale, une ligne par souvenir, lisible */
 .chrono-summary { margin: 0 0 1rem; font-size: 1.05rem; color: var(--ink-soft); }
 .chrono { position: relative; margin: 0; padding: 0; list-style: none; }
 .chrono::before { /* l'axe du temps */

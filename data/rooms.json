@@ -1,5 +1,5 @@
 {
-  "comment": "Contenu du musée. Œuvres « real: true » : faits réels (2006-2026). Œuvres « real: false » : anticipation (2027-2046), inventées pour le musée de 2046. Chaque galerie a un objet clé à trouver dans son monde : son mini-jeu restaure les souvenirs un par un.",
+  "comment": "Contenu du musée. Le musée couvre la période 2026-2046 : chaque œuvre (« real: false ») est une anticipation inventée pour le musée de 2046, reliée à un fait réel par son « heritage » (dates historiques, elles, antérieures à 2026). Chaque galerie a un objet clé à trouver dans son monde : son mini-jeu restaure les souvenirs un par un.",
   "hall": {
     "npcs": [
       {
@@ -18,8 +18,8 @@
           },
           {
             "min": 4,
-            "text": "Tu avances bien ! Le musée mélange des réussites réelles, de 2006 à 2026, et des inventions imaginées jusqu'en 2046. Les cartels indiquent toujours « fait réel » ou « anticipation ».",
-            "falc": "Certaines inventions sont vraies. D'autres sont imaginées pour le futur."
+            "text": "Tu avances bien ! Le musée raconte les réussites de l'Humanité de 2026 à 2046. Chaque œuvre est une anticipation, et son cartel rappelle l'« héritage réel » : la vraie découverte d'aujourd'hui qui l'a rendue possible.",
+            "falc": "Le musée montre des inventions de 2026 à 2046. Chaque invention vient d'une vraie découverte."
           },
           {
             "min": 12,
@@ -151,7 +151,7 @@
       "number": 2,
       "theme": "santé augmentée, organes bio-imprimés, longévité et réparation cellulaire",
       "description": "Depuis les premières avancées de la reprogrammation cellulaire en 2006, la médecine a appris à intervenir de plus en plus finement sur le vivant. Dans ce récit d'anticipation, une nouvelle étape est franchie entre 2028 et 2040 : repérer les menaces avant les symptômes, réparer les tissus endommagés et adapter les traitements au génome. Tout bascule à l'hiver 2032, lors de la « Crise Boréale » : un agent pathogène ancien, libéré par le dégel du pergélisol sibérien, provoque des lésions cutanées rapides et des mutations cellulaires en chaîne. Les trois œuvres futuristes exposées ici retracent la réponse à cette crise, de l'alerte précoce à la réparation des tissus, jusqu'à la prévention génétique.",
-      "falc": "Cette galerie raconte des progrès de la médecine. Une œuvre réelle présente les cellules iPS découvertes en 2006. Trois inventions imaginées pour le futur montrent ensuite une gélule qui repère une maladie, un patch qui aide la peau à se réparer et un appareil qui lit le génome pour préparer un traitement. La Crise Boréale de 2032 fait partie de l'histoire fictive du musée.",
+      "falc": "Cette galerie raconte des progrès de la médecine. Trois inventions imaginées pour le futur montrent une gélule qui repère une maladie, un patch qui aide la peau à se réparer et un appareil qui lit le génome pour préparer un traitement. La Crise Boréale de 2032 fait partie de l'histoire fictive du musée.",
       "tags": [
         "sante",
         "genetique",

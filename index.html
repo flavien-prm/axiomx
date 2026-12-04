@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>ChronoMuseum – Musée des réussites de l'Humanité</title>
-  <meta name="description" content="ChronoMuseum, Nuit de l'Info 2026 : un musée des réussites de l'Humanité (2006 → 2046) à explorer avec Tux dans un grand musée pixel art, une roulette de progression guidée par un Croupier-IA, et une visite libre accessible à toutes et tous.">
+  <meta name="description" content="ChronoMuseum, Nuit de l'Info 2026 : un musée des réussites de l'Humanité (2026 → 2046) à explorer avec Tux dans un grand musée pixel art, une roulette de progression guidée par un Croupier-IA, et une visite libre accessible à toutes et tous.">
   <meta name="theme-color" content="#14110f">
   <!-- Guide IA : laisser vide pour le moteur local. Mettre l'URL d'un proxy serveur (jamais de clé ici) pour brancher une API. -->
   <meta name="guide-endpoint" content="">
@@ -27,7 +27,7 @@
   <a class="skip-link" href="#free-tour" data-action="free-tour">Aller à la visite libre (sans jeu)</a>
 
   <main id="main">
-    <h1 class="visually-hidden">ChronoMuseum – Musée des réussites de l'Humanité, 2006 → 2046</h1>
+    <h1 class="visually-hidden">ChronoMuseum – Musée des réussites de l'Humanité, 2026 → 2046</h1>
 
     <!-- Le jeu occupe tout l'écran. Le Grand Hall, les galeries et leurs tableaux sont de vrais éléments HTML (article, ul, p, button, form…) -->
     <section id="game" class="game" aria-labelledby="game-section-title">
@@ -134,13 +134,13 @@
   <dialog class="menu-drawer" id="menu-dialog" aria-labelledby="menu-title">
     <div class="menu-head">
       <h2 id="menu-title">ChronoMuseum</h2>
-      <p class="menu-sub">Musée des réussites de l'Humanité · 2006 → 2046</p>
+      <p class="menu-sub">Musée des réussites de l'Humanité · 2026 → 2046</p>
     </div>
     <ul class="menu-list">
       <li><button type="button" data-close autofocus><span aria-hidden="true">▶</span> Reprendre la visite</button></li>
       <li><button type="button" data-action="toggle-mode" aria-pressed="false"><span aria-hidden="true">▶</span> <span data-mode-label>Visite libre (sans jeu)</span></button></li>
       <li><button type="button" data-action="album"><span aria-hidden="true">▶</span> Album de cartes</button></li>
-      <li><button type="button" data-action="timeline"><span aria-hidden="true">▶</span> Frise 2006 → 2046</button></li>
+      <li><button type="button" data-action="timeline"><span aria-hidden="true">▶</span> Frise 2026 → 2046</button></li>
       <li><button type="button" data-action="avatar"><span aria-hidden="true">▶</span> Cadres d'avatar</button></li>
       <li><button type="button" data-action="advice"><span aria-hidden="true">▶</span> Conseil du Croupier</button></li>
       <li><button type="button" data-action="settings"><span aria-hidden="true">▶</span> Accessibilité et confort</button></li>
@@ -158,7 +158,7 @@
       <p class="credits">
         Tux créé par Larry Ewing avec The GIMP. Tux RPG (marche 4 directions) : dessin original de l'équipe ; portraits : sprites de TuxMath « ripped by sonicfan32 » (© Tux4Kids).
         Personnages : pack « Modern Interiors » de LimeZu (version gratuite, usage non commercial), recolorés par l'équipe.
-        Hall, mondes, objets clés, jetons, Croupier : pixel art original de l'équipe (CC0). Tableaux de la Galerie des Liens : illustrations de l'équipe. <a href="404.html?demo">Une case perdue ?</a>
+        Hall, mondes, objets clés, jetons, Croupier : pixel art original de l'équipe (CC0). Tableaux : illustrations de l'équipe. Musique : « Positive Chill Hop » de zephiramusic. Le code est sous licence MIT ; les ressources tierces gardent leurs propres conditions. <a href="404.html?demo">Une case perdue ?</a>
       </p>
     </section>
   </dialog>
@@ -198,7 +198,7 @@
   </dialog>
 
   <dialog class="modal modal--wide" id="timeline-dialog" aria-labelledby="timeline-title">
-    <h2 id="timeline-title">Frise 2006 → 2046</h2>
+    <h2 id="timeline-title">Frise 2026 → 2046</h2>
     <div data-timeline></div>
     <div class="modal-actions"><button type="button" data-close>Fermer</button></div>
   </dialog>
@@ -215,7 +215,7 @@
     <dl class="help-list">
       <dt>Se déplacer</dt><dd>Flèches, ZQSD ou WASD · Maj pour courir</dd>
       <dt>Interagir</dt><dd>Espace ou Entrée près d'une porte, d'un tableau, d'un personnage ou d'un objet clé ★ (un liseré doré montre l'élément à portée)</dd>
-      <dt>Le but</dt><dd>La roulette du Grand Hall ouvre une galerie. Dans chaque galerie, trouve l'objet clé ★ et réussis son épreuve : les 4 tableaux se dévoilent. Les 4 galeries restaurées lèvent le rideau du Pavillon Éphémère. La case rare « ??? » de la roulette ouvre une salle secrète.</dd>
+      <dt>Le but</dt><dd>La roulette du Grand Hall ouvre une galerie. Dans chaque galerie, trouve l'objet clé ★ et réussis son épreuve : ses tableaux se dévoilent. Les 4 galeries restaurées lèvent le rideau du Pavillon Éphémère. La case rare « ??? » de la roulette ouvre une salle secrète, dont chaque tableau cache un mini-jeu.</dd>
       <dt>Dialogues</dt><dd>Espace, Entrée ou clic sur ▼ pour lire la suite</dd>
       <dt>Menu</dt><dd>Bouton ☰ en haut à gauche, ou touche M · Échap pour fermer une fenêtre</dd>
       <dt>Sans souris ni jeu</dt><dd>Tab parcourt tous les éléments interactifs · « Visite libre » dans le menu</dd>
